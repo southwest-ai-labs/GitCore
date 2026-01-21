@@ -1,3 +1,18 @@
+<#
+.SYNOPSIS
+    Manage AI agent state using GitHub Issues as storage
+
+.DESCRIPTION
+    Read or write agent state from/to GitHub issue comments using XML format.
+    This enables AI agents to persist state across sessions.
+
+.PARAMETER Command
+    The operation to perform: 'read' or 'write'
+
+.EXAMPLE
+    .\agent-state.ps1 read -IssueNumber 123
+    .\agent-state.ps1 write -Intent "Fix bug" -Step "Analyzing code" -Progress 50
+#>
 param(
     [Parameter(Mandatory=$true, Position=0)]
     [ValidateSet("read", "write")]
