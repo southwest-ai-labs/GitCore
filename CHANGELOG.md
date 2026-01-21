@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **🧪 Test Suite Completeness**:
+    - Created `docs/ADAPTIVE_WORKFLOWS.md` (missing file referenced in tests)
+    - Implemented `scripts/test-integration.ps1` with 68 comprehensive tests
+    - Added header documentation to `scripts/agent-state.ps1`
+    - All 88 tests now passing (68 integration + 20 adaptive system)
+
+### Documentation
+
+- **📖 Adaptive Workflows Guide**: Complete documentation for the adaptive workflow system
+    - Schedule modes (AGGRESSIVE, MODERATE, CONSERVATIVE)
+    - Configuration variables and usage examples
+    - Troubleshooting guide
+
+
 ## [3.5.1] - 2026-01-20 🔧 "Workflow Optimization & Triage"
 
 ### Fixed
