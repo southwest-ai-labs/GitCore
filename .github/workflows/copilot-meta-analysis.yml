@@ -12,12 +12,6 @@ on:
   issue_comment:
     types: [created]
 
-  # SECONDARY: Scheduled check (ONLY for public repos to avoid wasting minutes)
-  schedule:
-    # Only runs on public repos or when explicitly needed
-    # Using minute 17 to avoid hourly peak congestion
-    - cron: "17 */6 * * *" # Every 6 hours (reduced from hourly)
-
   # Manual trigger
   workflow_dispatch:
     inputs:

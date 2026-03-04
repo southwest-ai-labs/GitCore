@@ -1,9 +1,6 @@
 name: Aggregate Telemetry (Weekly)
 
 on:
-  schedule:
-    # Runs every Monday at 10:00 UTC (after users submit on Monday morning)
-    - cron: '0 10 * * 1'
   workflow_dispatch:
     inputs:
       week_override:

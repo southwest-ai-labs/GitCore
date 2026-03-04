@@ -1,43 +1,36 @@
-# ⚙️ CLI Orchestration Structure
+# CLI Orchestration Structure (Minimal)
 
-This file defines the configuration and dependency graph for the Git-Core CLI ecosystem.
+## Priority Matrix
 
-## 📦 Dependency Graph
+| Priority | Tool | Scope |
+|----------|------|-------|
+| 1 | `gc` | Protocol-native operations (health, context, report, task, issue, pr) |
+| 2 | `gh` | Direct GitHub operations when needed |
+| 3 | `git` | Version control primitives |
+| 4 | `scripts/*.ps1|*.sh` | Compatibility wrappers and migration support |
 
-| CLI Tool | Required Version | Provider | Priority |
-|----------|------------------|----------|----------|
-| `git` | >= 2.40.0 | System | Critical |
-| `gh` | >= 2.40.0 | GitHub | Critical |
-| `gc` | >= 0.1.0 | Git-Core | Critical |
-| `gemini` | >= 1.0.0 | Google | High |
-| `copilot`| latest | GitHub | Medium |
-| `jules` | >= 0.5.0 | Internal | Medium |
+## Required Commands
 
-## 🔗 Capability Map
+```bash
+gc check
+gc issue list --limit 5
+gc report
+```
 
-Agents should consult this map to determine which tool to use for a specific capability.
+## Planning-Aware Operation
 
-### 🧠 Intelligence
-- **Deep Reasoning/Context:** `gemini`
-- **Code Completion/snippets:** `copilot` / `gh copilot`
-- **Refactoring:** `copilot` / `gemini`
+Before coding:
 
-### 🏗️ Operations
-- **Task Management:** `gh issue` / `gc issue`
-- **Version Control:** `gc` (wrapper) > `git` (native)
-- **CI/CD:** `gh run` / `act` (if installed)
+1. Read `.gitcore/planning/PLANNING.md`.
+2. Read `.gitcore/planning/TASK.md`.
+3. Validate with `gc check`.
 
-## 🛠️ Configuration Overrides
+After progress:
 
-### `gc init` Behavior
-- **Interactive:** `true` (Agent must handle prompts if strictly necessary, or usage `--yes` / `--auto` flags)
-- **Dependency Strictness:** `Warn` (Allow proceed if minor tools missing, specific user prompt required).
+1. Update `.gitcore/planning/TASK.md`.
+2. Include issue + commit references.
 
-### Agent Permissions
-- **Install Global:** ❌ Forbidden (Agents cannot run `npm install -g` without approval)
-- **Install Local:** ✅ Allowed ( `npm install`)
-- **Config Set:** ✅ Allowed (`git config`, `gh config`)
+## Legacy Script Policy
 
-## 🤖 Automations
-- `gc-cli` automatically invokes `gh` for auth checks.
-- `jules` uses `gc` for state reporting.
+Legacy scripts remain supported as compatibility shims, but should delegate to `gc` whenever possible.
+

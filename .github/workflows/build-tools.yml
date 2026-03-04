@@ -1,12 +1,6 @@
 name: Build Tools
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "tools/context-research-agent/**"
-      - "tools/atomicity-checker/**"
-      - ".github/workflows/build-tools.yml"
   workflow_dispatch:
 
 env:

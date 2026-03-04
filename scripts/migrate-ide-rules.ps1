@@ -314,7 +314,7 @@ function Update-AntigravityRules {
 
 ### Protocol Rules Apply
 1. State = GitHub Issues (not memory, not files)
-2. No TODO.md, PLANNING.md, etc.
+2. No TODO.md/TASKS.md/PLANNING.md outside `.gitcore/planning/`.
 3. Use `gh issue create` or `.github/issues/*.md`
 4. Commits reference issues: `feat(scope): description #123`
 

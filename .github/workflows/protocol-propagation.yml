@@ -1,9 +1,6 @@
 name: Protocol Propagation
 
 on:
-  push:
-    tags:
-      - "v*.*.*"
   workflow_dispatch:
     inputs:
       update_type:
