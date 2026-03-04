@@ -94,7 +94,13 @@ curl -fsSL <https://raw.githubusercontent.com/iberi22/Git-Core-Protocol/main/ins
 
 irm <https://raw.githubusercontent.com/iberi22/Git-Core-Protocol/main/install.ps1> | iex
 
-After setup, read .gitcore/ARCHITECTURE.md and start with: gc issue list
+After setup, read:
+
+- `.gitcore/ARCHITECTURE.md`
+- `.gitcore/planning/PLANNING.md`
+- `.gitcore/planning/TASK.md`
+
+Then start with: `gc issue list`
 
 ```
 

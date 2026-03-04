@@ -79,7 +79,7 @@ function Get-FileGroup {
         "src/config*" { return "chore:config" }
         "config*" { return "chore:config" }
         ".gitcore*" { return "docs:architecture" }
-        ".gitcore*" { return "docs:architecture" }
+        ".ai-core*" { return "docs:architecture" }
         ".ai*" { return "docs:architecture" }
     }
 

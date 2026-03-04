@@ -126,9 +126,9 @@ jobs:
           # ═══════════════════════════════════════════════════════════
           echo "🏗️ Checking for architecture conflicts..."
 
-          if [ -f ".✨/ARCHITECTURE.md" ]; then
+          if [ -f ".gitcore/ARCHITECTURE.md" ]; then
             # Extract CRITICAL DECISIONS from ARCHITECTURE.md
-            CRITICAL_DEPS=$(grep -A 50 'CRITICAL DECISIONS' .✨/ARCHITECTURE.md | \
+            CRITICAL_DEPS=$(grep -A 50 'CRITICAL DECISIONS' .gitcore/ARCHITECTURE.md | \
               grep -E '^\|.*\|.*\|' | \
               grep -v '^|--' | \
               tail -n +2 || echo "")
@@ -227,7 +227,7 @@ jobs:
           ### ⚠️ Architecture Check
 
           Before adoption, this update will be validated against:
-          - \`.✨/ARCHITECTURE.md\` - Critical decisions
+          - \`.gitcore/ARCHITECTURE.md\` - Critical decisions
           - \`docs/agent-docs/RESEARCH_STACK_CONTEXT.md\` - Living context
 
           ### 📖 Protocol Reference
@@ -265,12 +265,12 @@ jobs:
 
               ### 🏗️ Conflict Details
 
-              The update may conflict with decisions in \`.✨/ARCHITECTURE.md\`.
+              The update may conflict with decisions in \`.gitcore/ARCHITECTURE.md\`.
 
               ### 📋 Required Action
 
               **Manual review required.** Please:
-              1. Review \`.✨/ARCHITECTURE.md\` for relevant decisions
+              1. Review \`.gitcore/ARCHITECTURE.md\` for relevant decisions
               2. Determine if the architecture should be updated
               3. Add \`architecture-reviewed\` label to proceed
 
@@ -307,7 +307,7 @@ jobs:
 
               1. **Read the full context** (use your 2M token context window):
                  - \`docs/agent-docs/RESEARCH_STACK_CONTEXT.md\`
-                 - \`.✨/ARCHITECTURE.md\`
+                 - \`.gitcore/ARCHITECTURE.md\`
                  - All files affected by this dependency
 
               2. **Analyze breaking changes**:

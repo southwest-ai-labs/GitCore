@@ -2,9 +2,6 @@ name: "🏷️ Setup Labels"
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - '.github/workflows/setup-labels.yml'
 
 permissions:
   issues: write

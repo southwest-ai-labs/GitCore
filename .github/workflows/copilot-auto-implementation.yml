@@ -1,10 +1,6 @@
 name: "🤖 Copilot Auto-Implementation"
 
 on:
-  # Scheduled: Check daily for PRs awaiting auto-implementation
-  schedule:
-    - cron: '0 8 * * *'  # Daily at 8 AM UTC
-
   # Manual trigger
   workflow_dispatch:
     inputs:

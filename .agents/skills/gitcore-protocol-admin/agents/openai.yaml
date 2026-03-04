@@ -1,0 +1,7 @@
+version: 1
+skill:
+  id: gitcore-protocol-admin
+  display_name: GitCore Protocol Admin
+  short_description: Enforce planning/task protocol operations.
+  default_prompt: Use this skill to bootstrap planning files, run protocol doctor checks, and apply gc-first GitCore governance.
+
