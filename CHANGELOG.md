@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **🚀 CI-Driven Auto-Release** (`auto-release.yml`): Versions are now created exclusively by CI after all gates pass.
+  - **Gate 1 – Lint**: YAML syntax check on all workflows, `shellcheck` on `*.sh`, and PowerShell AST parse check on `*.ps1`.
+  - **Gate 2 – Integration Tests**: Calls `scripts/test-integration.ps1 -CI` (68 tests).
+  - **Gate 3 – Adaptive Tests**: Calls `scripts/test-adaptive-system.ps1 -CI`.
+  - **Conventional Commits**: Bump type determined from commit messages (`feat!` → major, `feat:` → minor, everything else → patch).
+  - Release commits are tagged with `[skip ci]` to prevent infinite loop triggering.
+
+### Changed
+
+- **`scripts/bump-version.ps1`**: Added `-CI` switch for silent, machine-readable output. Added `-Message` param for release notes. Local interactive use unchanged.
+- **`.github/workflows/release.yml`**: Now also chains from `auto-release.yml` via `workflow_run` trigger.
+
 ## [3.5.2] - 2026-03-13 🛡️ "Workflow Constraints & Installer Refining"
 
 ### Fixed

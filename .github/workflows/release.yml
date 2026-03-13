@@ -4,6 +4,10 @@ on:
   push:
     tags:
       - 'v*'
+  # Also fires when auto-release.yml pushes a new tag via CI
+  workflow_run:
+    workflows: ["🚀 Auto Release"]
+    types: [completed]
   workflow_dispatch:
 
 permissions:

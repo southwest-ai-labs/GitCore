@@ -1,0 +1,240 @@
+# Auto Release - CI-Driven Version Bumping & Release
+# Part of Git-Core Protocol v3.5.2 "CI-Driven Releases"
+#
+# This workflow runs on every push to main and:
+#   1. Runs lint and test gates
+#   2. If all pass, reads conventional commit messages to determine bump type
+#   3. Bumps the version, commits, and tags
+#   4. The tag push triggers release.yml to build binaries
+#
+# Bump Type Logic (Conventional Commits):
+#   BREAKING CHANGE / feat!  → major
+#   feat:                    → minor
+#   fix: / chore: / docs:    → patch (default for non-conventional commits)
+#
+# Skip Logic:
+#   Commits whose message starts with "chore(release):" are skipped
+#   to prevent infinite release loops.
+
+name: 🚀 Auto Release
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+env:
+  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+jobs:
+  # ─────────────────────────────────────────────────────────────
+  # GUARD: Skip release commits to prevent infinite loops
+  # ─────────────────────────────────────────────────────────────
+  guard:
+    name: 🛡️ Skip Check
+    runs-on: ubuntu-latest
+    outputs:
+      should_skip: ${{ steps.check.outputs.skip }}
+    steps:
+      - name: Check commit message
+        id: check
+        run: |
+          MSG="${{ github.event.head_commit.message }}"
+          if echo "$MSG" | grep -qE "^chore\(release\):"; then
+            echo "skip=true" >> $GITHUB_OUTPUT
+            echo "⏭️ Skipping release commit to prevent loop."
+          else
+            echo "skip=false" >> $GITHUB_OUTPUT
+          fi
+
+  # ─────────────────────────────────────────────────────────────
+  # GATE 1: Lint (YAML, Shell, PowerShell syntax checks)
+  # ─────────────────────────────────────────────────────────────
+  lint:
+    name: 🔍 Lint
+    runs-on: ubuntu-latest
+    needs: guard
+    if: needs.guard.outputs.should_skip == 'false'
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 🔧 Install yamllint & shellcheck
+        run: |
+          sudo apt-get install -y yamllint shellcheck
+
+      - name: 📋 Lint YAML Workflows
+        run: |
+          echo "🔍 Linting .github/workflows/*.yml"
+          yamllint -d relaxed .github/workflows/ || true
+          # Validate YAML parse - fail on actual parse errors
+          for f in .github/workflows/*.yml; do
+            python3 -c "import yaml; yaml.safe_load(open('$f'))" 2>&1 || (echo "❌ YAML parse error in $f" && exit 1)
+          done
+          echo "✅ All workflows are valid YAML"
+
+      - name: 🐚 Lint Shell Scripts
+        run: |
+          echo "🔍 Linting scripts/*.sh"
+          find scripts/ -name "*.sh" -exec shellcheck --severity=error {} \; && echo "✅ Shell scripts OK"
+
+      - name: ⚙️ Lint PowerShell Scripts (syntax check)
+        shell: pwsh
+        run: |
+          $errors = 0
+          Get-ChildItem scripts/ -Filter "*.ps1" | ForEach-Object {
+            $tokens = $null
+            $parseErrors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile($_.FullName, [ref]$tokens, [ref]$parseErrors) | Out-Null
+            if ($parseErrors.Count -gt 0) {
+              Write-Host "❌ Parse errors in $($_.Name):"
+              $parseErrors | ForEach-Object { Write-Host "   $_" }
+              $errors++
+            }
+          }
+          if ($errors -gt 0) {
+            Write-Host "❌ $errors PowerShell script(s) have syntax errors"
+            exit 1
+          }
+          Write-Host "✅ All PowerShell scripts are syntactically valid"
+
+  # ─────────────────────────────────────────────────────────────
+  # GATE 2: Integration Tests
+  # ─────────────────────────────────────────────────────────────
+  integration-tests:
+    name: 🧪 Integration Tests
+    runs-on: ubuntu-latest
+    needs: guard
+    if: needs.guard.outputs.should_skip == 'false'
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 🏃 Run Integration Test Suite
+        shell: pwsh
+        run: |
+          $result = & ./scripts/test-integration.ps1 -CI
+          $exitCode = $LASTEXITCODE
+          Write-Host $result
+          if ($exitCode -ne 0) {
+            Write-Host "❌ Integration tests failed"
+            exit $exitCode
+          }
+          Write-Host "✅ All integration tests passed"
+
+  # ─────────────────────────────────────────────────────────────
+  # GATE 3: Adaptive System Tests
+  # ─────────────────────────────────────────────────────────────
+  adaptive-tests:
+    name: ⚙️ Adaptive System Tests
+    runs-on: ubuntu-latest
+    needs: guard
+    if: needs.guard.outputs.should_skip == 'false'
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 🏃 Run Adaptive System Tests
+        shell: pwsh
+        run: |
+          $result = & ./scripts/test-adaptive-system.ps1 -CI
+          $exitCode = $LASTEXITCODE
+          Write-Host $result
+          if ($exitCode -ne 0) {
+            Write-Host "❌ Adaptive system tests failed"
+            exit $exitCode
+          }
+          Write-Host "✅ All adaptive system tests passed"
+
+  # ─────────────────────────────────────────────────────────────
+  # RELEASE: Bump version, tag, and push (triggers release.yml)
+  # ─────────────────────────────────────────────────────────────
+  release:
+    name: 📦 Version Bump & Tag
+    runs-on: ubuntu-latest
+    needs: [lint, integration-tests, adaptive-tests]
+    if: |
+      needs.lint.result == 'success' &&
+      needs.integration-tests.result == 'success' &&
+      needs.adaptive-tests.result == 'success'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: 🔢 Determine Bump Type from Commits
+        id: bump-type
+        run: |
+          # Get commits since last tag
+          LAST_TAG=$(git describe --tags --abbrev=0 2>/dev/null || echo "")
+          if [ -z "$LAST_TAG" ]; then
+            COMMITS=$(git log --pretty=format:"%s" HEAD)
+          else
+            COMMITS=$(git log --pretty=format:"%s" "${LAST_TAG}..HEAD")
+          fi
+
+          echo "📋 Commits since last tag:"
+          echo "$COMMITS"
+
+          BUMP="patch"  # default
+
+          # Check for major (BREAKING CHANGE or feat!)
+          if echo "$COMMITS" | grep -qE "(BREAKING CHANGE|feat!|fix!|refactor!|chore!)"; then
+            BUMP="major"
+          # Check for minor (feat:)
+          elif echo "$COMMITS" | grep -qE "^feat(\(.+\))?:"; then
+            BUMP="minor"
+          fi
+
+          echo "🔖 Bump type determined: $BUMP"
+          echo "bump=$BUMP" >> $GITHUB_OUTPUT
+
+      - name: 🔖 Get Current Version
+        id: current-version
+        run: |
+          VERSION=$(cat .git-core-protocol-version | tr -d '[:space:]')
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+          echo "📌 Current version: $VERSION"
+
+      - name: ⬆️ Bump Version
+        id: new-version
+        shell: pwsh
+        run: |
+          $type = "${{ steps.bump-type.outputs.bump }}"
+          & ./scripts/bump-version.ps1 -Type $type
+
+          # Read the new version after bump
+          $newVersion = (Get-Content .git-core-protocol-version -Raw).Trim()
+          "version=$newVersion" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          Write-Host "✅ New version: $newVersion"
+
+      - name: 📝 Commit Version Bump
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          NEW_VERSION="${{ steps.new-version.outputs.version }}"
+          git add .git-core-protocol-version AGENTS.md
+          git commit -m "chore(release): bump version to v${NEW_VERSION} [skip ci]"
+
+      - name: 🏷️ Create and Push Tag
+        run: |
+          NEW_VERSION="${{ steps.new-version.outputs.version }}"
+          git tag -a "v${NEW_VERSION}" -m "Release v${NEW_VERSION} - Auto-released by CI"
+          git push origin main --tags
+          echo "🚀 Tag v${NEW_VERSION} pushed — release.yml will now build binaries!"
+
+      - name: 📢 Summary
+        run: |
+          NEW_VERSION="${{ steps.new-version.outputs.version }}"
+          OLD_VERSION="${{ steps.current-version.outputs.version }}"
+          BUMP="${{ steps.bump-type.outputs.bump }}"
+          echo "## 🚀 Auto Release: v${OLD_VERSION} → v${NEW_VERSION}" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "| Field | Value |" >> $GITHUB_STEP_SUMMARY
+          echo "|-------|-------|" >> $GITHUB_STEP_SUMMARY
+          echo "| Bump Type | ${BUMP} |" >> $GITHUB_STEP_SUMMARY
+          echo "| New Version | v${NEW_VERSION} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Triggered By | ${{ github.actor }} |" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "✅ All CI gates passed. Tag created. Binaries being built by \`release.yml\`." >> $GITHUB_STEP_SUMMARY
