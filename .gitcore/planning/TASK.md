@@ -64,5 +64,5 @@ Leyenda de Estado:
 
 | ID | Tarea | Prioridad | Estado | Responsable | Issue | Commit |
 |----|-------|-----------|--------|-------------|-------|--------|
-| AD-01 | Unificar referencias residuales de `.ai/.ai-core` en scripts | MEDIA | Pendiente | Agent | N/A | N/A |
+| AD-01 | Unificar referencias residuales de `.ai/.ai-core` en scripts | MEDIA | Completado | Agent | N/A | N/A |
 | AD-02 | Revisar workflow `planner-agent` para acoplarse a TASK phase IDs | MEDIA | En Progreso | Agent | N/A | N/A |
