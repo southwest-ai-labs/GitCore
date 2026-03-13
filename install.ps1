@@ -515,9 +515,9 @@ if ($UpgradeMode) {
 } else {
     Write-Host "📋 Files installed:"
     Write-Host "   .gitcore/ARCHITECTURE.md    - Document your architecture here"
-    Write-Host "   .github/               - Copilot rules + workflows"
+    Write-Host "   .github/               - Jules issue templates + Copilot rules + workflows"
     Write-Host "   scripts/               - Init and update scripts"
-    Write-Host "   AGENTS.md              - Rules for all AI agents"
+    Write-Host "   AGENTS.md              - Rules for all AI agents (Copilot, Jules, etc)"
 }
 
 Write-Host ""

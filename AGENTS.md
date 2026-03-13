@@ -34,6 +34,14 @@ Use GitHub Issues as long-term state and `.gitcore/planning/TASK.md` as session 
 | `.gitcore/planning/TASK.md` | Active tasks, milestones, discovered work |
 | `.github/copilot-instructions.md` | IDE-facing operational rules |
 
+## Jules Agent Integration
+
+When operating as the `Jules` agent, you MUST follow these initialization steps before proceeding with any assigned issue:
+
+1. **Read context mandatory:** Execute `cat .gitcore/ARCHITECTURE.md` and `cat AGENTS.md`.
+2. **Follow protocol:** You must strictly follow the Git-Core Protocol. Do NOT track state in `TODO.md` or any unauthorized file.
+3. **Finish task correctly:** Execute the changes and ensure you run `./scripts/ai-report.ps1` before finishing the task.
+
 ## Mandatory Execution Loop
 
 ### Phase 0: Health Check
@@ -102,7 +110,7 @@ Planning artifacts are only valid at:
 
 ### Update Rule
 
-Before coding, read both planning files.  
+Before coding, read both planning files.
 After meaningful progress, update `TASK.md`.
 
 ## Forbidden Files (Outside Canonical Planning Path)
