@@ -166,7 +166,7 @@ get_file_group() {
             echo "chore:config"
             return
             ;;
-        .gitcore|.gitcore/*|.ai-core|.ai-core/*|.ai|.ai/*)
+        .gitcore|.gitcore/*)
             echo "docs:architecture"
             return
             ;;
