@@ -343,7 +343,17 @@ if ($templateAiDir) {
 }
 
 # Internal workflows to exclude from consumer projects
-$InternalWorkflows = @("build-tools.yml", "release.yml", "protocol-propagation.yml")
+$InternalWorkflows = @(
+    "build-tools.yml", 
+    "release.yml", 
+    "protocol-propagation.yml",
+    "aggregate-telemetry.yml",
+    "workflow-validator.yml",
+    "living-context.yml",
+    "ci-health.yml",
+    "commit-atomicity.yml",
+    "structure-validator.yml"
+)
 
 # Copy other directories
 $dirs = @(".github", "scripts", "docs")

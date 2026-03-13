@@ -217,14 +217,6 @@ jobs:
 
           done < /tmp/planned_tasks.txt
 
-      - name: 🔄 Trigger Dispatcher
-        if: inputs.dry_run != 'true' && steps.generate.outputs.task_count > 0
-        run: |
-          echo "🚀 Triggering Agent Dispatcher..."
-          gh workflow run agent-dispatcher.yml \
-            --field strategy=round-robin \
-            --field max_issues=${{ steps.generate.outputs.task_count }}
-
       - name: 📊 Summary
         run: |
           echo "## 🧠 Planner Agent Report" >> $GITHUB_STEP_SUMMARY

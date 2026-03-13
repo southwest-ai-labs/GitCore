@@ -100,6 +100,7 @@ jobs:
             echo "⚠️  Rust not available, falling back to PowerShell"
             pwsh ./scripts/guardian-core.ps1 \
               -PrNumber ${{ steps.pr.outputs.number }} \
+              -DryRun:$false \
               -CiMode \
               -DryRun:$false
           fi
