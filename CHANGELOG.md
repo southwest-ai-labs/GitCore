@@ -7,7 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.5.2] - 2026-03-13 🛡️ "Workflow Constraints & Installer Refining"
+
 ### Fixed
+
+- **🛡️ Guardian Agent**: Explicitly disabled DryRun inside the fallback PowerShell script `-DryRun:$false` so the evaluation outputs actually process in fallback scenarios without Rust.
+- **📬 User Notification System**: Re-architected PR pipeline loops to avoid `while read` subshell environments so report text isn't lost during the weekly email build steps.
+- **📦 Dependency Manager & Planner Agent**: Cleaned up obsolete workflow dispatches internally referencing discontinued processes like `post-quarantine-analysis` or GitCore-exclusive loops like `living-context`.
+- **🚀 Installation Scripts**: Added 6 missing GitCore internal workflows to the array of items to remove upon project copy in `install.ps1` and `install.sh`. Consumer projects will no longer inherit workflows like `aggregate-telemetry` or `living-context` that require GitCore-specific secrets.
 
 - **🧪 Test Suite Completeness**:
     - Created `docs/ADAPTIVE_WORKFLOWS.md` (missing file referenced in tests)

@@ -336,8 +336,7 @@ jobs:
               ---
               *Assigned by Dependency Sentinel - Git-Core Protocol*"
 
-              # Trigger post-quarantine analysis
-              gh workflow run post-quarantine-analysis.yml 2>/dev/null || true
+              # Note: post-quarantine-analysis is handled within this workflow now
             fi
           done
 
@@ -358,8 +357,8 @@ jobs:
           if echo "$LABELS" | grep -q "ready-to-adopt"; then
             echo "✅ PR followed proper quarantine flow"
 
-            # Trigger living context update
-            gh workflow run living-context.yml 2>/dev/null || true
+            # Note: living-context.yml is internal to GitCore and not triggered here
+
 
           elif echo "$LABELS" | grep -q "quarantine"; then
             echo "⚠️ PR was merged while still in quarantine!"

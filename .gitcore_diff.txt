@@ -1,0 +1,232 @@
+diff --git a/.github/ISSUE_TEMPLATE/bug.md b/.github/ISSUE_TEMPLATE/bug.md
+index 720110b..9b73a54 100644
+--- a/.github/ISSUE_TEMPLATE/bug.md
++++ b/.github/ISSUE_TEMPLATE/bug.md
+@@ -26,9 +26,14 @@ Paste relevant logs here
+ ```
+ 
+ ## 🌍 Environment
+-- OS: 
+-- Version: 
+-- Browser (if applicable): 
++- OS:
++- Version:
++- Browser (if applicable):
++
++## 📝 Notes for AI Agent (Jules & Copilot)
++> **Jules Instructions:**
++> 1. Read `.gitcore/ARCHITECTURE.md` and `AGENTS.md` before proceeding.
++> 2. Strictly follow the Git-Core Protocol (do not track state in `TODO.md` or any unauthorized file).
++> 3. Execute the changes and ensure you run `./scripts/ai-report.ps1` before finishing the task.
+ 
+-## 📝 Notes for AI Agent
+ Any special instructions for fixing this bug.
+diff --git a/.github/ISSUE_TEMPLATE/feature.md b/.github/ISSUE_TEMPLATE/feature.md
+index 90be529..9607bd5 100644
+--- a/.github/ISSUE_TEMPLATE/feature.md
++++ b/.github/ISSUE_TEMPLATE/feature.md
+@@ -18,5 +18,10 @@ How should this be implemented?
+ ## 🔄 Alternatives Considered
+ Other approaches you've thought about.
+ 
+-## 📝 Notes for AI Agent
++## 📝 Notes for AI Agent (Jules & Copilot)
++> **Jules Instructions:**
++> 1. Read `.gitcore/ARCHITECTURE.md` and `AGENTS.md` before proceeding.
++> 2. Strictly follow the Git-Core Protocol (do not track state in `TODO.md` or any unauthorized file).
++> 3. Execute the changes and ensure you run `./scripts/ai-report.ps1` before finishing the task.
++
+ Implementation hints or constraints.
+diff --git a/.github/ISSUE_TEMPLATE/task.md b/.github/ISSUE_TEMPLATE/task.md
+index 50ce851..6d86673 100644
+--- a/.github/ISSUE_TEMPLATE/task.md
++++ b/.github/ISSUE_TEMPLATE/task.md
+@@ -21,5 +21,10 @@ A clear description of what needs to be done.
+ ## 🔗 Related Issues
+ - #issue_number
+ 
+-## 📝 Notes for AI Agent
++## 📝 Notes for AI Agent (Jules & Copilot)
++> **Jules Instructions:**
++> 1. Read `.gitcore/ARCHITECTURE.md` and `AGENTS.md` before proceeding.
++> 2. Strictly follow the Git-Core Protocol (do not track state in `TODO.md` or any unauthorized file).
++> 3. Execute the changes and ensure you run `./scripts/ai-report.ps1` before finishing the task.
++
+ Any special instructions or context the AI should know.
+diff --git a/AGENTS.md b/AGENTS.md
+index b1152ec..1e38dc3 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -34,6 +34,14 @@ Use GitHub Issues as long-term state and `.gitcore/planning/TASK.md` as session
+ | `.gitcore/planning/TASK.md` | Active tasks, milestones, discovered work |
+ | `.github/copilot-instructions.md` | IDE-facing operational rules |
+ 
++## Jules Agent Integration
++
++When operating as the `Jules` agent, you MUST follow these initialization steps before proceeding with any assigned issue:
++
++1. **Read context mandatory:** Execute `cat .gitcore/ARCHITECTURE.md` and `cat AGENTS.md`.
++2. **Follow protocol:** You must strictly follow the Git-Core Protocol. Do NOT track state in `TODO.md` or any unauthorized file.
++3. **Finish task correctly:** Execute the changes and ensure you run `./scripts/ai-report.ps1` before finishing the task.
++
+ ## Mandatory Execution Loop
+ 
+ ### Phase 0: Health Check
+@@ -102,7 +110,7 @@ Planning artifacts are only valid at:
+ 
+ ### Update Rule
+ 
+-Before coding, read both planning files.  
++Before coding, read both planning files.
+ After meaningful progress, update `TASK.md`.
+ 
+ ## Forbidden Files (Outside Canonical Planning Path)
+diff --git a/LICENSE b/LICENSE
+index f0de1b7..ed1b001 100644
+--- a/LICENSE
++++ b/LICENSE
+@@ -1,110 +1,21 @@
+-Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)
++MIT License
+ 
+ Copyright (c) 2025 @iberi22
+ 
+-Git-Core Protocol - AI-Driven Project Management Template
+-
+-===============================================================================
+-
+-DUAL LICENSING MODEL
+-
+-This software is available under two licenses:
+-
+-1. COMMUNITY LICENSE (CC BY-NC-SA 4.0)
+-   For open source and non-commercial use.
+-   See terms below.
+-
+-2. COMMERCIAL LICENSE
+-   For commercial use, contact @iberi22 for licensing terms.
+-   See "COMMERCIAL USE" section below.
+-
+-===============================================================================
+-
+-COMMUNITY LICENSE - CC BY-NC-SA 4.0
+-
+-This work is licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License.
+-
+-You are free to:
+-  ✓ Share — copy and redistribute the material in any medium or format
+-  ✓ Adapt — remix, transform, and build upon the material
+-
+-Under the following terms:
+-  • Attribution — You must give appropriate credit to Git-Core Protocol by @iberi22,
+-    provide a link to the license, and indicate if changes were made.
+-    You may do so in any reasonable manner, but not in any way that suggests
+-    the licensor endorses you or your use.
+-
+-  • NonCommercial — You may NOT use the material for commercial purposes.
+-    This includes:
+-    - Selling this software or derivatives
+-    - Using it in commercial products without explicit permission
+-    - Offering paid services that primarily rely on this software
+-
+-  • ShareAlike — If you remix, transform, or build upon the material, you must
+-    distribute your contributions under the same license as the original.
+-
+-  • No additional restrictions — You may not apply legal terms or technological
+-    measures that legally restrict others from doing anything the license permits.
+-
+-Notices:
+-  You do not have to comply with the license for elements of the material in
+-  the public domain or where your use is permitted by an applicable exception
+-  or limitation.
+-
+-  No warranties are given. The license may not give you all of the permissions
+-  necessary for your intended use. For example, other rights such as publicity,
+-  privacy, or moral rights may limit how you use the material.
+-
+-===============================================================================
+-
+-ATTRIBUTION REQUIREMENT:
+-
+-When using Git-Core Protocol, you MUST include the following credit in your
+-project's README.md or documentation:
+-
+-  "This project uses Git-Core Protocol by @iberi22
+-   https://github.com/iberi22/Git-Core-Protocol
+-   Licensed under CC BY-NC-SA 4.0"
+-
+-For derivative works or projects built on top of Git-Core Protocol, you MUST
+-clearly state that your project is based on or powered by Git-Core Protocol.
+-
+-===============================================================================
+-
+-AUTHOR'S RESERVED RIGHTS (CRITICAL):
+-
+-The copyright holder (@iberi22) retains ALL commercial rights to this software.
+-
+-This means the author (@iberi22) may:
+-  ✓ Use this software in commercial products
+-  ✓ Sell products or services based on this software
+-  ✓ Create proprietary derivatives for commercial purposes
+-  ✓ License this software under different terms to third parties
+-  ✓ Sublicense commercial rights to partners or customers
+-
+-The NonCommercial restriction in CC BY-NC-SA 4.0 applies ONLY to third parties,
+-NOT to the original author/copyright holder.
+-
+-This reservation of rights is standard practice in dual-licensing models and
+-ensures the author can sustainably develop and maintain this open source project.
+-
+-===============================================================================
+-
+-COMMERCIAL USE (for third parties):
+-
+-If you wish to use Git-Core Protocol for commercial purposes, you must obtain
+-a commercial license from @iberi22.
+-
+-Commercial licensing options:
+-  • Startup License - For small teams (<10 employees)
+-  • Enterprise License - For larger organizations
+-  • OEM License - For embedding in your products
+-  • Custom License - For specific use cases
+-
+-Contact: https://github.com/iberi22
+-
+-===============================================================================
+-
+-Full license text: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+-
+-For human-readable summary: https://creativecommons.org/licenses/by-nc-sa/4.0/
++Permission is hereby granted, free of charge, to any person obtaining a copy
++of this software and associated documentation files (the "Software"), to deal
++in the Software without restriction, including without limitation the rights
++to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
++copies of the Software, and to permit persons to whom the Software is
++furnished to do so, subject to the following conditions:
++
++The above copyright notice and this permission notice shall be included in all
++copies or substantial portions of the Software.
++
++THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
++IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
++FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
++AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
++LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
++OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
++SOFTWARE.
+diff --git a/install.ps1 b/install.ps1
+index 976d623..8c6f4b9 100644
+--- a/install.ps1
++++ b/install.ps1
+@@ -515,9 +515,9 @@ if ($UpgradeMode) {
+ } else {
+     Write-Host "📋 Files installed:"
+     Write-Host "   .gitcore/ARCHITECTURE.md    - Document your architecture here"
+-    Write-Host "   .github/               - Copilot rules + workflows"
++    Write-Host "   .github/               - Jules issue templates + Copilot rules + workflows"
+     Write-Host "   scripts/               - Init and update scripts"
+-    Write-Host "   AGENTS.md              - Rules for all AI agents"
++    Write-Host "   AGENTS.md              - Rules for all AI agents (Copilot, Jules, etc)"
+ }
+ 
+ Write-Host ""

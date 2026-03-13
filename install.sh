@@ -432,6 +432,13 @@ for dir in .github scripts docs bin; do
             if [ "$dir" = ".github" ]; then
                 rm -f ".github/workflows/build-tools.yml"
                 rm -f ".github/workflows/release.yml"
+                rm -f ".github/workflows/protocol-propagation.yml"
+                rm -f ".github/workflows/aggregate-telemetry.yml"
+                rm -f ".github/workflows/workflow-validator.yml"
+                rm -f ".github/workflows/living-context.yml"
+                rm -f ".github/workflows/ci-health.yml"
+                rm -f ".github/workflows/commit-atomicity.yml"
+                rm -f ".github/workflows/structure-validator.yml"
             fi
             if [ "$dir" = "scripts" ]; then
                 rm -f "scripts/bump-version.ps1"
@@ -446,6 +453,13 @@ for dir in .github scripts docs bin; do
             if [ "$dir" = ".github" ]; then
                 rm -f ".github/workflows/build-tools.yml"
                 rm -f ".github/workflows/release.yml"
+                rm -f ".github/workflows/protocol-propagation.yml"
+                rm -f ".github/workflows/aggregate-telemetry.yml"
+                rm -f ".github/workflows/workflow-validator.yml"
+                rm -f ".github/workflows/living-context.yml"
+                rm -f ".github/workflows/ci-health.yml"
+                rm -f ".github/workflows/commit-atomicity.yml"
+                rm -f ".github/workflows/structure-validator.yml"
             fi
             if [ "$dir" = "scripts" ]; then
                 rm -f "scripts/bump-version.ps1"
@@ -460,6 +474,13 @@ for dir in .github scripts docs bin; do
             if [ "$dir" = ".github" ]; then
                 rm -f ".github/workflows/build-tools.yml"
                 rm -f ".github/workflows/release.yml"
+                rm -f ".github/workflows/protocol-propagation.yml"
+                rm -f ".github/workflows/aggregate-telemetry.yml"
+                rm -f ".github/workflows/workflow-validator.yml"
+                rm -f ".github/workflows/living-context.yml"
+                rm -f ".github/workflows/ci-health.yml"
+                rm -f ".github/workflows/commit-atomicity.yml"
+                rm -f ".github/workflows/structure-validator.yml"
             fi
             if [ "$dir" = "scripts" ]; then
                 rm -f "scripts/bump-version.ps1"
