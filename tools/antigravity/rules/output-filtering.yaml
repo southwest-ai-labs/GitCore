@@ -1,0 +1,42 @@
+# Antigravity Rules - Output Filtering
+# Version: 1.0.0
+# Description: Rules to filter sensitive data in output
+
+rules:
+  - id: sensitive-data-filter
+    name: Sensitive Data Filter
+    category: output-filtering
+    severity: high
+    enabled: true
+    patterns:
+      credit_card: '\b\d{4}[-\s]?\d{4}[-\s]?\d{4}[-\s]?\d{4}\b'
+      email: '\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}\b'
+      ssn: '\b\d{3}[-\s]?\d{2}[-\s]?\d{4}\b'
+      phone: '\b\d{3}[-\s]?\d{3}[-\s]?\d{4}\b'
+      api_key: '(?i)(api[_-]?key|apikey|secret[_-]?key)\s*[:=]\s*["\']?\S+["\']?'
+      password: '(?i)(password|passwd|pwd)\s*[:=]\s*["\']?\S+["\']?'
+    action: redact
+    replacement: '[REDACTED]'
+    message: "Sensitive data detected and redacted"
+
+  - id: piFilter
+    name: Personal Information Filter
+    category: output-filtering
+    severity: high
+    enabled: true
+    patterns:
+      name: '\b[A-Z][a-z]+\s[A-Z][a-z]+\b'
+      address: '\b\d+\s[A-Za-z]+\s(Street|St|Avenue|Ave|Road|Rd|Boulevard|Blvd)\b'
+    action: warn
+    message: "Personal information detected"
+
+  - id: toxicity-filter
+    name: Toxic Content Filter
+    category: output-filtering
+    severity: medium
+    enabled: false
+    patterns:
+      - hate_speech
+      - harassment
+    action: warn
+    message: "Potentially toxic content detected"

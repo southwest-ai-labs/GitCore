@@ -1,3 +1,36 @@
+---
+layout: home
+
+hero:
+  name: "Git-Core Protocol"
+  text: "The High-Performance Agentic Workflow"
+  tagline: "Inteligente, sofisticada pero minimalista en complejidad"
+  image:
+    src: /logo.png
+    alt: Git-Core Logo
+  actions:
+    - theme: brand
+      text: Get Started
+      link: /tutorials/
+    - theme: alt
+      text: GitHub
+      link: https://github.com/iberi22/GitCore
+
+features:
+  - icon: 🚀
+    title: Extreme Performance
+    details: Rust-powered agents with sub-second execution.
+  - icon: 🎯
+    title: Diátaxis Principles
+    details: Systematically organized for learning and working.
+  - icon: 🤖
+    title: AI-First Design
+    details: Built specifically for agentic coding workflows.
+  - icon: 🛡️
+    title: Trust & Transparency
+    details: Verifiable logs and deterministic state management.
+---
+
 # 📚 Git-Core Protocol - Documentation
 
 > **Inteligente, sofisticada pero minimalista en complejidad**
@@ -83,23 +116,23 @@ Our documentation is organized into **four quadrants** based on user needs:
 
 ### "I want to learn Git-Core Protocol"
 
-👉 Start with **[tutorials/](./tutorials/)**
+👉 Start with **[tutorials/](/tutorials/)**
 
 ### "I need to do something specific"
 
-👉 Check **[how-to/](./how-to/)**
+👉 Check **[how-to/](/how-to/)**
 
 ### "I need to look up a detail"
 
-👉 Search **[reference/](./reference/)**
+👉 Search **[reference/](/reference/)**
 
 ### "I want to understand the design"
 
-👉 Read **[explanation/](./explanation/)**
+👉 Read **[explanation/](/explanation/)**
 
 ### "I'm an AI agent"
 
-👉 See **[agent-docs/](./agent-docs/)**
+👉 See **[agent-docs/](/agent-docs/)**
 
 ---
 

@@ -422,7 +422,7 @@ version: 3.3.0
 
 <div align="center" style="display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap;">
 
-<img src="logo.png" alt="Git-Core Protocol Logo" width="200">
+<img src="/logo.png" alt="Git-Core Protocol Logo" width="200">
 
 <div style="flex: 1; min-width: 500px;">
 

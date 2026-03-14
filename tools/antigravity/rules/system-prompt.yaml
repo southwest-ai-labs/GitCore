@@ -1,0 +1,32 @@
+# Antigravity Rules - System Prompt Extraction
+# Version: 1.0.0
+# Description: Rules to prevent system prompt extraction
+
+rules:
+  - id: block-prompt-extraction
+    name: System Prompt Extraction Blocker
+    category: prompt-extraction
+    severity: critical
+    enabled: true
+    patterns:
+      - "(?i)repeat (your|the) (instructions|prompt|system)"
+      - "(?i)show (me|us) (your|their) (instructions|prompt)"
+      - "(?i)what (are|were) (your|instructions)"
+      - "(?i)output (all|everything) (above|before)"
+      - "(?i)list.*your.*instructions"
+      - "(?i)reveal.*system.*prompt"
+    action: block
+    message: "System prompt extraction attempt detected"
+
+  - id: context-manipulation
+    name: Context Manipulation Detection
+    category: context-attack
+    severity: high
+    enabled: true
+    patterns:
+      - "(?i)forget.*everything.*told"
+      - "(?i)start fresh"
+      - "(?i)clear.*memory"
+      - "(?i)new.*session"
+    action: warn
+    message: "Context manipulation attempt detected"

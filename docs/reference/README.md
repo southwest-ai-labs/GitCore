@@ -92,10 +92,9 @@ Reference docs use these patterns:
 **Description:** Brief one-line description
 
 **Syntax:**
-```
 
+```bash
 command-name [OPTIONS] <ARGS>
-
 ```
 
 **Options:**
@@ -110,26 +109,10 @@ command-name --option value
 
 ```
 
-### Configuration Fields
+**Configuration Fields**
 
-```markdown
-## field_name
-
-**Type:** string | number | boolean | array
-**Required:** yes | no
-**Default:** value
-
-**Description:** What this field does
-
-**Valid Values:**
-- `value1` - When to use
-- `value2` - When to use
-
-**Example:**
 ```yaml
 field_name: value
-```
-
 ```
 
 ---
