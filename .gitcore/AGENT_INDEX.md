@@ -3,7 +3,7 @@ title: "Agent Index"
 type: INDEX
 id: "index-agents"
 created: 2025-12-01
-updated: 2026-03-03
+updated: 2026-03-13
 project: Git-Core-Protocol
 protocol_version: 3.5.1
 ---
@@ -19,14 +19,34 @@ protocol_version: 3.5.1
 | `@protocol-claude` | Structured engineering and reviews | complex integration tasks |
 | `@protocol-gemini` | Large-context analysis | wide-scope analysis/refactor |
 | `@router` | Dispatch assistant | issue triage and routing |
+| `@src-generator` | **SRC** - Generate/Update documentation | `needs-src`, `update-src` labels |
+| `@protocol-validator` | **SRC** - Validate implementation vs requirements | `validate-src` label |
+
+## SRC Routing (Software Requirements Specification)
+
+| Trigger | Agent | Action |
+|---------|-------|--------|
+| `needs-src` | @src-generator | Generate new SRC from code analysis |
+| `update-src` | @src-generator | Update existing SRC documents |
+| `validate-src` | @protocol-validator | Validate code against SRC requirements |
+| `src-review` | @architect | Review and approve SRC |
 
 ## Context Load Order
 
 ```bash
+# Core protocol
 cat .gitcore/ARCHITECTURE.md
 cat .gitcore/features.json
 cat .gitcore/planning/PLANNING.md
 cat .gitcore/planning/TASK.md
+
+# SRC context (when applicable)
+cat .gitcore/SRC_CONFIG.md
+cat .gitcore/SDLC_WORKFLOW.md
+cat DOCS/SRC/index.md
+cat DOCS/SRC/REQUIREMENTS.md
+
+# Research
 cat docs/agent-docs/RESEARCH_STACK_CONTEXT.md
 ```
 
@@ -36,4 +56,78 @@ cat docs/agent-docs/RESEARCH_STACK_CONTEXT.md
 2. Implementation goes to `@protocol-codex` or `@protocol-claude`.
 3. Large context tasks go to `@protocol-gemini`.
 4. Routing metadata is maintained by `@router`.
+5. **SRC generation** goes to `@src-generator` (label: `needs-src` or `update-src`).
+6. **SRC validation** goes to `@protocol-validator` (label: `validate-src`).
 
+## SRC Commands (gc CLI)
+
+```bash
+gc src init          # Initialize DOCS/SRC structure
+gc src scan          # Scan code and generate requirements
+gc src validate      # Validate implementation vs SRC
+gc src diff          # Show gaps between code and requirements
+gc sdlc status       # Show SDLC status
+```
+
+## SDLC Flow
+
+```
+Issue (needs-src) → @src-generator → SRC Generated → @architect approves
+    ↓
+Implementation (@protocol-codex) → Commit with SRC refs
+    ↓
+PR → @protocol-validator validates → Merge
+```
+
+## Cortex Integration
+
+GitCore integrates with Cortex Memory System for centralized SRC documentation.
+
+### Configuration
+
+Edit `.gitcore/cortex-config.json` to configure connection.
+
+### Sync Commands
+
+```bash
+# Sync SRC to Cortex
+python scripts/gc-cortex-sync.py sync
+
+# Query Cortex
+python scripts/gc-cortex-sync.py query --query "authentication"
+
+# Check status
+python scripts/gc-cortex-sync.py status
+```
+
+### MCP Tools for Agents
+
+| Tool | Description |
+|------|-------------|
+| `get_src_context` | Get context for a query from Cortex |
+| `search_src_documents` | Search SRC documents by keywords |
+| `get_module_spec` | Get module specification |
+| `list_project_src` | List all SRC documents |
+
+### Context Load Order (with Cortex)
+
+```bash
+# Check if Cortex is available
+# If yes, load from Cortex:
+cat cortex:src:project:requirements
+cat cortex:src:project:architecture
+
+# If not, fall back to local
+cat DOCS/SRC/REQUIREMENTS.md
+cat DOCS/SRC/ARCHITECTURE.md
+```
+
+### Workflow
+
+```
+GitHub Push → Workflow Triggered → Sync to Cortex → Agents Query Cortex
+```
+
+---
+
+*Updated: 2026-03-13 - Added SRC system + Cortex integration*

@@ -5,9 +5,9 @@
     "protocol_version": "3.5.1",
     "created": "2025-12-05",
     "last_verified": "2026-03-03",
-    "total_features": 8,
-    "passing": 4,
-    "failing": 4
+    "total_features": 11,
+    "passing": 5,
+    "failing": 6
   },
   "features": [
     {
@@ -129,6 +129,52 @@
       "github_issue": null,
       "last_tested": null,
       "notes": "Pending enforcement implementation."
+    },
+    {
+      "id": "src_documentation_system",
+      "category": "documentation",
+      "description": "Sistema SRC de documentacion automatica en DOCS/SRC con estructura IEEE 830",
+      "steps": [
+        "Crear estructura DOCS/SRC en GitCore",
+        "Crear SRC_CONFIG.md con configuracion",
+        "Crear SDLC_WORKFLOW.md con flujo",
+        "Configurar agent routing para @src-generator"
+      ],
+      "passes": true,
+      "verified_by": "manual",
+      "github_issue": null,
+      "last_tested": "2026-03-13",
+      "notes": "Estructura SRC creada y configurada."
+    },
+    {
+      "id": "src_agent_routing",
+      "category": "documentation",
+      "description": "Agentes @src-generator y @protocol-validator configurados en AGENT_INDEX.md",
+      "steps": [
+        "Agregar @src-generator al agent index",
+        "Agregar @protocol-validator al agent index",
+        "Definir triggers para routing SRC"
+      ],
+      "passes": true,
+      "verified_by": "manual",
+      "github_issue": null,
+      "last_tested": "2026-03-13",
+      "notes": "Agent routing SRC configurado."
+    },
+    {
+      "id": "src_cli_commands",
+      "category": "documentation",
+      "description": "Comandos gc src init, gc src scan, gc src validate documentados",
+      "steps": [
+        "Documentar comandos en AGENT_INDEX.md",
+        "Agregar a SDLC_WORKFLOW.md",
+        "Referenciar en SRC_CONFIG.md"
+      ],
+      "passes": true,
+      "verified_by": "manual",
+      "github_issue": null,
+      "last_tested": "2026-03-13",
+      "notes": "Comandos documentados."
     }
   ],
   "verification_commands": {

@@ -55,7 +55,7 @@ jobs:
     permissions:
       contents: read
       security-events: write
-    
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -93,10 +93,10 @@ jobs:
           # Check if Python dependencies exist
           if [ -f "requirements.txt" ] || [ -f "Pipfile" ] || [ -f "pyproject.toml" ]; then
             echo "python_available=true" >> $GITHUB_ENV
-            
+
             # Install pip-audit
             pip install pip-audit -q
-            
+
             # Run pip-audit
             pip-audit --format sarif > pip-audit-results.sarif || true
             echo "pip-audit completed"
@@ -133,7 +133,7 @@ jobs:
     permissions:
       contents: read
       security-events: write
-    
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -167,7 +167,7 @@ jobs:
           docker run --rm -v "$PWD:/pwd" \
             trufflesecurity/trufflehog:latest filesystem /pwd \
             --json --no-update > trufflehog-results.json || true
-          
+
           # Convert to SARIF if results exist
           if [ -s trufflehog-results.json ]; then
             echo "Secrets detected - see results above"
@@ -189,7 +189,7 @@ jobs:
     permissions:
       contents: read
       security-events: write
-    
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -230,7 +230,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-    
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -243,14 +243,14 @@ jobs:
         run: |
           if [ -f "package.json" ]; then
             npm install --legacy-peer-deps 2>/dev/null || true
-            
+
             # Get all licenses
             npm list --all --json | jq -r '
-              .dependencies | to_entries[] | 
-              select(.value.license != null) | 
+              .dependencies | to_entries[] |
+              select(.value.license != null) |
               "\(.key): \(.value.license)"
             ' > npm-licenses.txt || true
-            
+
             echo "NPM license audit completed"
           fi
 
@@ -262,10 +262,10 @@ jobs:
           echo "" >> license-report.md
           echo "### Problematic Licenses Check" >> license-report.md
           echo "" >> license-report.md
-          
+
           # Define problematic licenses
           PROBLEMATIC="GPL-3.0 AGPL-3.0 LGPL-3.0 SSPL-1.0"
-          
+
           # Check NPM
           if [ -f "npm-licenses.txt" ]; then
             echo "### NPM Dependencies" >> license-report.md
@@ -278,7 +278,7 @@ jobs:
               done
             done < npm-licenses.txt
           fi
-          
+
           # Check Python
           if [ -f "requirements.txt" ]; then
             echo "### Python Dependencies" >> license-report.md
@@ -286,10 +286,10 @@ jobs:
             pip install pip-licenses -q 2>/dev/null || true
             pip-licenses 2>/dev/null | grep -iE "GPL|AGPL|LGPL|SSPL" >> license-report.md || echo "No problematic licenses found" >> license-report.md
           fi
-          
+
           echo "" >> license-report.md
           echo "License audit completed at $(date)" >> license-report.md
-          
+
           cat license-report.md
 
       - name: Post license report
@@ -307,7 +307,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-    
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -318,7 +318,7 @@ jobs:
         run: |
           echo "## 🛡️ Security Headers Check" > headers-report.md
           echo "" >> headers-report.md
-          
+
           # Check common security header files
           FILES_TO_CHECK=(
             ".htaccess"
@@ -327,14 +327,14 @@ jobs:
             "config/security.json"
             "public/_headers"
           )
-          
+
           echo "### Configuration Files" >> headers-report.md
           echo "" >> headers-report.md
-          
+
           for file in "${FILES_TO_CHECK[@]}"; do
             if [ -f "$file" ]; then
               echo "✅ Found: $file" >> headers-report.md
-              
+
               # Check for security headers
               if grep -qi "X-Frame-Options" "$file"; then
                 echo "  - X-Frame-Options: ✅" >> headers-report.md
@@ -350,10 +350,10 @@ jobs:
               fi
             fi
           done
-          
+
           echo "" >> headers-report.md
           echo "*Note: This checks for security header configurations. For live URL testing, deploy first.*" >> headers-report.md
-          
+
           cat headers-report.md
 
       - name: Post headers summary
@@ -373,9 +373,9 @@ jobs:
     permissions:
       contents: read
       pull-requests: write
-    
+
     if: always() && github.event_name == 'pull_request'
-    
+
     steps:
       - name: Create final summary
         run: |
