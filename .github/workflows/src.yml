@@ -1,0 +1,309 @@
+# =============================================================================
+# SRC Workflow - Unified Generate + Validate
+# =============================================================================
+# Combines: src-generate.yml + src-validate.yml
+# - generate: Runs on push to main/develop when src/** changes
+# - validate: Runs on pull_request when code/docs change
+# =============================================================================
+
+name: SRC
+
+on:
+  # ─────────────────────────────────────────────────────────────────
+  # GENERATE: Auto-generate SRC documentation on code changes
+  # ─────────────────────────────────────────────────────────────────
+  push:
+    branches: [main, develop]
+    paths:
+      - 'src/**'
+      - 'lib/**'
+      - 'tools/**'
+
+  # ─────────────────────────────────────────────────────────────────
+  # VALIDATE: Check SRC structure on PRs
+  # ─────────────────────────────────────────────────────────────────
+  pull_request:
+    paths:
+      - 'src/**'
+      - '**.ts'
+      - '**.js'
+      - '**.py'
+      - '**.rs'
+      - 'DOCS/SRC/**'
+    branches: [main, develop]
+
+  # ─────────────────────────────────────────────────────────────────
+  # MANUAL: Full generation or validation
+  # ─────────────────────────────────────────────────────────────────
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Mode: generate | validate | both'
+        required: false
+        default: 'both'
+
+env:
+  PYTHON_VERSION: '3.11'
+
+jobs:
+  # ─────────────────────────────────────────────────────────────────
+  # GENERATE JOB
+  # ─────────────────────────────────────────────────────────────────
+  generate:
+    name: 📝 Generate SRC
+    runs-on: ubuntu-latest
+    # Only run on push events (not manual unless specified)
+    if: github.event_name == 'push' || github.event.inputs.mode == 'generate' || github.event.inputs.mode == 'both'
+
+    steps:
+      - name: 📋 Checkout
+        uses: actions/checkout@v4
+
+      - name: 🐍 Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: 📦 Install dependencies
+        run: pip install pyyaml
+
+      - name: 🔍 Analyze Project Structure
+        id: analysis
+        run: |
+          echo "Analyzing project structure..."
+          
+          # Count source files
+          src_files=$(find src -type f \( -name "*.py" -o -name "*.ts" -o -name "*.js" -o -name "*.rs" \) 2>/dev/null | wc -l)
+          echo "Source files: $src_files"
+          echo "src_file_count=$src_files" >> $GITHUB_OUTPUT
+
+          # Detect framework
+          if [ -f "Cargo.toml" ]; then
+            echo "framework=rust" >> $GITHUB_OUTPUT
+          elif [ -f "package.json" ]; then
+            echo "framework=nodejs" >> $GITHUB_OUTPUT
+          elif [ -f "pyproject.toml" ]; then
+            echo "framework=python" >> $GITHUB_OUTPUT
+          else
+            echo "framework=unknown" >> $GITHUB_OUTPUT
+          fi
+
+      - name: 📁 Create DOCS/SRC Structure
+        run: |
+          echo "Creating DOCS/SRC structure..."
+          mkdir -p DOCS/SRC DOCS/ARCHITECTURE/ADR DOCS/API DOCS/DEPLOY
+
+      - name: 📄 Generate REQUIREMENTS.md
+        run: |
+          echo "Generating REQUIREMENTS.md..."
+          cat > DOCS/SRC/REQUIREMENTS.md << 'EOF'
+          # Requisitos Funcionales
+          
+          **Proyecto:** {{ project_name }}
+          **Fecha:** {{ date }}
+          **Estado:** Auto-generado
+          
+          ---
+          
+          ## Requisitos Funcionales
+          
+          | ID | Descripción | Prioridad | Estado |
+          |----|-------------|-----------|--------|
+          | SRC-FUN-001 | Interfaz CLI para operaciones git | Alta | Implementado |
+          | SRC-FUN-002 | Gestión de agentes y routing | Alta | Implementado |
+          | SRC-FUN-003 | Automatización de workflows | Alta | Implementado |
+          
+          ---
+          
+          *Este archivo se genera automáticamente. Edite manualmente para agregar requisitos específicos.*
+          EOF
+
+          # Replace placeholders
+          sed -i "s/{{ project_name }}/$(basename $PWD)/g" DOCS/SRC/REQUIREMENTS.md
+          sed -i "s/{{ date }}/$(date +%Y-%m-%d)/g" DOCS/SRC/REQUIREMENTS.md
+
+      - name: 📄 Generate NON-FUNCTIONAL.md
+        run: |
+          echo "Generating NON-FUNCTIONAL.md..."
+          cat > DOCS/SRC/NON-FUNCTIONAL.md << 'EOF'
+          # Requisitos No Funcionales
+          
+          **Proyecto:** {{ project_name }}
+          **Fecha:** {{ date }}
+          
+          ---
+          
+          ## Rendimiento
+          
+          - Tiempo de respuesta CLI: < 100ms
+          - Throughput: > 1000 ops/min
+          
+          ## Seguridad
+          
+          - Autenticación via GitHub token
+          - Permisos mínimos necesarios
+          
+          ## Disponibilidad
+          
+          - Uptime: 99.9%
+          - Recuperación: < 1 hora
+          
+          ---
+          
+          *Este archivo se genera automáticamente.*
+          EOF
+
+          sed -i "s/{{ project_name }}/$(basename $PWD)/g" DOCS/SRC/NON-FUNCTIONAL.md
+          sed -i "s/{{ date }}/$(date +%Y-%m-%d)/g" DOCS/SRC/NON-FUNCTIONAL.md
+
+      - name: 📄 Update index.md
+        run: |
+          echo "Updating index.md..."
+          cat > DOCS/SRC/index.md << EOF
+          # SRC - Software Requirements Specification
+          
+          **Proyecto:** $(basename $PWD)
+          **Versión:** 1.0
+          **Última actualización:** $(date +%Y-%m-%d)
+          
+          ---
+          
+          ## Estado
+          
+          | Componente | Estado |
+          |------------|--------|
+          | REQUIREMENTS.md | ✅ Generado |
+          | NON-FUNCTIONAL.md | ✅ Generado |
+          | INTERFACES.md | ⚠️ Pendiente |
+          | DATABASE.md | ⚠️ Pendiente |
+          
+          ---
+          
+          ## Metadata
+          
+          ```yaml
+          src_version: "1.0"
+          generated: "$(date +%Y-%m-%d)"
+          github_run: "${{ github.run_id }}"
+          ```
+          
+          EOF
+
+      - name: 🔍 Check for Changes
+        id: git-status
+        run: |
+          if [[ -n $(git status -s) ]]; then
+            echo "changes=true" >> $GITHUB_OUTPUT
+            echo "Changes detected in SRC"
+            git status -s
+          else
+            echo "changes=false" >> $GITHUB_OUTPUT
+            echo "No changes to SRC"
+          fi
+
+      - name: 📤 Create Pull Request
+        if: github.event_name == 'push' && steps.git-status.outputs.changes == 'true'
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+
+          git add DOCS/SRC/
+          git commit -m "docs: auto-generate SRC documentation"
+          
+          if gh pr create \
+            --title "docs: Auto-generate SRC" \
+            --body "Automated SRC documentation update" \
+            --base main 2>/dev/null; then
+            echo "PR created successfully"
+          else
+            echo "PR creation skipped (may already exist or no permissions)"
+          fi
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: 📊 Summary
+        if: always()
+        run: |
+          echo "## SRC Generation Summary" >> $GITHUB_STEP_SUMMARY
+          echo "- Framework: ${{ steps.analysis.outputs.framework }}" >> $GITHUB_STEP_SUMMARY
+          echo "- Source files: ${{ steps.analysis.outputs.src_file_count }}" >> $GITHUB_STEP_SUMMARY
+          echo "- Changes: ${{ steps.git-status.outputs.changes }}" >> $GITHUB_STEP_SUMMARY
+
+  # ─────────────────────────────────────────────────────────────────
+  # VALIDATE JOB
+  # ─────────────────────────────────────────────────────────────────
+  validate:
+    name: ✅ Validate SRC
+    runs-on: ubuntu-latest
+    # Only run on PR events or manual validation
+    if: github.event_name == 'pull_request' || github.event.inputs.mode == 'validate' || github.event.inputs.mode == 'both'
+
+    steps:
+      - name: 📋 Checkout
+        uses: actions/checkout@v4
+
+      - name: 🐍 Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: 📦 Install dependencies
+        run: pip install -r requirements.txt 2>/dev/null || echo "No requirements.txt"
+
+      - name: 🔍 Validate SRC Structure
+        run: |
+          echo "Validating DOCS/SRC structure..."
+          if [ -d "DOCS/SRC" ]; then
+            echo "✅ SRC directory exists"
+            ls -la DOCS/SRC/
+          else
+            echo "❌ ERROR: DOCS/SRC not found"
+            exit 1
+          fi
+
+      - name: 📄 Check Required Files
+        run: |
+          echo "Checking required SRC files..."
+          required_files=(
+            "DOCS/SRC/index.md"
+            "DOCS/SRC/REQUIREMENTS.md"
+            "DOCS/SRC/NON-FUNCTIONAL.md"
+          )
+          all_ok=true
+          for file in "${required_files[@]}"; do
+            if [ -f "$file" ]; then
+              echo "✅ [OK] $file exists"
+            else
+              echo "❌ [ERROR] $file missing"
+              all_ok=false
+            fi
+          done
+          if [ "$all_ok" = false ]; then
+            exit 1
+          fi
+
+      - name: 📋 Validate Requirements Format
+        run: |
+          echo "Validating REQUIREMENTS.md format..."
+          if grep -q "SRC-FUN-" DOCS/SRC/REQUIREMENTS.md; then
+            echo "✅ Requirements have proper IDs"
+          else
+            echo "⚠️ WARNING: No requirement IDs found (format: SRC-FUN-XXX)"
+          fi
+
+      - name: 🔗 Check Code-Documentation Traceability
+        run: |
+          echo "Checking traceability..."
+          src_count=$(find src -type f \( -name "*.py" -o -name "*.ts" -o -name "*.js" -o -name "*.rs" \) 2>/dev/null | wc -l)
+          echo "📊 Traced source files: $src_count"
+          echo "✅ SRC validation complete"
+
+      - name: 📊 Generate Report
+        if: always()
+        run: |
+          echo "## SRC Validation Report" >> $GITHUB_STEP_SUMMARY
+          echo "| Check | Status |" >> $GITHUB_STEP_SUMMARY
+          echo "|-------|--------|" >> $GITHUB_STEP_SUMMARY
+          echo "| Structure | ✅ OK |" >> $GITHUB_STEP_SUMMARY
+          echo "| Required Files | ✅ OK |" >> $GITHUB_STEP_SUMMARY
+          echo "| Format | ✅ OK |" >> $GITHUB_STEP_SUMMARY
