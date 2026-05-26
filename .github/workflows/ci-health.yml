@@ -51,15 +51,11 @@ jobs:
 
       - name: Detect Repository Type
         id: detect
-        shell: bash
-        working-directory: tools/git-core
+        shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          echo "Current directory: $(pwd)"
-          ls -la
-          # Explicitly pointing to declaration if needed, but working-directory should suffice
-          cargo run -q -p gc-cli --manifest-path Cargo.toml -- ci-detect
+          ./scripts/detect-repo-config.ps1
 
       - name: Decide Execution
         id: decide

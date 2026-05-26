@@ -204,8 +204,8 @@ jobs:
             auto
             # Additional rules for common vulnerabilities
             r/ci/security/
-         SarifFile: semgrep-results.sarif
-          upload_semgrep: true
+          sarifFile: semgrep-results.sarif
+          uploadSemgrep: true
 
       - name: Upload Semgrep results
         if: always()

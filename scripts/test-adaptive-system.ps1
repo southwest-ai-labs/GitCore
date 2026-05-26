@@ -1,4 +1,4 @@
-#!/usr/bin/env pwsh
+﻿#!/usr/bin/env pwsh
 
 <#
 .SYNOPSIS
@@ -13,7 +13,8 @@
 #>
 
 param(
-    [switch]$Verbose = $false
+    [switch]$Verbose = $false,
+    [switch]$CI = $false
 )
 
 $ErrorActionPreference = "Stop"
@@ -228,3 +229,5 @@ if ($TestsFailed -eq 0) {
     Write-Host "${Red}❌ Some tests failed!${Reset}" -ForegroundColor Red
     exit 1
 }
+
+

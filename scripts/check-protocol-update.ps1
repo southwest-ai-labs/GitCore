@@ -1,4 +1,4 @@
-# scripts/check-protocol-update.ps1
+﻿# scripts/check-protocol-update.ps1
 # 🔍 Check if Git-Core Protocol needs updating (PowerShell)
 #
 # Usage:
@@ -90,3 +90,4 @@ foreach ($file in $FILES) {
 Write-Host "`n✅ Git-Core Protocol updated to $LATEST_VERSION" -ForegroundColor Green
 Write-Host "`n📝 Don't forget to commit the changes:" -ForegroundColor Yellow
 Write-Host "   git add -A; git commit -m `"chore: 🔄 Update Git-Core Protocol to $LATEST_VERSION`"" -ForegroundColor White
+

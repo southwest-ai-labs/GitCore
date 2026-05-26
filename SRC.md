@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document provides a comprehensive reference to the GitCore source code structure.
+This document provides a comprehensive reference to the GitCore Protocol structure.
 
 ---
 
@@ -10,49 +10,50 @@ This document provides a comprehensive reference to the GitCore source code stru
 
 ```
 GitCore/
-├── bin/           # Binary entry points
-├── docs/          # Documentation
-├── tools/         # CLI tools and utilities
-├── scripts/       # Build and utility scripts
-├── tests/         # Test suites
-├── templates/     # Project templates
-├── telemetry/     # Telemetry and analytics
-└── .gitcore/      # GitCore metadata
+├── .github/       # Workflows, issue templates, and agent definitions
+│   ├── agents/    # Model-specific agent context files
+│   └── workflows/ # CI/CD and automation actions
+├── .gitcore/      # Protocol metadata, features, planning, and state
+│   └── planning/  # PLANNING.md and TASK.md contracts
+├── docs/          # Protocol documentation and guides
+├── scripts/       # Shell scripts (PowerShell & Bash) for automation
+├── templates/     # Project bootstrap templates
+├── tests/         # Integration and sanity test suites
+└── README.md      # Protocol overview and quick start guide
 ```
 
 ---
 
-## Core Modules
+## Core Components
 
-### tools/
+### .gitcore/
+**Purpose:** Stores configuration and execution state. The `planning/` directory contains `PLANNING.md` and `TASK.md`, which serve as the single source of truth for session tracking.
 
-**Purpose:** CLI tools including git-core, atomicity-checker, context-research-agent.
+### .github/agents/
+**Purpose:** Model-specific guidelines that gear LLMs (Gemini, Claude, OpenCode, Jules) into GitCore-compliant behaviors.
 
-### docs/
+### scripts/
+**Purpose:** Automation shims written natively in PowerShell (`.ps1`) and Bash (`.sh`) to synchronize issues, analyze repository state, and generate reports.
 
-**Purpose:** Project documentation.
-
-### bin/
-
-**Purpose:** Binary entry points.
+### tests/
+**Purpose:** Local suite to validate the integrity of protocol metadata, paths, and version compliance across files.
 
 ---
 
-## Build & Run
+## How to Verify Protocol Health
+
+Since GitCore is a template protocol, there is no build/compilation step. Validation is performed directly via integration scripts:
 
 ```bash
-# Install dependencies
-npm install
+# On Windows
+pwsh .\scripts\test-integration.ps1
 
-# Build
-npm run build
-
-# CLI usage
-node bin/gc-cli.js <command>
+# On Unix/macOS
+bash ./scripts/test-adaptive-system.sh
 ```
 
 ---
 
-*Document version: 1.0*
-*Last updated: 2026-03-16*
+*Document version: 3.6.0*
+*Last updated: 2026-05-26*
 *Part of GitCore Protocol*

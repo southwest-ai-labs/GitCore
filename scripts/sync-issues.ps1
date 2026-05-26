@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Sincroniza issues locales (.md) con GitHub Issues
 
@@ -315,3 +315,4 @@ if ($mapping.Count -eq 0) {
         Write-Host "  $($kvp.Key) → #$($kvp.Value)" -ForegroundColor Gray
     }
 }
+

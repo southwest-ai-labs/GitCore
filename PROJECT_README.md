@@ -20,17 +20,17 @@ AI coding assistants lose context, produce inconsistent commits, and don't follo
 
 | Component | Technology |
 |-----------|------------|
-| CLI | Rust (`gc-cli`) |
-| Scripts | Bash + PowerShell |
+| CLI / Core | Pure Git & GitHub CLI (`git`, `gh`) |
+| Scripts | Bash + PowerShell (nativos) |
 | CI/CD | GitHub Actions (adaptive) |
-| Agents | Claude, Gemini, Grok, Copilot |
+| Agents | Claude, Gemini, OpenCode, Jules |
 
 ## Architecture Overview
 
 ```
 Git-Core Protocol
-├── gc CLI (Rust)         → Main CLI tool
-├── Scripts               → PowerShell/Bash utilities
+├── Git & GitHub CLI      → Core tools for repository state
+├── Scripts               → Native PowerShell/Bash workflow shims
 ├── Agent Roles           → Context Injector (Software, Research, Security, etc.)
 ├── Adaptive Workflows     → Public/Private repo optimization
 ├── Evolution Protocol    → Self-improvement cycle
@@ -50,17 +50,18 @@ Git-Core Protocol
 ## Quick Start
 
 ```bash
-# Install CLI
-cargo install git-core-cli
-gc init
+# Inicializar GitCore en tu proyecto
+cd mi-proyecto
+pwsh ./scripts/init_project.ps1   # Windows
+bash ./scripts/init_project.sh    # Unix
 
-# Or use shell scripts
+# O instalar vía script remoto
 curl -fsSL https://raw.githubusercontent.com/iberi22/Git-Core-Protocol/main/install.sh | bash
 ```
 
 ## Status
 
-**Production Ready** - v3.5.1
+**Production Ready** - v3.6.0
 
 ## License
 

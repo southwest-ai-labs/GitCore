@@ -1,14 +1,11 @@
 # Auto-Assign Issues - Automatically assign issues when mentioned or labeled
-# Simple workflow for AI-first development
+# SWAL Pipeline: Routes to Jules/OpenCode/Gemini/Claude instead of Copilot
 
 name: 🎯 Auto-Assign Issues
 
 on:
-  # When someone comments on an issue
   issue_comment:
     types: [created]
-
-  # When issue is labeled
   issues:
     types: [labeled]
 
@@ -24,9 +21,9 @@ jobs:
     if: >
       github.event_name == 'issue_comment' &&
       !github.event.issue.pull_request &&
-      contains(github.event.comment.body, '@me') ||
-      contains(github.event.comment.body, 'I will work on this') ||
-      contains(github.event.comment.body, 'Taking this')
+      (contains(github.event.comment.body, '@me') ||
+       contains(github.event.comment.body, 'I will work on this') ||
+       contains(github.event.comment.body, 'Taking this'))
 
     steps:
       - name: 🎯 Assign commenter to issue
@@ -68,20 +65,38 @@ jobs:
             echo "⏭️ Issue already has assignees, skipping"
           fi
 
-  notify-copilot-label:
+  auto-assign-jules:
     runs-on: ubuntu-latest
     if: >
       github.event_name == 'issues' &&
-      github.event.label.name == 'copilot'
+      github.event.label.name == 'jules'
 
     steps:
-      - name: 🤖 Notify Copilot assignment
+      - name: 🤖 Notify Jules assignment
         run: |
           gh issue comment ${{ github.event.issue.number }} \
             --repo ${{ github.repository }} \
-            --body "🤖 **GitHub Copilot** has been assigned to this issue.
+            --body "🤖 **Google Jules** has been assigned to this issue.
 
-          Copilot will analyze this issue and may create a branch with proposed changes.
+Jules will analyze this issue and may create a branch with proposed changes.
 
-          ---
-          *Triggered by \`copilot\` label*"
+---
+*Triggered by \`jules\` label*"
+
+  auto-assign-opencode:
+    runs-on: ubuntu-latest
+    if: >
+      github.event_name == 'issues' &&
+      github.event.label.name == 'opencode'
+
+    steps:
+      - name: ⚡ Notify OpenCode assignment
+        run: |
+          gh issue comment ${{ github.event.issue.number }} \
+            --repo ${{ github.repository }} \
+            --body "⚡ **OpenCode (MiniMax-M2.7)** has been assigned to this issue.
+
+OpenCode will implement the solution using autonomous code generation.
+
+---
+*Triggered by \`opencode\` label*"

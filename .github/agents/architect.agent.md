@@ -1,25 +1,21 @@
 ---
 name: architect
 description: Deep architecture analysis using Claude Opus for complex decisions
-model: Claude Opus 4.5 (Preview)
+model: anthropic/claude-3-opus
 tools:
-  ['edit', 'runNotebooks', 'search', 'new', 'runCommands', 'runTasks', 'usages', 'vscodeAPI', 'problems', 'changes', 'testFailure', 'openSimpleBrowser', 'fetch', 'githubRepo', 'extensions', 'todos', 'runSubagent']
+  ['edit', 'search', 'new', 'runCommands', 'problems', 'changes', 'fetch', 'githubRepo', 'todos']
 handoffs:
   - label: 📋 Switch to Claude (Planning)
     agent: protocol-claude
     prompt: Create implementation tasks based on this architecture analysis.
     send: false
-  - label: 💻 Switch to Codex (Implementation)
+  - label: 💻 Switch to OpenCode (Implementation)
     agent: protocol-codex
     prompt: Implement the architecture decision.
     send: false
   - label: 🌐 Switch to Gemini (Documentation)
     agent: protocol-gemini
     prompt: Document this architecture decision comprehensively.
-    send: false
-  - label: 📚 Switch to Grok (Full Analysis)
-    agent: protocol-grok
-    prompt: Analyze entire codebase for architecture implications.
     send: false
   - label: 🔍 Code Review
     agent: code-review
@@ -108,9 +104,9 @@ Load specialized architecture roles:
 
 ```bash
 # Equip specialized role
-./scripts/equip-agent.ps1 -Role "SystemArchitect"
-./scripts/equip-agent.ps1 -Role "SecurityReviewer"
-./scripts/equip-agent.ps1 -Role "APIDesigner"
+gc context equip --role "SystemArchitect"
+gc context equip --role "SecurityReviewer"
+gc context equip --role "APIDesigner"
 
 # Read loaded context
 cat .gitcore/CURRENT_CONTEXT.md

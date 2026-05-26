@@ -1,4 +1,4 @@
-# git-atomize.ps1 - Split staged changes into atomic commits
+﻿# git-atomize.ps1 - Split staged changes into atomic commits
 # Part of Git-Core Protocol
 #
 # Usage:
@@ -420,3 +420,4 @@ if ($Analyze -or $CI -or $Strict) {
 
     Invoke-Commits -Groups $groups
 }
+

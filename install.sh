@@ -340,26 +340,8 @@ if [ "$(ls -A 2>/dev/null | grep -v '^\.' | head -1)" ] && [ "$AUTO_MODE" = fals
     esac
 fi
 
-# Ask about binaries if not in auto mode
-INSTALL_BINARIES=true
-if [ "$AUTO_MODE" = false ] && [ "$NO_BINARIES" = false ]; then
-    echo ""
-    echo -e "${CYAN}📦 Optional Components:${NC}"
-    echo "   Do you want to install pre-compiled AI agent binaries (bin/)?"
-    echo "   These are useful for local execution but increase download size."
-    read -p "   Install binaries? (Y/n) " bin_choice
-    case "$bin_choice" in
-        [nN][oO]|[nN])
-            INSTALL_BINARIES=false
-            echo -e "   ${YELLOW}→ Skipping binaries.${NC}"
-            ;;
-        *)
-            echo -e "   ${GREEN}→ Installing binaries.${NC}"
-            ;;
-    esac
-elif [ "$NO_BINARIES" = true ]; then
-    INSTALL_BINARIES=false
-fi
+# Skip binaries since Rust CLI is deprecated
+INSTALL_BINARIES=false
 
 # Backup user files before upgrade
 if [ "$UPGRADE_MODE" = true ]; then

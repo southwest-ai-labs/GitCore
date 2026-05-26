@@ -67,15 +67,6 @@ if ($CurrentVersion -ne "0.0.0") {
     Write-Host ""
 }
 
-# Function to check if CLI is installed globally
-function Test-CliInstalled {
-    $cliName = "context-research-agent"
-    if ($IsWindows) { $cliName += ".exe" }
-
-    $command = Get-Command $cliName -ErrorAction SilentlyContinue
-    return $null -ne $command
-}
-
 # Function to migrate from legacy directories to .gitcore/
 function Invoke-Migration {
     $hasLegacy = $false
@@ -246,46 +237,8 @@ if ($hasFiles -and -not $AutoMode) {
     }
 }
 
-# Ask about binaries if not in auto mode
-$InstallBinaries = $true
-$GlobalCliDetected = Test-CliInstalled
-
-if (-not $AutoMode -and -not $NoBinaries) {
-    Write-Host ""
-    Write-Host "📦 Components:" -ForegroundColor Cyan
-
-    if ($GlobalCliDetected) {
-        Write-Host "   ✨ Global Git-Core CLI detected in PATH." -ForegroundColor Green
-        Write-Host "   Do you want to skip downloading local binaries to save space?"
-        $binChoice = Read-Host "   Skip local binaries? (Y/n)"
-        if ($binChoice -match "^[nN]") {
-            $InstallBinaries = $false
-            Write-Host "   → Using global CLI (skipping download)." -ForegroundColor Yellow
-        } else {
-            $InstallBinaries = $true
-            Write-Host "   → Downloading local binaries (using local version)." -ForegroundColor Green
-        }
-    } else {
-        Write-Host "   Do you want to install pre-compiled AI agent binaries (bin/)?"
-        Write-Host "   These are useful for local execution but increase download size."
-        $binChoice = Read-Host "   Install binaries? (Y/n)"
-        if ($binChoice -match "^[nN]") {
-            $InstallBinaries = $false
-            Write-Host "   → Skipping binaries." -ForegroundColor Yellow
-        } else {
-            $InstallBinaries = $true
-            Write-Host "   → Installing binaries." -ForegroundColor Green
-        }
-    }
-} elseif ($NoBinaries) {
-    $InstallBinaries = $false
-} elseif ($GlobalCliDetected -and $AutoMode) {
-    # In auto mode, if global CLI exists, verify if we should skip?
-    # Current behavior defaults to install unless specified.
-    # Let's keep $InstallBinaries = $true as default unless strict flag used, or maybe respect global?
-    # For safety in auto pipelines, usually better to have local tools unless configured otherwise.
-    # We'll leave $InstallBinaries = $true as default.
-}
+# Skip binaries since Rust CLI is deprecated
+$InstallBinaries = $false
 
 # Backup user files before upgrade
 if ($UpgradeMode) {
@@ -538,4 +491,5 @@ Write-Host "💡 Commands:" -ForegroundColor Cyan
 Write-Host '   Safe upgrade:  $env:GIT_CORE_UPGRADE = "1"; irm .../install.ps1 | iex'
 Write-Host '   Full reset:    $env:GIT_CORE_FORCE = "1"; irm .../install.ps1 | iex'
 Write-Host "   Check updates: .\scripts\check-protocol-update.ps1"
+
 

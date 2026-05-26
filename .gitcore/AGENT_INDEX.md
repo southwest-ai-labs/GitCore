@@ -5,7 +5,7 @@ id: "index-agents"
 created: 2025-12-01
 updated: 2026-03-13
 project: Git-Core-Protocol
-protocol_version: 3.5.1
+protocol_version: 3.6.0
 ---
 
 # Agent Index (Minimal)
@@ -59,14 +59,24 @@ cat docs/agent-docs/RESEARCH_STACK_CONTEXT.md
 5. **SRC generation** goes to `@src-generator` (label: `needs-src` or `update-src`).
 6. **SRC validation** goes to `@protocol-validator` (label: `validate-src`).
 
-## SRC Commands (gc CLI)
+## Git & GitHub State Workflow
+
+Coding agents interact with tasks using standard developer tools:
 
 ```bash
-gc src init          # Initialize DOCS/SRC structure
-gc src scan          # Scan code and generate requirements
-gc src validate      # Validate implementation vs SRC
-gc src diff          # Show gaps between code and requirements
-gc sdlc status       # Show SDLC status
+# 1. Start: View assigned issue
+gh issue view <issue-id>
+
+# 2. Planning: Set task to "In Progress" in .gitcore/planning/TASK.md
+
+# 3. Implementation: Edit code iteratively
+
+# 4. Commit: Atomic commit referencing issue
+git commit -m "feat(scope): implementation description (closes #<issue-id>)"
+
+# 5. Push & PR: Push branch and create pull request
+git push -u origin <branch>
+gh pr create --fill
 ```
 
 ## SDLC Flow

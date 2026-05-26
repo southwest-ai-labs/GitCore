@@ -1,4 +1,4 @@
-#!/usr/bin/env pwsh
+﻿#!/usr/bin/env pwsh
 <#
 .SYNOPSIS
     Integration test suite for Git-Core Protocol installation
@@ -20,6 +20,7 @@
 
 param(
     [switch]$Verbose = $false,
+    [switch]$CI = $false,
     [switch]$SkipCleanup = $false
 )
 
@@ -36,7 +37,8 @@ $TestsPassed = 0
 $TestsFailed = 0
 $TestsTotal = 0
 
-$TestDir = Join-Path $env:TEMP "git-core-test-$(Get-Date -Format 'yyyyMMdd-HHmmss')"
+$tempPath = if ($env:TEMP) { $env:TEMP } elseif ($env:TMP) { $env:TMP } else { "/tmp" }
+$TestDir = Join-Path $tempPath "git-core-test-$(Get-Date -Format 'yyyyMMdd-HHmmss')"
 $ScriptRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
 $RepoRoot = Split-Path -Parent $ScriptRoot
 
@@ -239,3 +241,5 @@ if ($TestsFailed -eq 0) {
     Write-Host "${Red}❌ Some tests failed. Review output above.${Reset}" -ForegroundColor Red
     exit 1
 }
+
+

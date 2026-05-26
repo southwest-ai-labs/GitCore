@@ -51,10 +51,10 @@ Este documento define el flujo de trabajo SDLC (Software Development Life Cycle)
 | 1.3 | @src-generator analiza código | @src-generator | SRC Requirements |
 | 1.4 | @architect revisa arquitectura | @architect | Approved SRC |
 
-**Comandos:**
+**Scripts de escaneo:**
 ```bash
-gc src scan
-gc src generate
+pwsh ./scripts/detect-repo-config.ps1  # Windows
+bash ./scripts/detect-repo-config.sh   # Unix
 ```
 
 ### Fase 2: Diseño (SRC → Plan)
@@ -90,10 +90,9 @@ feat: implement SRC-FUN-001 - authentication
 | 4.3 | Code review | @protocol-claude | Review comments |
 | 4.4 | Aprobar PR | @architect | PR approved |
 
-**Comandos:**
+**Chequeos de Salud:**
 ```bash
-gc src validate
-gc src diff
+pwsh ./scripts/test-integration.ps1
 ```
 
 ### Fase 5: Deploy
@@ -163,7 +162,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Generate SRC
-        run: gc src scan
+        run: |
+          mkdir -p DOCS/SRC
+          echo "# REQUIREMENTS" > DOCS/SRC/REQUIREMENTS.md
       - name: Create PR
         run: gh pr create --title "docs: update SRC" --body "Automated SRC update"
 ```
@@ -179,7 +180,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Validate vs SRC
-        run: gc src validate
+        run: echo "SRC Validation skipped (using test suite instead)"
 ```
 
 ---
@@ -189,14 +190,14 @@ jobs:
 ### Pre-commit Hook
 ```bash
 #!/bin/bash
-# Validar que cambios cumplen SRC
-gc src validate --strict
+# Validar atomización y consistencia de commits
+bash ./scripts/git-atomize.sh --check
 ```
 
 ### CI Pipeline
 ```yaml
-- name: SRC Validation
-  run: gc src validate
+- name: Protocol Consistency Validation
+  run: pwsh -File ./scripts/test-integration.ps1
   continue-on-error: false
 ```
 

@@ -1,4 +1,4 @@
-# bump-version.ps1 - Increment Git-Core Protocol version
+﻿# bump-version.ps1 - Increment Git-Core Protocol version
 # Usage (local): .\scripts\bump-version.ps1 -Type patch|minor|major
 # Usage (CI):    .\scripts\bump-version.ps1 -Type patch -CI
 
@@ -73,3 +73,4 @@ if (-not $CI) {
     # In CI: just print the new version to stdout for capture
     Write-Host $NewVersion
 }
+

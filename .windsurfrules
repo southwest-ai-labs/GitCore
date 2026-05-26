@@ -9,30 +9,34 @@
 5. `.gitcore/planning/TASK.md`
 
 ## Required Execution Loop
-
-```bash
-gc check
-gc issue list --limit 5
-```
-
-Read planning files before coding and update `TASK.md` after each meaningful milestone.
-
-## Canonical Planning Location
-
-Only these planning files are valid:
-
-- `.gitcore/planning/PLANNING.md`
-- `.gitcore/planning/TASK.md`
-
-## Forbidden Files Outside Canonical Path
-
-- `TODO.md`, `TASKS.md`, `BACKLOG.md`
-- `PLANNING.md`, `TASK.md`, `ROADMAP.md`, `PROGRESS.md`
-- `NOTES.md`, `SCRATCH.md`, `STATUS.md`, `CHECKLIST.md`
-
-## Tool Priority
-
-1. `gc`
-2. `gh`
-3. Legacy scripts as wrappers
+ 
+ ```bash
+ # 1. Check issue assignment and details
+ gh issue list --assignee "@me"
+ gh issue view <issue-number>
+ 
+ # 2. Run protocol tests to ensure health
+ pwsh .\scripts\test-integration.ps1  # Windows
+ ./scripts/test-adaptive-system.sh    # Unix
+ ```
+ 
+ Read planning files before coding and update `TASK.md` after each meaningful milestone.
+ 
+ ## Canonical Planning Location
+ 
+ Only these planning files are valid:
+ 
+ - `.gitcore/planning/PLANNING.md`
+ - `.gitcore/planning/TASK.md`
+ 
+ ## Forbidden Files Outside Canonical Path
+ 
+ - `TODO.md`, `TASKS.md`, `BACKLOG.md`
+ - `PLANNING.md`, `TASK.md`, `ROADMAP.md`, `PROGRESS.md`
+ - `NOTES.md`, `SCRATCH.md`, `STATUS.md`, `CHECKLIST.md`
+ 
+ ## Tool Priority
+ 
+ 1. Standard version control (`git`) and GitHub CLI (`gh`)
+ 2. Custom utility scripts (`scripts/*.ps1`, `scripts/*.sh`) as helpers
 

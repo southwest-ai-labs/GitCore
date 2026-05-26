@@ -5,88 +5,105 @@ description: "Instructions for agents on using the Git-Core ecosystem CLIs"
 
 # 🛠️ Agent CLI Guide
 
-This guide defines the standard operating procedures for using Command Line Interfaces (CLIs) within the Git-Core ecosystem. All agents must follow these usage patterns to ensure stability and state consistency.
-
-## 🌟 The "Git-Core" Ecosystem
-
-We operate with a stack of specialized CLIs:
-
-1.  **`gc`** (Git-Core): The primary protocol orchestrator.
-2.  **`gh`** (GitHub CLI): Interface for GitHub issues, PRs, and API.
-3.  **`gemini`** (Gemini CLI): Access to Google Gemini 1.5/2.0 models for context analysis.
-4.  **`copilot`** (GitHub Copilot CLI): Code suggestions and explanation.
-5.  **`jules`** (Jules CLI): Autonomous task execution engine.
+This guide defines the standard operating procedures for Command Line Interfaces (CLIs) within Git-Core managed projects under the **SWAL Pipeline**. All coding agents must follow these native CLI usage patterns to ensure stability and state consistency.
 
 ---
 
-## 1. `gc` (Git-Core Protocol)
-**Role:** Master Orchestrator & State Manager.
-**When to use:** ALWAYS prefer `gc` over native git commands for protocol actions.
+## 🌟 The "SWAL" Operational Stack
 
-### Core Commands
-| Command | Description | Agent Usage |
-|---------|-------------|-------------|
-| `gc init` | Initialize repo | Use only when setting up new workspaces. |
-| `gc check` | Validate environment | Run before starting complex tasks. |
-| `gc issue list` | View assigned tasks | Use to find what to work on. |
-| `gc issue create` | Create new tasks | Use for splitting work or creating sub-tasks. |
-| `gc commit` | Atomic commits | **MANDATORY**. Replaces `git commit`. Enforces conventions. |
+We rely entirely on standard, universal, and highly robust developer tools:
 
-> **⚠️ IMPORTANT**: Do not use `git commit` directly. Use `gc commit` to ensure commit message validity and hook execution.
+1.  **`git`** (Git): Local version control and atomic commit enforcer.
+2.  **`gh`** (GitHub CLI): Interface for GitHub issues, PRs, and team assignments.
+3.  **`opencode`** (OpenCode CLI): MiniMax-M2.7 autonomous coding engine.
+4.  **`gemini`** (Gemini CLI): Deep codebase and architecture analysis.
+5.  **`claude`** (Claude Code CLI): Engineering implementation and code reviews.
+
+---
+
+## 1. `git` (Atomic Commits & Version Control)
+**Role:** Local Version Control & Architectural Guard.
+**Rule:** Ensure all changes are modular, single-scope, and strictly formatted.
+
+### Commit Guidelines (Mandatory)
+* **Atomic changes:** Commit exactly ONE logical change per commit.
+* **Message format:** `<type>(<scope>): <description> (closes #<issue-id>)`
+  * Example: `feat(auth): add JWT login validation (closes #42)`
+  * Types: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`
+
+### Common Patterns
+```bash
+# 1. Stage focused files only (NEVER 'git add .')
+git add src/auth/jwt.py
+
+# 2. Commit with atomic message and issue closing ref
+git commit -m "feat(auth): implement JWT token verification (closes #42)"
+```
 
 ---
 
 ## 2. `gh` (GitHub CLI)
-**Role:** Remote State Synchronization.
-**When to use:** Interacting with Issues, PRs, Releases, and Repo settings.
+**Role:** Remote State & Task Orchestrator.
+**Rule:** GitHub Issues are the single source of truth for agent state. No local tracking files.
+
+### Standard Operations
+* **List assigned issues:** `gh issue list --assignee "@me" --state open`
+* **View task description:** `gh issue view <issue-id>`
+* **Add comments/updates:** `gh issue comment <issue-id> --body "Starting development..."`
+* **Create PR:** `gh pr create --fill`
+
+### Assigning Subagents (Google Jules / OpenCode)
+* **To assign Google Jules:** `gh issue edit <issue-id> --add-label jules`
+* **To assign OpenCode:** `gh issue edit <issue-id> --add-label opencode`
+
+---
+
+## 3. `opencode` (OpenCode CLI)
+**Role:** Primary Autonomous Coding Implementation.
+**Usage:** Executing coding tasks with MiniMax-M2.7.
 
 ### Standard Patterns
-- **List Issues:** `gh issue list --assignee "@me"`
-- **View Issue:** `gh issue view <id>`
-- **Create PR:** `gh pr create --fill`
-- **Comment:** `gh issue comment <id> --body "..."`
+```bash
+# Run task implementation
+opencode run --model minimax/MiniMax-M2.7 "implement the database schema for roles"
+
+# Dry run analysis
+opencode run --model minimax/MiniMax-M2.7 --dry-run "add error logging to middleware"
+```
 
 ---
 
-## 3. `gemini` (Gemini CLI)
-**Role:** Large Context Intelligence.
-**Usage:** High-volume context analysis, summarization, and complex reasoning.
-**Command:** `gemini <prompt>` or `gemini analyze <file>` (depending on implementation).
+## 4. `gemini` & `claude` (AI Intelligence Tools)
+**Role:** Large Context Analysis & Interactive Engineering.
 
-### Agent Protocol
-- Use for **analyzing large files** that exceed your context window.
-- Use for **generating reports** or summaries of the codebase.
+### Gemini CLI (Large Context & Architecture)
+* **When to use:** Deep analysis of codebases, auditing architecture compliance, or generating technical documentation.
+```bash
+gemini -p "Analyze the entire codebase for performance bottlenecks" -y
+```
 
----
-
-## 4. `copilot` (GitHub Copilot CLI)
-**Role:** Code Assistant & Explainer.
-**Usage:** `gh copilot explain` or `gh copilot suggest`.
-
-### Agent Protocol
-- Use `gh copilot suggest "<query>"` to generated standard boilerplate.
-- Use `gh copilot explain` to understand legacy code before modifying.
+### Claude Code CLI (Refactors & Code Reviews)
+* **When to use:** Multi-step complex debugging or strict code reviews.
+```bash
+claude -p "Review the PR changes for security issues" --permission-mode bypassPermissions
+```
 
 ---
 
-## 5. `jules` (Jules CLI)
-**Role:** Autonomous Worker.
-**Usage:** Delegating tasks to sub-agents or running background jobs.
-**Command:** `jules run <task>`
+## 🔄 Interaction Flow (Standard Task Loop)
+
+1.  **Discover:** `gh issue list --assignee "@me"` (Find assigned task)
+2.  **Context:** Read `.gitcore/ARCHITECTURE.md` and `.gitcore/planning/TASK.md` (Mandatory rules)
+3.  **Plan:** Formulate the step-by-step implementation plan.
+4.  **Code:** Perform focused changes using iterative steps.
+5.  **Verify:** Run project test suites (e.g. `npm test`, `cargo test`, or local `.ps1` validation).
+6.  **Commit:** `git add` the precise file set followed by a structured `git commit -m`.
+7.  **Push & PR:** `git push` followed by `gh pr create --fill`.
+8.  **Complete:** Update `.gitcore/planning/TASK.md` to `Completed` state.
 
 ---
-
-## 🔄 Interaction Flow
-
-1.  **Start:** `gc issue list` (Check assigned work)
-2.  **Plan:** `gemini analyze ...` (Understand context)
-3.  **Implement:** Edit code.
-4.  **Verify:** `gc check` / `cargo test`
-5.  **Commit:** `gc commit "feat: implemented X"` (Standardized commit)
-6.  **Push:** `git push` (Native git allowed for push)
-7.  **PR:** `gh pr create`
 
 ## 🛡️ Safety Rules
-- **NEVER** use `--force` unless explicitly authorized by user.
-- **ALWAYS** check `gc status` (if available) or `git status` before committing.
-- **NEVER** hardcode credentials in CLI arguments.
+* **NEVER** use `--force` or force push changes to git branches unless explicitly authorized.
+* **NEVER** write or commit local `.md` tracking files (TODO, PLANNING, PROGRESS) outside of `.gitcore/planning/`. Keep all work traces inside GitHub Issues.
+* **ALWAYS** run tests and confirm success before pushing a PR.

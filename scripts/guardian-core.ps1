@@ -1,4 +1,4 @@
-#!/usr/bin/env pwsh
+﻿#!/usr/bin/env pwsh
 
 <#
 .SYNOPSIS
@@ -200,3 +200,4 @@ switch ($Decision) {
         gh pr comment $PrNumber --body "⚠️ Escalating to human: $Reason"
     }
 }
+

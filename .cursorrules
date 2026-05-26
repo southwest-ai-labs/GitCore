@@ -7,17 +7,17 @@
 - Session execution: `.gitcore/planning/TASK.md`.
 
 ## Startup Sequence
-
-1. Read `.gitcore/ARCHITECTURE.md`.
-2. Read `.gitcore/planning/PLANNING.md`.
-3. Read `.gitcore/planning/TASK.md`.
-4. Run `gc check`.
-
-## Mandatory Behavior
-
-- Use `gc` as primary command interface.
-- Update `TASK.md` as work progresses.
-- Add issue + commit references in `TASK.md`.
+ 
+ 1. Read `.gitcore/ARCHITECTURE.md`.
+ 2. Read `.gitcore/planning/PLANNING.md`.
+ 3. Read `.gitcore/planning/TASK.md`.
+ 4. Run health check/tests (e.g., `pwsh .\scripts\test-integration.ps1` on Windows or `./scripts/test-adaptive-system.sh` on Unix).
+ 
+ ## Mandatory Behavior
+ 
+ - Use standard `git` and `gh` (GitHub CLI) as primary tools for repository and issue operations.
+ - Update `TASK.md` as work progresses.
+ - Add issue + commit references in `TASK.md`.
 
 ## Forbidden Tracking Files Outside Canonical Path
 

@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Manage AI agent state using GitHub Issues as storage
 
@@ -126,3 +126,4 @@ if ($Command -eq "read") {
 } elseif ($Command -eq "write") {
     New-AgentState
 }
+

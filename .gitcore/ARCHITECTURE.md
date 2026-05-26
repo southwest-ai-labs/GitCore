@@ -6,7 +6,7 @@ created: 2025-12-01
 updated: 2026-03-03
 agent: copilot
 project: Git-Core-Protocol
-protocol_version: 3.5.1
+protocol_version: 3.6.0
 ---
 
 # Architecture (GitCore Minimal)

@@ -17,8 +17,6 @@ param(
     [switch]$Private
 )
 
-Write-Warning "⚠️  DEPRECATION NOTICE: This script is deprecated. Please use 'gc init' instead."
-
 $ErrorActionPreference = "Stop"
 
 # Function to organize existing files
@@ -382,3 +380,4 @@ Write-Host "   3. The agent will read the rules and begin working"
 Write-Host ""
 Write-Host "📋 Issues created:" -ForegroundColor Yellow
 gh issue list --limit 5
+
