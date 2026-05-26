@@ -1,4 +1,4 @@
-name: 🤖 Triage Agent
+﻿name: 🤖 Triage Agent
 
 on:
   issues:

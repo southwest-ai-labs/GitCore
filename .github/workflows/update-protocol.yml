@@ -1,4 +1,4 @@
-# .github/workflows/update-protocol.yml
+﻿# .github/workflows/update-protocol.yml
 # 🔄 Auto-update Git-Core Protocol files when new version is available
 #
 # This workflow checks weekly (or manually) if there's a new version

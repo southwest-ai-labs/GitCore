@@ -1,0 +1,25 @@
+# GitCore .gitattributes
+# Enforce consistent line endings to prevent yamllint failures on Linux CI
+
+# YAML files must use LF (yamllint fails on CRLF: [new-lines] wrong new line character)
+*.yml  text eol=lf
+*.yaml text eol=lf
+
+# Shell scripts must use LF (bash fails on CRLF)
+*.sh   text eol=lf
+
+# PowerShell - keep native (Windows = CRLF, Linux = LF)
+*.ps1  text
+
+# Markdown
+*.md   text eol=lf
+
+# JSON
+*.json text eol=lf
+
+# Rust
+*.rs   text eol=lf
+*.toml text eol=lf
+
+# Default: auto-detect
+*      text=auto

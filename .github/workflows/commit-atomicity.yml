@@ -1,4 +1,4 @@
-# Commit Atomicity Check Workflow
+﻿# Commit Atomicity Check Workflow
 # 🔍 Validates that commits in PRs follow the atomic commit principle
 #
 # NOW POWERED BY RUST 🦀 - 10-50x faster than shell version

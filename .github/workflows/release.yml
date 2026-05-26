@@ -1,4 +1,4 @@
-name: Release Protocol
+﻿name: Release Protocol
 
 on:
   push:

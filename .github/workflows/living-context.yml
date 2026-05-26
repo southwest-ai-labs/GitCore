@@ -1,4 +1,4 @@
-name: 🌐 Living Context Protocol
+﻿name: 🌐 Living Context Protocol
 
 # This workflow implements a Context7-like system natively in Git-Core Protocol
 # but BETTER: it uses async AI agents (Gemini, Copilot, CodeRabbit) to analyze

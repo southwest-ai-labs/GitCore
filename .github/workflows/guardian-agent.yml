@@ -1,4 +1,4 @@
-# Guardian Agent - Auto-Merge Decision Workflow
+﻿# Guardian Agent - Auto-Merge Decision Workflow
 # Part of Git-Core Protocol v3.1 "Hybrid Intelligence"
 #
 # This workflow evaluates PRs for auto-merge eligibility using a confidence-based scoring system.

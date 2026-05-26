@@ -1,4 +1,4 @@
-# 🔧 Repository Configuration Detection
+﻿# 🔧 Repository Configuration Detection
 # This workflow detects repository visibility (public/private) and sets configuration
 # Used by other workflows to adjust behavior and resource consumption
 

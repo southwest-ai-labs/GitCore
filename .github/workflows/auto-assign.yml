@@ -80,7 +80,7 @@ jobs:
 
 Jules will analyze this issue and may create a branch with proposed changes.
 
----
+__
 *Triggered by \`jules\` label*"
 
   auto-assign-opencode:
@@ -98,5 +98,5 @@ Jules will analyze this issue and may create a branch with proposed changes.
 
 OpenCode will implement the solution using autonomous code generation.
 
----
+__
 *Triggered by \`opencode\` label*"

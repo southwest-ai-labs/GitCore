@@ -1,4 +1,4 @@
-# 🏥 CI Health Monitor
+﻿# 🏥 CI Health Monitor
 # Unified workflow that replaces: self-healing.yml + global-self-healing.yml
 # Features: Error classification, auto-retry for transient errors, multi-repo monitoring
 

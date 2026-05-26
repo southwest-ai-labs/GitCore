@@ -1,4 +1,4 @@
-name: "🔬 Workflow Validator"
+﻿name: "🔬 Workflow Validator"
 
 # This workflow runs AFTER specific important workflows complete
 # It analyzes results, creates validation PRs, and triggers continuous improvement

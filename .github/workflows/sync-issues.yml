@@ -1,4 +1,4 @@
-# Sincroniza archivos .md en .github/issues/ con GitHub Issues
+﻿# Sincroniza archivos .md en .github/issues/ con GitHub Issues
 # - Crea issues cuando se agregan archivos .md
 # - Elimina archivos cuando los issues se cierran
 
