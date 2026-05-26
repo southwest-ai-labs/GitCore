@@ -61,52 +61,54 @@ jobs:
         uses: actions/checkout@v4
 
       # NPM Audit
+      - name: Check for package.json
+        id: check-npm
+        run: |
+          if [ -f "package.json" ]; then
+            echo "npm_available=true" >> $GITHUB_ENV
+          else
+            echo "npm_available=false" >> $GITHUB_ENV
+          fi
+
       - name: Run npm audit
         if: env.npm_available == 'true'
         id: npm-audit
         continue-on-error: true
         run: |
-          # Check if package.json exists
-          if [ -f "package.json" ]; then
-            echo "npm_available=true" >> $GITHUB_ENV
-            npm install --legacy-peer-deps 2>/dev/null || true
-            npm audit --json > npm-audit-results.json || true
-            echo "NPM audit completed"
-          else
-            echo "npm_available=false" >> $GITHUB_ENV
-          fi
+          npm install --legacy-peer-deps 2>/dev/null || true
+          npm audit --json > npm-audit-results.json 2>/dev/null || true
+          echo "NPM audit completed"
 
       - name: Upload npm audit results
         if: env.npm_available == 'true'
-        uses: github/codeql-action/upload-security-scresults@v3
+        uses: github/codeql-action/upload-sarif@v3
         with:
           category: '/language:npm'
           sarif_file: npm-audit-results.json
         continue-on-error: true
 
       # Python pip-audit
+      - name: Check for Python dependencies
+        id: check-python
+        run: |
+          if [ -f "requirements.txt" ] || [ -f "Pipfile" ] || [ -f "pyproject.toml" ]; then
+            echo "python_available=true" >> $GITHUB_ENV
+          else
+            echo "python_available=false" >> $GITHUB_ENV
+          fi
+
       - name: Run pip-audit
         if: env.python_available == 'true'
         id: pip-audit
         continue-on-error: true
         run: |
-          # Check if Python dependencies exist
-          if [ -f "requirements.txt" ] || [ -f "Pipfile" ] || [ -f "pyproject.toml" ]; then
-            echo "python_available=true" >> $GITHUB_ENV
-
-            # Install pip-audit
-            pip install pip-audit -q
-
-            # Run pip-audit
-            pip-audit --format sarif > pip-audit-results.sarif || true
-            echo "pip-audit completed"
-          else
-            echo "python_available=false" >> $GITHUB_ENV
-          fi
+          pip install pip-audit -q
+          pip-audit --format sarif > pip-audit-results.sarif 2>/dev/null || true
+          echo "pip-audit completed"
 
       - name: Upload pip-audit results
         if: env.python_available == 'true'
-        uses: github/codeql-action/upload-security-scresults@v3
+        uses: github/codeql-action/upload-sarif@v3
         with:
           category: '/language:python'
           sarif_file: pip-audit-results.sarif
@@ -152,7 +154,7 @@ jobs:
 
       - name: Upload GitLeaks results
         if: always()
-        uses: github/codeql-action/upload-security-scresults@v3
+        uses: github/codeql-action/upload-sarif@v3
         with:
           category: '/tool:gitleaks'
           sarif_file: gitleaks-results.sarif
@@ -197,22 +199,20 @@ jobs:
       - name: Run Semgrep
         id: semgrep
         continue-on-error: true
-        uses: returntocorp/semgrep-action@v1
+        uses: semgrep/semgrep-action@v1
         with:
           config: |
-            # Security rules
-            auto
-            # Additional rules for common vulnerabilities
-            r/ci/security/
-          sarifFile: semgrep-results.sarif
-          uploadSemgrep: true
+            p/default
+          generateSarif: '1'
+        env:
+          SEMGREP_APP_TOKEN: ${{ secrets.SEMGREP_APP_TOKEN }}
 
       - name: Upload Semgrep results
         if: always()
-        uses: github/codeql-action/upload-security-scresults@v3
+        uses: github/codeql-action/upload-sarif@v3
         with:
           category: '/tool:semgrep'
-          sarif_file: semgrep-results.sarif
+          sarif_file: semgrep.sarif
         continue-on-error: true
 
       - name: Create code scan summary

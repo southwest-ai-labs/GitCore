@@ -71,7 +71,7 @@ jobs:
         id: analysis
         run: |
           echo "Analyzing project structure..."
-          
+
           # Count source files
           src_files=$(find src -type f \( -name "*.py" -o -name "*.ts" -o -name "*.js" -o -name "*.rs" \) 2>/dev/null | wc -l)
           echo "Source files: $src_files"
@@ -98,23 +98,23 @@ jobs:
           echo "Generating REQUIREMENTS.md..."
           cat > DOCS/SRC/REQUIREMENTS.md << 'EOF'
           # Requisitos Funcionales
-          
+
           **Proyecto:** {{ project_name }}
           **Fecha:** {{ date }}
           **Estado:** Auto-generado
-          
+
           ---
-          
+
           ## Requisitos Funcionales
-          
+
           | ID | Descripción | Prioridad | Estado |
           |----|-------------|-----------|--------|
           | SRC-FUN-001 | Interfaz CLI para operaciones git | Alta | Implementado |
           | SRC-FUN-002 | Gestión de agentes y routing | Alta | Implementado |
           | SRC-FUN-003 | Automatización de workflows | Alta | Implementado |
-          
+
           ---
-          
+
           *Este archivo se genera automáticamente. Edite manualmente para agregar requisitos específicos.*
           EOF
 
@@ -127,29 +127,29 @@ jobs:
           echo "Generating NON-FUNCTIONAL.md..."
           cat > DOCS/SRC/NON-FUNCTIONAL.md << 'EOF'
           # Requisitos No Funcionales
-          
+
           **Proyecto:** {{ project_name }}
           **Fecha:** {{ date }}
-          
+
           ---
-          
+
           ## Rendimiento
-          
+
           - Tiempo de respuesta CLI: < 100ms
           - Throughput: > 1000 ops/min
-          
+
           ## Seguridad
-          
+
           - Autenticación via GitHub token
           - Permisos mínimos necesarios
-          
+
           ## Disponibilidad
-          
+
           - Uptime: 99.9%
           - Recuperación: < 1 hora
-          
+
           ---
-          
+
           *Este archivo se genera automáticamente.*
           EOF
 
@@ -161,32 +161,32 @@ jobs:
           echo "Updating index.md..."
           cat > DOCS/SRC/index.md << EOF
           # SRC - Software Requirements Specification
-          
+
           **Proyecto:** $(basename $PWD)
           **Versión:** 1.0
           **Última actualización:** $(date +%Y-%m-%d)
-          
+
           ---
-          
+
           ## Estado
-          
+
           | Componente | Estado |
           |------------|--------|
           | REQUIREMENTS.md | ✅ Generado |
           | NON-FUNCTIONAL.md | ✅ Generado |
           | INTERFACES.md | ⚠️ Pendiente |
           | DATABASE.md | ⚠️ Pendiente |
-          
+
           ---
-          
+
           ## Metadata
-          
-          ```yaml
+
+          \`\`\`yaml
           src_version: "1.0"
           generated: "$(date +%Y-%m-%d)"
           github_run: "${{ github.run_id }}"
-          ```
-          
+          \`\`\`
+
           EOF
 
       - name: 🔍 Check for Changes
@@ -209,7 +209,7 @@ jobs:
 
           git add DOCS/SRC/
           git commit -m "docs: auto-generate SRC documentation"
-          
+
           if gh pr create \
             --title "docs: Auto-generate SRC" \
             --body "Automated SRC documentation update" \
