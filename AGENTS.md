@@ -1,4 +1,4 @@
----
+﻿---
 title: "Git-Core Protocol - Agent Configuration"
 type: CONFIGURATION
 id: "config-agents"
@@ -11,9 +11,9 @@ summary: |
   Minimal operational profile for Git-Core v3.6.0.
   Uses .gitcore/planning for planning and task state, and standard git/gh for execution.
 keywords: [agents, protocol, workflow, planning, task-management]
-tags: ["#gitcore", "#protocol", "#v3.6.0", "#minimal"]
+tags: ["#gitcore", "#protocol", "#v3.6.1", "#minimal"]
 project: Git-Core-Protocol
-protocol_version: 3.6.0
+protocol_version: 3.6.1
 ---
 
 # Git-Core Protocol (Minimal Core)
@@ -206,7 +206,7 @@ curl https://raw.githubusercontent.com/iberi22/agents-flows-recipes/main/poml/<d
 All SWAL agents store and retrieve context from Cortex.
 
 
-**At session start — recall context:**
+**At session start â€” recall context:**
 ```bash
 curl -X POST http://localhost:8003/memory/search \
   -H "Authorization: Bearer dev-token" \
@@ -215,7 +215,7 @@ curl -X POST http://localhost:8003/memory/search \
 ```
 
 
-**After decisions — persist context:**
+**After decisions â€” persist context:**
 ```bash
 curl -X POST http://localhost:8003/memory/add \
   -H "Authorization: Bearer dev-token" \
@@ -227,11 +227,11 @@ curl -X POST http://localhost:8003/memory/add \
 **Memory path conventions:**
 
 ```
-projects/<project>/overview     — Project summary, status, key decisions
-decisions/<project>/<date>      — Architectural decisions
-bugs/<project>/<date>           — Bug investigations and fixes
-context/<project>/active         — Current work context
-company/swal/overview           — Company-level context
+projects/<project>/overview     â€” Project summary, status, key decisions
+decisions/<project>/<date>      â€” Architectural decisions
+bugs/<project>/<date>           â€” Bug investigations and fixes
+context/<project>/active         â€” Current work context
+company/swal/overview           â€” Company-level context
 ```
 
 ### Gestalt Swarm Integration
@@ -249,12 +249,12 @@ cargo run --release -p gestalt_swarm -- --agents 4 --goal "<task>" --model MiniM
 
 **Parameters:**
 
-- `--agents N` — Number of parallel agents (default: 4, max: 8)
-- `--goal "<task>"` — Task description for all agents
-- `--model <name>` — Model name (default: MiniMax-Text-01)
-- `--max-concurrency N` — Max concurrent LLM calls (default: 8)
-- `--cwd <path>` — Working directory
-- `--quiet, -q` — Reduce output verbosity
+- `--agents N` â€” Number of parallel agents (default: 4, max: 8)
+- `--goal "<task>"` â€” Task description for all agents
+- `--model <name>` â€” Model name (default: MiniMax-Text-01)
+- `--max-concurrency N` â€” Max concurrent LLM calls (default: 8)
+- `--cwd <path>` â€” Working directory
+- `--quiet, -q` â€” Reduce output verbosity
 
 **GitCore-compatible invocation pattern:**
 ```bash
@@ -266,7 +266,7 @@ gestalt_swarm_launch() {
 ```
 
 
-**After swarm execution — save results to Cortex:**
+**After swarm execution â€” save results to Cortex:**
 ```bash
 curl -X POST http://localhost:8003/memory/add \
   -H "Authorization: Bearer dev-token" \
@@ -280,10 +280,10 @@ curl -X POST http://localhost:8003/memory/add \
 > GitCore is the **central orchestration layer** that READS and INVOKES other repos' outputs. It does NOT import code from other repos. Each repo stays independent.
 
 **Conventions for cross-repo interaction:**
-1. **Skills** → fetched via raw GitHub URLs at runtime
-2. **Recipes** → fetched via raw GitHub URLs at runtime
-3. **Memory** → HTTP API calls to Cortex (no code import)
-4. **Gestalt Swarm** → exec into local Rust binary (no code import)
+1. **Skills** â†’ fetched via raw GitHub URLs at runtime
+2. **Recipes** â†’ fetched via raw GitHub URLs at runtime
+3. **Memory** â†’ HTTP API calls to Cortex (no code import)
+4. **Gestalt Swarm** â†’ exec into local Rust binary (no code import)
 
 ## Architecture First Rule
 

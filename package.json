@@ -1,6 +1,6 @@
-{
+﻿{
   "name": "git-core-docs",
-  "version": "1.0.0",
+  "version": "3.6.1",
   "description": "VitePress site for Git-Core Protocol",
   "scripts": {
     "docs:dev": "vitepress dev docs",

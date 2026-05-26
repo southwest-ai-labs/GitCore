@@ -1,11 +1,11 @@
----
+﻿---
 title: "Agent Index"
 type: INDEX
 id: "index-agents"
 created: 2025-12-01
 updated: 2026-03-13
 project: Git-Core-Protocol
-protocol_version: 3.6.0
+protocol_version: 3.6.1
 ---
 
 # Agent Index (Minimal)
@@ -82,11 +82,11 @@ gh pr create --fill
 ## SDLC Flow
 
 ```
-Issue (needs-src) → @src-generator → SRC Generated → @architect approves
-    ↓
-Implementation (@protocol-codex) → Commit with SRC refs
-    ↓
-PR → @protocol-validator validates → Merge
+Issue (needs-src) â†’ @src-generator â†’ SRC Generated â†’ @architect approves
+    â†“
+Implementation (@protocol-codex) â†’ Commit with SRC refs
+    â†“
+PR â†’ @protocol-validator validates â†’ Merge
 ```
 
 ## Cortex Integration
@@ -135,7 +135,7 @@ cat DOCS/SRC/ARCHITECTURE.md
 ### Workflow
 
 ```
-GitHub Push → Workflow Triggered → Sync to Cortex → Agents Query Cortex
+GitHub Push â†’ Workflow Triggered â†’ Sync to Cortex â†’ Agents Query Cortex
 ```
 
 ---
