@@ -74,14 +74,14 @@ jobs:
     steps:
       - name: 🤖 Notify Jules assignment
         run: |
+          BODY="🤖 **Google Jules** has been assigned to this issue.
+
+          Jules will analyze this issue and create a branch with proposed changes.
+
+          _Triggered by \`jules\` label_"
           gh issue comment ${{ github.event.issue.number }} \
             --repo ${{ github.repository }} \
-            --body "🤖 **Google Jules** has been assigned to this issue.
-
-Jules will analyze this issue and may create a branch with proposed changes.
-
-__
-*Triggered by \`jules\` label*"
+            --body "$BODY"
 
   auto-assign-opencode:
     runs-on: ubuntu-latest
@@ -92,11 +92,11 @@ __
     steps:
       - name: ⚡ Notify OpenCode assignment
         run: |
+          BODY="⚡ **OpenCode (MiniMax-M2.7)** has been assigned to this issue.
+
+          OpenCode will implement the solution using autonomous code generation.
+
+          _Triggered by \`opencode\` label_"
           gh issue comment ${{ github.event.issue.number }} \
             --repo ${{ github.repository }} \
-            --body "⚡ **OpenCode (MiniMax-M2.7)** has been assigned to this issue.
-
-OpenCode will implement the solution using autonomous code generation.
-
-__
-*Triggered by \`opencode\` label*"
+            --body "$BODY"

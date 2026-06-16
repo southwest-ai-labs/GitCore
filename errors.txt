@@ -1,0 +1,65 @@
+❌ Parse errors in equip-agent.ps1:
+At E:\scripts-python\GitCore\scripts\equip-agent.ps1:65 char:18
++     Write-Error "❌ Could not extract recipe path from line: $MatchLin …
++                  ~
+Unexpected token '❌' in expression or statement.
+At E:\scripts-python\GitCore\scripts\equip-agent.ps1:65 char:18
++     Write-Error "❌ Could not extract recipe path from line: $MatchLin …
++                  ~
+Missing closing ')' after expression in 'if' statement.
+At E:\scripts-python\GitCore\scripts\equip-agent.ps1:95 char:5
++ 1. **Token Economy:** Use GitHub Issues for state. No TODO.md.
++     ~
+You must provide a value expression following the '*' operator.
+At E:\scripts-python\GitCore\scripts\equip-agent.ps1:95 char:6
++ 1. **Token Economy:** Use GitHub Issues for state. No TODO.md.
++      ~
+You must provide a value expression following the '*' operator.
+At E:\scripts-python\GitCore\scripts\equip-agent.ps1:95 char:6
++ 1. **Token Economy:** Use GitHub Issues for state. No TODO.md.
++      ~~~~~
+Unexpected token 'Token' in expression or statement.
+At E:\scripts-python\GitCore\scripts\equip-agent.ps1:96 char:5
++ 2. **Architecture First:** Verify against .gitcore/ARCHITECTURE.md.
++     ~
+You must provide a value expression following the '*' operator.
+At E:\scripts-python\GitCore\scripts\equip-agent.ps1:96 char:6
++ 2. **Architecture First:** Verify against .gitcore/ARCHITECTURE.md.
++      ~
+You must provide a value expression following the '*' operator.
+At E:\scripts-python\GitCore\scripts\equip-agent.ps1:96 char:6
++ 2. **Architecture First:** Verify against .gitcore/ARCHITECTURE.md.
++      ~~~~~~~~~~~~
+Unexpected token 'Architecture' in expression or statement.
+At E:\scripts-python\GitCore\scripts\equip-agent.ps1:97 char:5
++ 3. **Atomic Commits:** One logical change per commit.
++     ~
+You must provide a value expression following the '*' operator.
+At E:\scripts-python\GitCore\scripts\equip-agent.ps1:97 char:6
++ 3. **Atomic Commits:** One logical change per commit.
++      ~
+You must provide a value expression following the '*' operator.
+At E:\scripts-python\GitCore\scripts\equip-agent.ps1:97 char:6
++ 3. **Atomic Commits:** One logical change per commit.
++      ~~~~~~
+Unexpected token 'Atomic' in expression or statement.
+At E:\scripts-python\GitCore\scripts\equip-agent.ps1:101 char:28
++ … nalContext = $Header + "`n" + $RecipeContent + "`n" + $ProtocolSkills
++                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Unexpected token '`n" + $RecipeContent + "`n" + $ProtocolSkills
+Set-Content -Path $ContextFile -Value $FinalContext -Encoding UTF8
+
+Write-Host "✨' in expression or statement.
+At E:\scripts-python\GitCore\scripts\equip-agent.ps1:105 char:86
++ … CURRENT_CONTEXT.md to assume your new role." -ForegroundColor Magenta
++                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~
+The string is missing the terminator: ".
+At E:\scripts-python\GitCore\scripts\equip-agent.ps1:88 char:3
++ ---
++   ~
+The '--' operator works only on variables or on properties.
+At E:\scripts-python\GitCore\scripts\equip-agent.ps1:93 char:3
++ ---
++   ~
+The '--' operator works only on variables or on properties.
+Total errors: 1
