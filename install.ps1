@@ -85,13 +85,13 @@ function Invoke-Migration {
 
             # Copy all files from legacy to .gitcore/
             Get-ChildItem $legacy -Recurse | ForEach-Object {
-                $destPath = $_.FullName -replace [regex]::Escape($legacy), ".gitcore"
-                if ($_.PSIsContainer) {
+                $destPath = `$_.FullName -replace [regex]::Escape($legacy), ".gitcore"
+                if (`$_.PSIsContainer) {
                     if (-not (Test-Path $destPath)) {
                         New-Item -ItemType Directory -Force -Path $destPath | Out-Null
                     }
                 } else {
-                    Copy-Item $_.FullName $destPath -Force
+                    Copy-Item `$_.FullName $destPath -Force
                 }
             }
 
@@ -129,9 +129,9 @@ function Backup-UserFiles {
         $protocolWorkflows = @("update-protocol.yml", "structure-validator.yml", "codex-review.yml", "agent-dispatcher.yml")
 
         Get-ChildItem ".github/workflows/*.yml" -ErrorAction SilentlyContinue | ForEach-Object {
-            if ($_.Name -notin $protocolWorkflows) {
-                Copy-Item $_.FullName "$BACKUP_DIR/workflows/"
-                Write-Host "  ✓ Custom workflow: $($_.Name)" -ForegroundColor Green
+            if (`$_.Name -notin $protocolWorkflows) {
+                Copy-Item `$_.FullName "$BACKUP_DIR/workflows/"
+                Write-Host "  ✓ Custom workflow: $(`$_.Name)" -ForegroundColor Green
             }
         }
     }
@@ -161,8 +161,8 @@ function Restore-UserFiles {
     # Restore custom workflows
     if (Test-Path "$BACKUP_DIR/workflows") {
         Get-ChildItem "$BACKUP_DIR/workflows/*.yml" -ErrorAction SilentlyContinue | ForEach-Object {
-            Copy-Item $_.FullName ".github/workflows/" -Force
-            Write-Host "  ✓ Custom workflow restored: $($_.Name)" -ForegroundColor Green
+            Copy-Item `$_.FullName ".github/workflows/" -Force
+            Write-Host "  ✓ Custom workflow restored: $(`$_.Name)" -ForegroundColor Green
         }
     }
 
@@ -182,19 +182,19 @@ function Invoke-OrganizeFiles {
     $keepInRoot = @("README.md", "AGENTS.md", "CHANGELOG.md", "CONTRIBUTING.md", "LICENSE.md", "LICENSE")
 
     Get-ChildItem -Filter "*.md" -File -ErrorAction SilentlyContinue | ForEach-Object {
-        if ($_.Name -notin $keepInRoot) {
-            Move-Item $_.FullName -Destination "docs/archive/" -Force -ErrorAction SilentlyContinue
-            Write-Host "  → $($_.Name) moved to docs/archive/" -ForegroundColor Cyan
+        if (`$_.Name -notin $keepInRoot) {
+            Move-Item `$_.FullName -Destination "docs/archive/" -Force -ErrorAction SilentlyContinue
+            Write-Host "  → $(`$_.Name) moved to docs/archive/" -ForegroundColor Cyan
         } else {
-            Write-Host "  ✓ Keeping $($_.Name) in root" -ForegroundColor Green
+            Write-Host "  ✓ Keeping $(`$_.Name) in root" -ForegroundColor Green
         }
     }
 
     $testPatterns = @("test_*.py", "*_test.py", "*.test.js", "*.test.ts", "*.spec.js", "*.spec.ts")
     foreach ($pattern in $testPatterns) {
         Get-ChildItem -Filter $pattern -File -ErrorAction SilentlyContinue | ForEach-Object {
-            Move-Item $_.FullName -Destination "tests/" -Force -ErrorAction SilentlyContinue
-            Write-Host "  → $($_.Name) moved to tests/" -ForegroundColor Cyan
+            Move-Item `$_.FullName -Destination "tests/" -Force -ErrorAction SilentlyContinue
+            Write-Host "  → $(`$_.Name) moved to tests/" -ForegroundColor Cyan
         }
     }
 
@@ -207,7 +207,7 @@ if ($OrganizeFiles) {
 }
 
 # Check if directory has files
-$hasFiles = (Get-ChildItem -File -ErrorAction SilentlyContinue | Where-Object { $_.Name -notlike ".*" } | Measure-Object).Count -gt 0
+$hasFiles = (Get-ChildItem -File -ErrorAction SilentlyContinue | Where-Object { `$_.Name -notlike ".*" } | Measure-Object).Count -gt 0
 
 if ($hasFiles -and -not $AutoMode) {
     Write-Host "⚠️  Current directory is not empty." -ForegroundColor Yellow
@@ -287,9 +287,9 @@ if ($templateAiDir) {
         $existingDir = if (Test-Path ".gitcore") { ".gitcore" }  else { ".ai" }
         Write-Host "  ~ $existingDir/ (exists, merging new files)" -ForegroundColor Yellow
         Get-ChildItem $templateAiDir | ForEach-Object {
-            if (-not (Test-Path "$existingDir/$($_.Name)")) {
-                Copy-Item $_.FullName "$existingDir/"
-                Write-Host "    + $($_.Name)" -ForegroundColor Green
+            if (-not (Test-Path "$existingDir/$(`$_.Name)")) {
+                Copy-Item `$_.FullName "$existingDir/"
+                Write-Host "    + $(`$_.Name)" -ForegroundColor Green
             }
         }
     }

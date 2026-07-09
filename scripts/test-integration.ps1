@@ -143,7 +143,7 @@ try {
         [ref]$null
     )
     Test-Assert $true "install.ps1 has valid PowerShell syntax"
-} catch { Test-Assert $false "install.ps1 has valid PowerShell syntax"`$$_.Exception.Message }
+} catch { Test-Assert $false "install.ps1 has valid PowerShell syntax"`$_.Exception.Message }
 
 # Test that install.sh doesn't use Windows-incompatible commands in wrong context
 $installSh = Get-Content (Join-Path $RepoRoot "install.sh") -Raw

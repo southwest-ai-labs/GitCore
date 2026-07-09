@@ -34,33 +34,33 @@ function Invoke-OrganizeFiles {
 
     # Move markdown files to docs/archive
     Get-ChildItem -Filter "*.md" -File -ErrorAction SilentlyContinue | ForEach-Object {
-        if ($_.Name -notin $keepInRoot) {
-            Move-Item $_.FullName -Destination "docs/archive/" -Force -ErrorAction SilentlyContinue
-            Write-Host "  → $($_.Name) moved to docs/archive/" -ForegroundColor Cyan
-        } else { Write-Host "  ✓ Keeping $(`$$_.Name) in root" -ForegroundColor Green }
+        if (`$_.Name -notin $keepInRoot) {
+            Move-Item `$_.FullName -Destination "docs/archive/" -Force -ErrorAction SilentlyContinue
+            Write-Host "  → $(`$_.Name) moved to docs/archive/" -ForegroundColor Cyan
+        } else { Write-Host "  ✓ Keeping $(`$_.Name) in root" -ForegroundColor Green }
     }
 
     # Move test files
     $testPatterns = @("test_*.py", "*_test.py", "*.test.js", "*.test.ts", "*.spec.js", "*.spec.ts")
     foreach ($pattern in $testPatterns) {
         Get-ChildItem -Filter $pattern -File -ErrorAction SilentlyContinue | ForEach-Object {
-            Move-Item $_.FullName -Destination "tests/" -Force -ErrorAction SilentlyContinue
-            Write-Host "  → $($_.Name) moved to tests/" -ForegroundColor Cyan
+            Move-Item `$_.FullName -Destination "tests/" -Force -ErrorAction SilentlyContinue
+            Write-Host "  → $(`$_.Name) moved to tests/" -ForegroundColor Cyan
         }
     }
 
     # Move loose scripts (except init scripts)
     $scriptKeep = @("install.sh")
     Get-ChildItem -Filter "*.sh" -File -ErrorAction SilentlyContinue | ForEach-Object {
-        if ($_.Name -notin $scriptKeep -and $_.DirectoryName -eq (Get-Location).Path) {
-            Move-Item $_.FullName -Destination "scripts/" -Force -ErrorAction SilentlyContinue
-            Write-Host "  → $($_.Name) moved to scripts/" -ForegroundColor Cyan
+        if (`$_.Name -notin $scriptKeep -and `$_.DirectoryName -eq (Get-Location).Path) {
+            Move-Item `$_.FullName -Destination "scripts/" -Force -ErrorAction SilentlyContinue
+            Write-Host "  → $(`$_.Name) moved to scripts/" -ForegroundColor Cyan
         }
     }
     Get-ChildItem -Filter "*.bat" -File -ErrorAction SilentlyContinue | ForEach-Object {
-        if ($_.DirectoryName -eq (Get-Location).Path) {
-            Move-Item $_.FullName -Destination "scripts/" -Force -ErrorAction SilentlyContinue
-            Write-Host "  → $($_.Name) moved to scripts/" -ForegroundColor Cyan
+        if (`$_.DirectoryName -eq (Get-Location).Path) {
+            Move-Item `$_.FullName -Destination "scripts/" -Force -ErrorAction SilentlyContinue
+            Write-Host "  → $(`$_.Name) moved to scripts/" -ForegroundColor Cyan
         }
     }
 

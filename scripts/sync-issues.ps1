@@ -171,7 +171,7 @@ function New-GitHubIssueFromFile {
         return $null
     } catch {
         Remove-Item $tempBody -ErrorAction SilentlyContinue
-        Write-Err "Error creando issue: $_"
+        Write-Err "Error creando issue: `$_"
         return $null
     }
 }
@@ -201,7 +201,7 @@ function Invoke-Push {
 
     $mapping = Get-IssueMapping
     $files = Get-ChildItem -Path $IssuesDir -Filter "*.md" -ErrorAction SilentlyContinue |
-             Where-Object { `$$_.Name -notmatch "^_" -and $_.Name -ne ".gitkeep" }
+             Where-Object { `$_.Name -notmatch "^_" -and `$_.Name -ne ".gitkeep" }
 
     $created = 0
     foreach ($file in $files) {
@@ -242,7 +242,7 @@ function Invoke-Pull {
         return
     }
 
-    $issueNumbers = @($mapping.Values | ForEach-Object { [int]`$$_ })
+    $issueNumbers = @($mapping.Values | ForEach-Object { [int]`$_ })
     $closedIssues = Get-ClosedIssues -IssueNumbers $issueNumbers
 
     $deleted = 0
