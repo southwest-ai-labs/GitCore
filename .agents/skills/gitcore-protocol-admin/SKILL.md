@@ -28,6 +28,7 @@ Use this skill for:
    - `references/service-matrix.md`
 4. Apply only minimal changes needed to restore protocol consistency.
 5. Re-run protocol doctor and summarize remaining gaps.
+5.5. Verify Sandbox Execution Rules in `.cursorrules` if running PowerShell.
 
 ## Operational Rules
 
