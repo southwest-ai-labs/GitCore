@@ -60,3 +60,7 @@ Thumbs.db
 # Pipfile.lock
 tools/email-handler/credentials.json
 tools/email-handler/token.json
+
+# GitCore Sync Cache
+.gitcore/xavier-sync-cache/
+.gitcore/cortex-sync-cache/

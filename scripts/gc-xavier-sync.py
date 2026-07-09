@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
-GitCore - Cortex Sync Script
-Syncs DOCS/SRC documentation to Cortex Memory System
+GitCore - Xavier Sync Script
+Syncs DOCS/SRC documentation to Xavier Memory System
 
 Usage:
-    python gc-cortex-sync.py sync [--project PROJECT]
-    python gc-cortex-sync.py query --query "search terms"
-    python gc-cortex-sync.py status
-    python gc-cortex-sync.py init
+    python gc-xavier-sync.py sync [--project PROJECT]
+    python gc-xavier-sync.py query --query "search terms"
+    python gc-xavier-sync.py status
+    python gc-xavier-sync.py init
 """
 
 import os
@@ -20,21 +20,21 @@ from typing import List, Dict, Any, Optional
 import requests
 
 # Configuration
-DEFAULT_CORTEX_ENDPOINT = "http://localhost:3000"
-DEFAULT_DOCS_PATH = "DOCS/SRC"
-CONFIG_FILE = ".gitcore/cortex-config.json"
+DEFAULT_XAVIER_ENDPOINT = "http://localhost:8006"
+DEFAULT_DOCS_PATH = "docs/SRC"
+CONFIG_FILE = ".gitcore/xavier-config.json"
 
 
-class CortexSync:
-    """GitCore to Cortex synchronization"""
+class XavierSync:
+    """GitCore to Xavier synchronization"""
     
     def __init__(self, project_path: str = ".", config_path: str = None):
         self.project_path = Path(project_path)
         self.config = self._load_config(config_path)
-        self.cortex_endpoint = self.config.get("cortex", {}).get("endpoint", DEFAULT_CORTEX_ENDPOINT)
+        self.xavier_endpoint = self.config.get("xavier", {}).get("endpoint", DEFAULT_XAVIER_ENDPOINT)
         
     def _load_config(self, config_path: str = None) -> Dict:
-        """Load configuration from cortex-config.json"""
+        """Load configuration from xavier-config.json"""
         if config_path is None:
             config_path = self.project_path / CONFIG_FILE
         else:
@@ -140,12 +140,12 @@ class CortexSync:
                 pass
         return "local"
     
-    def sync_to_cortex(self, documents: List[Dict]) -> bool:
-        """Sync documents to Cortex via MCP/REST"""
-        print(f"[INFO] Syncing {len(documents)} documents to Cortex...")
+    def sync_to_xavier(self, documents: List[Dict]) -> bool:
+        """Sync documents to Xavier via MCP/REST"""
+        print(f"[INFO] Syncing {len(documents)} documents to Xavier...")
         
         # Try MCP first, then REST
-        if self.config.get("cortex", {}).get("mcp_enabled", False):
+        if self.config.get("xavier", {}).get("mcp_enabled", False):
             return self._sync_via_mcp(documents)
         else:
             return self._sync_via_rest(documents)
@@ -163,9 +163,9 @@ class CortexSync:
         
         # Try direct ingestion endpoint
         endpoints = [
-            f"{self.cortex_endpoint}/memory/ingest",
-            f"{self.cortex_endpoint}/api/ingest",
-            f"{self.cortex_endpoint}/rag/ingest"
+            f"{self.xavier_endpoint}/memory/ingest",
+            f"{self.xavier_endpoint}/api/ingest",
+            f"{self.xavier_endpoint}/rag/ingest"
         ]
         
         for endpoint in endpoints:
@@ -173,7 +173,7 @@ class CortexSync:
                 response = requests.post(
                     endpoint,
                     json={"documents": documents},
-                    timeout=self.config.get("cortex", {}).get("timeout_seconds", 30)
+                    timeout=self.config.get("xavier", {}).get("timeout_seconds", 30)
                 )
                 
                 if response.status_code in [200, 201]:
@@ -188,12 +188,12 @@ class CortexSync:
                 print(f"[DEBUG] Error at {endpoint}: {e}")
         
         # If no endpoint works, save locally as fallback
-        print("[WARNING] Could not connect to Cortex, saving locally...")
+        print("[WARNING] Could not connect to Xavier, saving locally...")
         return self._save_local_fallback(documents)
     
     def _save_local_fallback(self, documents: List[Dict]) -> bool:
         """Save documents locally as fallback"""
-        fallback_dir = self.project_path / ".gitcore" / "cortex-sync-cache"
+        fallback_dir = self.project_path / ".gitcore" / "xavier-sync-cache"
         fallback_dir.mkdir(parents=True, exist_ok=True)
         
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
@@ -209,18 +209,18 @@ class CortexSync:
         print(f"[OK] Saved to {fallback_file}")
         return True
     
-    def query_cortex(self, query: str, project_id: str = None) -> List[Dict]:
-        """Query Cortex for context"""
-        print(f"[INFO] Querying Cortex: {query}")
+    def query_xavier(self, query: str, project_id: str = None) -> List[Dict]:
+        """Query Xavier for context"""
+        print(f"[INFO] Querying Xavier: {query}")
         
         if project_id is None:
             project_id = self.project_path.name
             
         # Try search endpoint
         endpoints = [
-            f"{self.cortex_endpoint}/memory/search",
-            f"{self.cortex_endpoint}/api/search",
-            f"{self.cortex_endpoint}/rag/search"
+            f"{self.xavier_endpoint}/memory/search",
+            f"{self.xavier_endpoint}/api/search",
+            f"{self.xavier_endpoint}/rag/search"
         ]
         
         search_payload = {
@@ -244,17 +244,17 @@ class CortexSync:
             except Exception as e:
                 print(f"[DEBUG] Query failed at {endpoint}: {e}")
         
-        print("[WARNING] Could not query Cortex, no results")
+        print("[WARNING] Could not query Xavier, no results")
         return []
     
     def show_status(self):
         """Show sync status"""
         docs_path = self.project_path / self.config.get("sync", {}).get("docs_path", DEFAULT_DOCS_PATH)
         
-        print(f"\n=== GitCore - Cortex Sync Status ===")
+        print(f"\n=== GitCore - Xavier Sync Status ===")
         print(f"Project: {self.project_path.name}")
         print(f"DOCS Path: {docs_path}")
-        print(f"Cortex Endpoint: {self.cortex_endpoint}")
+        print(f"Xavier Endpoint: {self.xavier_endpoint}")
         
         if docs_path.exists():
             doc_count = len(list(docs_path.rglob("*.md")))
@@ -263,7 +263,7 @@ class CortexSync:
             print("SRC Documents: 0 (path not found)")
         
         # Check for cached syncs
-        cache_dir = self.project_path / ".gitcore" / "cortex-sync-cache"
+        cache_dir = self.project_path / ".gitcore" / "xavier-sync-cache"
         if cache_dir.exists():
             cached = list(cache_dir.glob("*.json"))
             print(f"Cached Syncs: {len(cached)}")
@@ -272,7 +272,7 @@ class CortexSync:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="GitCore - Cortex Sync")
+    parser = argparse.ArgumentParser(description="GitCore - Xavier Sync")
     parser.add_argument("command", choices=["sync", "query", "status", "init"],
                         help="Command to execute")
     parser.add_argument("--project", "-p", help="Project name")
@@ -285,13 +285,13 @@ def main():
     project_path = args.project if args.project else "."
     
     # Create sync instance
-    sync = CortexSync(project_path, args.config)
+    sync = XavierSync(project_path, args.config)
     
     # Execute command
     if args.command == "sync":
         documents = sync.discover_src_documents()
         if documents:
-            sync.sync_to_cortex(documents)
+            sync.sync_to_xavier(documents)
         else:
             print("[WARNING] No documents found to sync")
             
@@ -299,7 +299,7 @@ def main():
         if not args.query:
             print("[ERROR] --query required for query command")
             sys.exit(1)
-        results = sync.query_cortex(args.query, args.project)
+        results = sync.query_xavier(args.query, args.project)
         print(f"\n=== Query Results ===")
         for r in results:
             print(f"- {r.get('title', 'Unknown')}")
@@ -311,7 +311,7 @@ def main():
         sync.show_status()
         
     elif args.command == "init":
-        # Initialize project for Cortex sync
+        # Initialize project for Xavier sync
         config_path = Path(project_path) / CONFIG_FILE
         if config_path.exists():
             print(f"[INFO] Config already exists at {config_path}")

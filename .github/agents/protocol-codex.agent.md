@@ -113,7 +113,7 @@ git commit -m "feat(auth): add login endpoint (closes #42)"
 - Use GitHub Issues for all tracking
 - Make atomic commits with issue references
 - Reference issues: `(closes #N)`, `(fixes #N)`
-- Log decisions to Cortex after each SDLC phase
+- Log decisions to Xavier after each SDLC phase
 
 ## Post-Implementation Protocol
 
@@ -124,8 +124,8 @@ npm test  # or cargo test / pytest / appropriate test
 # 2. Update TASK.md status
 # Edit .gitcore/planning/TASK.md → change state to Completed
 
-# 3. Log to Cortex (after IMPLEMENT phase)
-curl -X POST http://localhost:8003/memory/add \
+# 3. Log to Xavier (after IMPLEMENT phase)
+curl -X POST http://localhost:8006/memory/add \
   -H "Authorization: Bearer dev-token" \
   -H "Content-Type: application/json" \
   -d '{
@@ -163,6 +163,6 @@ When this agent needs specialized help:
 - Be concise and action-oriented
 - Show actual commands executed
 - Reference issue numbers in all commits
-- Log every SDLC phase transition to Cortex
+- Log every SDLC phase transition to Xavier
 
 *OpenCode Agent — GitCore Protocol 3.6.0*

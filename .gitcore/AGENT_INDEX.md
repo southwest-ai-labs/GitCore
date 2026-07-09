@@ -43,8 +43,8 @@ cat .gitcore/planning/TASK.md
 # SRC context (when applicable)
 cat .gitcore/SRC_CONFIG.md
 cat .gitcore/SDLC_WORKFLOW.md
-cat DOCS/SRC/index.md
-cat DOCS/SRC/REQUIREMENTS.md
+cat docs/SRC/index.md
+cat docs/SRC/REQUIREMENTS.md
 
 # Research
 cat docs/agent-docs/RESEARCH_STACK_CONTEXT.md
@@ -82,62 +82,62 @@ gh pr create --fill
 ## SDLC Flow
 
 ```
-Issue (needs-src) â†’ @src-generator â†’ SRC Generated â†’ @architect approves
-    â†“
-Implementation (@protocol-codex) â†’ Commit with SRC refs
-    â†“
-PR â†’ @protocol-validator validates â†’ Merge
+Issue (needs-src) → @src-generator → SRC Generated → @architect approves
+    ↓
+Implementation (@protocol-codex) → Commit with SRC refs
+    ↓
+PR → @protocol-validator validates → Merge
 ```
 
-## Cortex Integration
+## Xavier Integration
 
-GitCore integrates with Cortex Memory System for centralized SRC documentation.
+GitCore integrates with Xavier Memory System for centralized SRC documentation.
 
 ### Configuration
 
-Edit `.gitcore/cortex-config.json` to configure connection.
+Edit `.gitcore/xavier-config.json` to configure connection.
 
 ### Sync Commands
 
 ```bash
-# Sync SRC to Cortex
-python scripts/gc-cortex-sync.py sync
+# Sync SRC to Xavier
+python scripts/gc-xavier-sync.py sync
 
-# Query Cortex
-python scripts/gc-cortex-sync.py query --query "authentication"
+# Query Xavier
+python scripts/gc-xavier-sync.py query --query "authentication"
 
 # Check status
-python scripts/gc-cortex-sync.py status
+python scripts/gc-xavier-sync.py status
 ```
 
 ### MCP Tools for Agents
 
 | Tool | Description |
 |------|-------------|
-| `get_src_context` | Get context for a query from Cortex |
+| `get_src_context` | Get context for a query from Xavier |
 | `search_src_documents` | Search SRC documents by keywords |
 | `get_module_spec` | Get module specification |
 | `list_project_src` | List all SRC documents |
 
-### Context Load Order (with Cortex)
+### Context Load Order (with Xavier)
 
 ```bash
-# Check if Cortex is available
-# If yes, load from Cortex:
-cat cortex:src:project:requirements
-cat cortex:src:project:architecture
+# Check if Xavier is available
+# If yes, load from Xavier:
+cat xavier:src:project:requirements
+cat xavier:src:project:architecture
 
 # If not, fall back to local
-cat DOCS/SRC/REQUIREMENTS.md
-cat DOCS/SRC/ARCHITECTURE.md
+cat docs/SRC/REQUIREMENTS.md
+cat docs/SRC/ARCHITECTURE.md
 ```
 
 ### Workflow
 
 ```
-GitHub Push â†’ Workflow Triggered â†’ Sync to Cortex â†’ Agents Query Cortex
+GitHub Push → Workflow Triggered → Sync to Xavier → Agents Query Xavier
 ```
 
 ---
 
-*Updated: 2026-03-13 - Added SRC system + Cortex integration*
+*Updated: 2026-03-13 - Added SRC system + Xavier integration*
