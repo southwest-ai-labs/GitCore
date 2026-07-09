@@ -1,0 +1,53 @@
+name: Harness Scan
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run OrionHealth scan
+        run: python .gitcore/harness/orionhealth-scan.py
+
+      - name: Comment score on PR (if triggered by merge)
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          SCORE=$(python -c "import json; d=json.load(open('.gitcore/harness/scan-report.json')); print(d['overall_score'])")
+          echo "Overall Score: ${SCORE}%"
+          
+          # Find PRs that this merge closes
+          for pr in $(gh pr list --state merged --limit 5 --json number --jq '.[].number'); do
+            gh pr comment $pr --body "### OrionHealth Scan Result
+
+**Overall Score:** ${SCORE}%
+
+| Metric | Value |
+|--------|-------|
+| Features scored | $(python -c "import json; d=json.load(open('.gitcore/harness/scan-report.json')); print(d['features_count'])") |
+| Generated | $(python -c "import json; d=json.load(open('.gitcore/harness/scan-report.json')); print(d['generated'])") |
+
+See scan-report.json for full breakdown."
+          done
+
+      - name: Run auto-issue for gaps
+        run: python scripts/auto-issue-gaps.py
+
+      - name: Commit updated scan results
+        run: |
+          git config user.name "GitCore Harness"
+          git config user.email "harness@gitcore.dev"
+          git add .gitcore/harness/scan-report.json .gitcore/features.details/ .gitcore/features.json
+          git diff --cached --quiet || git commit -m "chore: auto-update harness scan results [skip ci]"
+          git push

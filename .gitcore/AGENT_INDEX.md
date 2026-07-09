@@ -1,14 +1,14 @@
-﻿---
+---
 title: "Agent Index"
 type: INDEX
 id: "index-agents"
 created: 2025-12-01
-updated: 2026-03-13
+updated: 2026-07-09
 project: Git-Core-Protocol
-protocol_version: 3.6.1
+protocol_version: 3.7.1
 ---
 
-# Agent Index (Minimal)
+# Agent Index v3.7.1
 
 ## Routing
 
@@ -19,35 +19,26 @@ protocol_version: 3.6.1
 | `@protocol-claude` | Structured engineering and reviews | complex integration tasks |
 | `@protocol-gemini` | Large-context analysis | wide-scope analysis/refactor |
 | `@router` | Dispatch assistant | issue triage and routing |
-| `@src-generator` | **SRC** - Generate/Update documentation | `needs-src`, `update-src` labels |
-| `@protocol-validator` | **SRC** - Validate implementation vs requirements | `validate-src` label |
-
-## SRC Routing (Software Requirements Specification)
-
-| Trigger | Agent | Action |
-|---------|-------|--------|
-| `needs-src` | @src-generator | Generate new SRC from code analysis |
-| `update-src` | @src-generator | Update existing SRC documents |
-| `validate-src` | @protocol-validator | Validate code against SRC requirements |
-| `src-review` | @architect | Review and approve SRC |
+| `@harness` | SRS generation, validation, drift detection | `needs-srs`, `drift-detected` labels |
+| `@jules` | Autonomous coding (via GitHub Issues + `@jules-ai`) | `jules` label |
 
 ## Context Load Order
 
 ```bash
-# Core protocol
+# Core protocol (always)
 cat .gitcore/ARCHITECTURE.md
 cat .gitcore/features.json
 cat .gitcore/planning/PLANNING.md
 cat .gitcore/planning/TASK.md
 
-# SRC context (when applicable)
-cat .gitcore/SRC_CONFIG.md
-cat .gitcore/SDLC_WORKFLOW.md
-cat DOCS/SRC/index.md
-cat DOCS/SRC/REQUIREMENTS.md
+# Harness context
+cat .gitcore/harness/scan-report.json
+cat .gitcore/harness/README.md
 
-# Research
-cat docs/agent-docs/RESEARCH_STACK_CONTEXT.md
+# SRS context (when applicable)
+cat docs/SRS/index.md
+cat docs/SRS/REQUIREMENTS.md
+cat docs/SRS/ARCHITECTURE.md
 ```
 
 ## Work Assignment Rules
@@ -55,52 +46,50 @@ cat docs/agent-docs/RESEARCH_STACK_CONTEXT.md
 1. Architecture changes go to `@architect`.
 2. Implementation goes to `@protocol-codex` or `@protocol-claude`.
 3. Large context tasks go to `@protocol-gemini`.
-4. Routing metadata is maintained by `@router`.
-5. **SRC generation** goes to `@src-generator` (label: `needs-src` or `update-src`).
-6. **SRC validation** goes to `@protocol-validator` (label: `validate-src`).
-
-## Git & GitHub State Workflow
-
-Coding agents interact with tasks using standard developer tools:
-
-```bash
-# 1. Start: View assigned issue
-gh issue view <issue-id>
-
-# 2. Planning: Set task to "In Progress" in .gitcore/planning/TASK.md
-
-# 3. Implementation: Edit code iteratively
-
-# 4. Commit: Atomic commit referencing issue
-git commit -m "feat(scope): implementation description (closes #<issue-id>)"
-
-# 5. Push & PR: Push branch and create pull request
-git push -u origin <branch>
-gh pr create --fill
-```
+4. **SRS tasks** go to `@harness` (label: `needs-srs`, `drift-detected`).
+5. **Autonomous coding** goes to `@jules` (label: `jules` + comment `@jules-ai`).
+6. Routing metadata is maintained by `@router`.
 
 ## SDLC Flow
 
 ```
-Issue (needs-src) â†’ @src-generator â†’ SRC Generated â†’ @architect approves
-    â†“
-Implementation (@protocol-codex) â†’ Commit with SRC refs
-    â†“
-PR â†’ @protocol-validator validates â†’ Merge
+Issue (needs-srs) -> @harness generates SRS -> @architect approves
+    |
+    v
+Implementation (@protocol-codex) -> Commit with SRS refs
+    |
+    v
+PR -> @harness validates (via orionhealth-scan) -> Merge
+    |
+    v
+Post-merge -> GitHub Action runs scanner -> Updates features.json
+    |
+    v
+If score < 50% -> auto-issue-gaps.py creates issues
+If drift detected -> @jules fixes
+If score >= 90% -> human review hook (#251)
 ```
 
 ## xavier Integration
 
-GitCore integrates with xavier Memory System for centralized SRC documentation.
+GitCore integrates with xavier Memory System via MCP tools.
 
-### Configuration
+### Tools Available in xavier
 
-Edit `.gitcore/xavier-config.json` to configure connection.
+| Tool | Description |
+|------|-------------|
+| `sync_gitcore` | Sync docs from GitCore project |
+| `get_src_context` | Get context for a query from xavier |
+| `search_src_documents` | Search SRC documents by keywords |
+| `get_module_spec` | Get module specification |
+| `list_project_src` | List all SRC documents |
+| `codegraph_explore` | Explore code structure (AST) |
+| `xavier_context_save/restore/search` | Memory operations |
 
 ### Sync Commands
 
 ```bash
-# Sync SRC to xavier
+# Sync SRS to xavier
 python scripts/sync-to-xavier.py sync
 
 # Query xavier
@@ -110,34 +99,31 @@ python scripts/sync-to-xavier.py query --query "authentication"
 python scripts/sync-to-xavier.py status
 ```
 
-### MCP Tools for Agents
-
-| Tool | Description |
-|------|-------------|
-| `get_src_context` | Get context for a query from xavier |
-| `search_src_documents` | Search SRC documents by keywords |
-| `get_module_spec` | Get module specification |
-| `list_project_src` | List all SRC documents |
-
 ### Context Load Order (with xavier)
 
 ```bash
 # Check if xavier is available
 # If yes, load from xavier:
-cat xavier:src:project:requirements
-cat xavier:src:project:architecture
+#   xavier:projects/gitcore/requirements
+#   xavier:projects/gitcore/non-functional
 
 # If not, fall back to local
-cat DOCS/SRC/REQUIREMENTS.md
-cat DOCS/SRC/ARCHITECTURE.md
+cat docs/SRS/REQUIREMENTS.md
+cat docs/SRS/ARCHITECTURE.md
 ```
 
-### Workflow
+## Cross-Agent Rules (Sandbox)
 
-```
-GitHub Push â†’ Workflow Triggered â†’ Sync to xavier â†’ Agents Query xavier
-```
+**All agents MUST read `.cursorrules` -> Sandbox Execution Rules before running PowerShell commands.**
+
+Critical rules:
+1. Use Python scripts for complex commands (pipes + ForEach)
+2. Escape `$_` as `` `$_ ``, `$?` as `` `$? ``, `$LASTEXITCODE` as `` `$LASTEXITCODE ``
+3. Use `;` instead of `&&` in PowerShell
+4. Do NOT use NVIDIA as primary provider (overloaded errors)
+
+See `.gitcore/SHELL-LESSONS.md` for full documentation.
 
 ---
 
-*Updated: 2026-03-13 - Added SRC system + xavier integration*
+*Updated: 2026-07-09 - v3.7.1: SRS directory, harness integration, cross-agent rules*
