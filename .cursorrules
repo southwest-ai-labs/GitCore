@@ -21,3 +21,34 @@
 
 ## Architecture Precedence
 If issue conflicts with ARCHITECTURE.md, architecture wins.
+
+## Sandbox Execution Rules (CRITICAL)
+
+When running PowerShell commands via exec tool, automatic variables ($_, $?, $LASTEXITCODE) are STRIPPED by the sandbox wrapper before reaching PowerShell.
+
+### Safe Patterns:
+```powershell
+# ✅ GOOD: Simple commands without pipes
+pwsh -NoProfile -Command "cd X; gh issue list --label jules"
+pwsh -NoProfile -Command "cd X; git log --oneline -3"
+
+# ✅ GOOD: Escaped automatic variables with backtick
+pwsh -NoProfile -Command "Get-ChildItem | ForEach-Object { Write-Output `$_ }"
+pwsh -NoProfile -Command "if (-not `$?) { exit 1 }"
+
+# ✅ GOOD: Python scripts for complex logic
+python C:\path\to\script.py
+
+# ✅ GOOD: Direct exec (no wrapper) for single commands
+git status
+gh issue list
+
+### ❌ NEVER DO:
+# BAD: Unescaped $_ in pipes
+pwsh -NoProfile -Command "Get-ChildItem | ForEach-Object { Write-Output $_ }"
+
+# BAD: $? without escape
+pwsh -NoProfile -Command "if (-not $?) { exit 1 }"
+
+# BAD: Complex multiline PowerShell with pipes
+pwsh -NoProfile -Command "cmd1 | ForEach-Object { if ($_.Prop -eq 'x') { cmd2 } }"

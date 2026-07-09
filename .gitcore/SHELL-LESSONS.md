@@ -52,3 +52,17 @@ python script.py
 - Complex logic (if/else, loops)
 - Any command needing ForEach-Object blocks
 - Use: `python C:\path\to\script.py` from workspace dir
+
+## Cross-Agent Rules
+
+The `.cursorrules` and `.windsurfrules` files now contain a `Sandbox Execution Rules` section.
+All agents working in this repo MUST read those rules before executing PowerShell commands.
+
+## Quick Reference Card
+
+| Scenario | Safe Command |
+|----------|-------------|
+| Simple git/gh command | `gh issue list` (direct exec, no wrapper) |
+| cd + command | `pwsh -NoProfile -Command "cd X; gh cmd"` |
+| Pipes with $ variables | ❌ Use Python script instead |
+| Complex logic | `python script.py` (write .py, exec .py) |
