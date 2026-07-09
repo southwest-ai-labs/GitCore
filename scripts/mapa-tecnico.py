@@ -31,6 +31,8 @@ XAVIER_TOKEN = os.environ.get("XAVIER_TOKEN", "")
 
 # Directorios a escanear (relativos a ROOT)
 SCAN_PATHS = [
+    ".gitcore/",
+    "docs/SRS/",
     ".gitcore/harness/",
     ".gitcore/skills/",
     "scripts/",
@@ -45,7 +47,7 @@ TYPE_COUNTERS = {"function": 0, "class": 0, "script": 0}
 TYPE_PREFIX = {"function": "FUNC", "class": "CLS", "script": "SCRIPT"}
 
 # Extensiones de script que procesamos
-SCRIPT_EXTENSIONS = {".py", ".ps1", ".sh", ".yml", ".yaml", ".js", ".ts", ".rs"}
+SCRIPT_EXTENSIONS = {".py", ".ps1", ".sh", ".yml", ".yaml", ".js", ".ts", ".rs", ".md"}
 
 
 # ──────────────────────────────────────────────

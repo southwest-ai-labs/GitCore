@@ -1,5 +1,5 @@
 # Software Requirements Specification — GitCore Protocol v3.7.1
-> **Estado SRS:** 3/7 synced (42.9%) | HEAD: a56182b
+> **Estado SRS:** 7/7 synced (100.0%) | HEAD: da96282
 
 
 > IEEE 830 reduced template. Fixed skeleton — agents fill dynamic fields only.
@@ -45,13 +45,16 @@ El planning debe residir en `.gitcore/planning/` como archivos locales, y las de
 - TASK.md rastrea la sesion activa
 - Xavier almacena decisiones y contexto historico
 
+### Traceabilidad: REQ-002
+- **Estado:** SYNCED
+- **Entries asociados:** 2
+  - `SCRIPT-005` [`.gitcore/planning/PLANNING.md`](.gitcore/planning/PLANNING.md#L1) (OK) [synced]
+  - `SCRIPT-006` [`.gitcore/planning/TASK.md`](.gitcore/planning/TASK.md#L1) (OK) [synced]
+
 ### Trazabilidad
 - [ver PLANNING.md](.gitcore/planning/PLANNING.md)
 - [ver TASK.md](.gitcore/planning/TASK.md)
 
-### Traceabilidad: REQ-002
-- **Estado:** GHOST
-- **Entries asociados:** 0
 
 ---
 
@@ -84,10 +87,10 @@ La unica interfaz operativa debe ser git CLI + gh CLI. Sin CLI propietario.
   - `SCRIPT-026` [`.github/workflows/triage-agent.yml`](.github/workflows/triage-agent.yml#L1) (OK) [synced]
   - `SCRIPT-027` [`.github/workflows/update-protocol.yml`](.github/workflows/update-protocol.yml#L1) (OK) [synced]
   - `SCRIPT-028` [`.github/workflows/workflow-validator.yml`](.github/workflows/workflow-validator.yml#L1) (OK) [synced]
-  - `SCRIPT-029` [`.github/workflows/_repo-config.yml`](.github/workflows/_repo-config.yml#L1) (OK) [synced]
-- [ver ARCHITECTURE.md](.gitcore/ARCHITECTURE.md#L22)
+
 
 ---
+
 
 ## REQ-004: CI/CD Minimo
 - **Category:** Non-Functional
@@ -101,6 +104,30 @@ La unica interfaz operativa debe ser git CLI + gh CLI. Sin CLI propietario.
 ### Descripcion
 Los workflows CI/CD deben ser minimos y funcionales, reducidos a 5-6 esenciales.
 
+### Traceabilidad: REQ-004
+- **Estado:** SYNCED
+- **Entries asociados:** 21
+  - `FUNC-021` [`scripts/auto-issue-gaps.py`](scripts/auto-issue-gaps.py#L9) (OK) [synced]
+  - `SCRIPT-024` [`.github/workflows/auto-assign.yml`](.github/workflows/auto-assign.yml#L1) (OK) [synced]
+  - `SCRIPT-025` [`.github/workflows/auto-release.yml`](.github/workflows/auto-release.yml#L1) (OK) [synced]
+  - `SCRIPT-026` [`.github/workflows/build-tools.yml`](.github/workflows/build-tools.yml#L1) (OK) [synced]
+  - `SCRIPT-027` [`.github/workflows/ci-health.yml`](.github/workflows/ci-health.yml#L1) (OK) [synced]
+  - `SCRIPT-028` [`.github/workflows/commit-atomicity.yml`](.github/workflows/commit-atomicity.yml#L1) (OK) [synced]
+  - `SCRIPT-029` [`.github/workflows/e2e-testing.yml`](.github/workflows/e2e-testing.yml#L1) (OK) [synced]
+  - `SCRIPT-030` [`.github/workflows/guardian-agent.yml`](.github/workflows/guardian-agent.yml#L1) (OK) [synced]
+  - `SCRIPT-031` [`.github/workflows/harness-scan.yml`](.github/workflows/harness-scan.yml#L1) (OK) [synced]
+  - `SCRIPT-032` [`.github/workflows/living-context.yml`](.github/workflows/living-context.yml#L1) (OK) [synced]
+  - `SCRIPT-033` [`.github/workflows/protocol-propagation.yml`](.github/workflows/protocol-propagation.yml#L1) (OK) [synced]
+  - `SCRIPT-034` [`.github/workflows/release.yml`](.github/workflows/release.yml#L1) (OK) [synced]
+  - `SCRIPT-035` [`.github/workflows/security.yml`](.github/workflows/security.yml#L1) (OK) [synced]
+  - `SCRIPT-036` [`.github/workflows/setup-labels.yml`](.github/workflows/setup-labels.yml#L1) (OK) [synced]
+  - `SCRIPT-037` [`.github/workflows/src.yml`](.github/workflows/src.yml#L1) (OK) [synced]
+  - `SCRIPT-038` [`.github/workflows/structure-validator.yml`](.github/workflows/structure-validator.yml#L1) (OK) [synced]
+  - `SCRIPT-039` [`.github/workflows/sync-issues.yml`](.github/workflows/sync-issues.yml#L1) (OK) [synced]
+  - `SCRIPT-040` [`.github/workflows/triage-agent.yml`](.github/workflows/triage-agent.yml#L1) (OK) [synced]
+  - `SCRIPT-041` [`.github/workflows/update-protocol.yml`](.github/workflows/update-protocol.yml#L1) (OK) [synced]
+  - `SCRIPT-042` [`.github/workflows/workflow-validator.yml`](.github/workflows/workflow-validator.yml#L1) (OK) [synced]
+  - `SCRIPT-043` [`.github/workflows/_repo-config.yml`](.github/workflows/_repo-config.yml#L1) (OK) [synced]
 ### Criterios de Aceptacion
 - Workflows legacy eliminados (src-generate, src-validate, xavier-sync)
 - guardian-agent.yml para PR merge decisions
@@ -138,6 +165,8 @@ Los workflows CI/CD deben ser minimos y funcionales, reducidos a 5-6 esenciales.
   - `FUNC-094` [`scripts/sync-to-xavier.py`](scripts/sync-to-xavier.py#L212) (OK) [synced]
   - `FUNC-095` [`scripts/sync-to-xavier.py`](scripts/sync-to-xavier.py#L250) (OK) [synced]
 
+- **Entries asociados:** 0
+
 ## REQ-005: Xavier como Unico Sistema de Memoria
 - **Category:** Functional
 - **Priority:** High
@@ -160,6 +189,31 @@ Xavier (localhost:8006) debe ser el unico sistema de memoria. Cortex eliminado.
 
 ---
 
+### Traceabilidad: REQ-006
+- **Estado:** SYNCED
+- **Entries asociados:** 22
+  - `FUNC-001` [`.gitcore/harness/orionhealth-scan.py`](.gitcore/harness/orionhealth-scan.py#L48) (OK) [synced]
+  - `SCRIPT-004` [`.gitcore/harness/README.md`](.gitcore/harness/README.md#L1) (OK) [synced]
+  - `SCRIPT-007` [`.gitcore/skills/trace-harness/SKILL.md`](.gitcore/skills/trace-harness/SKILL.md#L1) (OK) [synced]
+  - `SCRIPT-008` [`.gitcore/skills/trace-harness/TEMPLATE.md`](.gitcore/skills/trace-harness/TEMPLATE.md#L1) (OK) [synced]
+  - `FUNC-002` [`.gitcore/harness/orionhealth-scan.py`](.gitcore/harness/orionhealth-scan.py#L48) (OK) [synced]
+  - `SCRIPT-012` [`.gitcore/harness/README.md`](.gitcore/harness/README.md#L1) (OK) [synced]
+  - `SCRIPT-013` [`.gitcore/skills/trace-harness/SKILL.md`](.gitcore/skills/trace-harness/SKILL.md#L1) (OK) [synced]
+  - `SCRIPT-014` [`.gitcore/skills/trace-harness/TEMPLATE.md`](.gitcore/skills/trace-harness/TEMPLATE.md#L1) (OK) [synced]
+  - `FUNC-036` [`scripts/enlazar-srs.py`](scripts/enlazar-srs.py#L35) (OK) [synced]
+  - `FUNC-037` [`scripts/enlazar-srs.py`](scripts/enlazar-srs.py#L167) (OK) [synced]
+  - `FUNC-038` [`scripts/enlazar-srs.py`](scripts/enlazar-srs.py#L231) (OK) [synced]
+  - `FUNC-039` [`scripts/enlazar-srs.py`](scripts/enlazar-srs.py#L240) (OK) [synced]
+  - `FUNC-059` [`scripts/mapa-tecnico.py`](scripts/mapa-tecnico.py#L57) (OK) [synced]
+  - `FUNC-060` [`scripts/mapa-tecnico.py`](scripts/mapa-tecnico.py#L63) (OK) [synced]
+  - `FUNC-061` [`scripts/mapa-tecnico.py`](scripts/mapa-tecnico.py#L96) (OK) [synced]
+  - `FUNC-062` [`scripts/mapa-tecnico.py`](scripts/mapa-tecnico.py#L110) (OK) [synced]
+  - `FUNC-063` [`scripts/mapa-tecnico.py`](scripts/mapa-tecnico.py#L120) (OK) [synced]
+  - `FUNC-064` [`scripts/mapa-tecnico.py`](scripts/mapa-tecnico.py#L135) (OK) [synced]
+  - `FUNC-065` [`scripts/mapa-tecnico.py`](scripts/mapa-tecnico.py#L173) (OK) [synced]
+  - `FUNC-066` [`scripts/mapa-tecnico.py`](scripts/mapa-tecnico.py#L201) (OK) [synced]
+  - `FUNC-067` [`scripts/mapa-tecnico.py`](scripts/mapa-tecnico.py#L229) (OK) [synced]
+  - `FUNC-068` [`scripts/mapa-tecnico.py`](scripts/mapa-tecnico.py#L251) (OK) [synced]
 - **Estado:** DRIFTED
 - **Entries asociados:** 11
   - `FUNC-001` [`.gitcore/harness/orionhealth-scan.py`](.gitcore/harness/orionhealth-scan.py#L48) (OK) [synced]
@@ -174,8 +228,7 @@ Xavier (localhost:8006) debe ser el unico sistema de memoria. Cortex eliminado.
   - `FUNC-052` [`scripts/mapa-tecnico.py`](scripts/mapa-tecnico.py#L227) (OK) [drifted]
   - `FUNC-053` [`scripts/mapa-tecnico.py`](scripts/mapa-tecnico.py#L249) (OK) [drifted]
 
-### Traceabilidad: REQ-007
-- **Estado:** GHOST
+
 - **Entries asociados:** 0
 
 ## REQ-006: OrionHealth Harness — Evaluacion Automatica
@@ -197,9 +250,18 @@ El harness debe evaluar automaticamente cada feature contra 14 pasos de calidad 
 
 ### Trazabilidad
 - [ver scanner](.gitcore/harness/orionhealth-scan.py)
+
+### Traceabilidad: REQ-006
+- **Estado:** GHOST
+- **Entries asociados:** 0
 - [ver README](.gitcore/harness/README.md)
 
 ---
+
+### Traceabilidad: REQ-007
+- **Estado:** SYNCED
+- **Entries asociados:** 1
+  - `SCRIPT-003` [`.gitcore/SHELL-LESSONS.md`](.gitcore/SHELL-LESSONS.md#L1) (OK) [synced]
 
 ## REQ-007: Sandbox Execution Rules — Cross-Agent Compliance
 - **Category:** Non-Functional
@@ -217,6 +279,10 @@ Todos los agentes deben cumplir las Sandbox Execution Rules para evitar el bug d
 - .cursorrules contiene Sandbox Execution Rules
 - SHELL-LESSONS.md documenta el bug y el fix
 - Ningun script .ps1 tiene `` $_ `` sin escapar
+
+### Traceabilidad: REQ-007
+- **Estado:** GHOST
+- **Entries asociados:** 0
 
 ### Trazabilidad
 - [ver SHELL-LESSONS.md](.gitcore/SHELL-LESSONS.md)

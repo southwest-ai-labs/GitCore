@@ -1,21 +1,71 @@
 {
   "project": "GitCore",
-  "generated": "2026-07-09T06:38:27Z",
-  "git_head": "a56182b",
+  "generated": "2026-07-09T06:49:06Z",
+  "git_head": "da96282",
   "xavier_synced": false,
   "stats": {
-    "total_entries": 132,
-    "functions": 102,
+    "total_entries": 161,
+    "functions": 117,
     "classes": 1,
-    "scripts": 29,
-    "synced": 122,
-    "drifted": 10,
+    "scripts": 43,
+    "synced": 161,
+    "drifted": 0,
     "orphan": 0,
-    "synced_pct": 92.4,
-    "assigned_req_ids": 55,
-    "unassigned": 77
+    "synced_pct": 100.0,
+    "assigned_req_ids": 74,
+    "unassigned": 87
   },
   "entries": [
+    {
+      "id": "SCRIPT-001",
+      "type": "script",
+      "name": "AGENT_INDEX.md",
+      "file": ".gitcore/AGENT_INDEX.md",
+      "line": 1,
+      "commits": [
+        "d511e19",
+        "aa96dfe",
+        "9c103e7"
+      ],
+      "status": "synced",
+      "last_modified": "2026-07-09 00:15:15 -0500",
+      "req_ids": [
+        "REQ-001"
+      ]
+    },
+    {
+      "id": "SCRIPT-002",
+      "type": "script",
+      "name": "ARCHITECTURE.md",
+      "file": ".gitcore/ARCHITECTURE.md",
+      "line": 1,
+      "commits": [
+        "aa96dfe",
+        "2bb55d8",
+        "df2f44d"
+      ],
+      "status": "synced",
+      "last_modified": "2026-07-08 21:30:57 -0500",
+      "req_ids": [
+        "REQ-001"
+      ]
+    },
+    {
+      "id": "SCRIPT-003",
+      "type": "script",
+      "name": "SHELL-LESSONS.md",
+      "file": ".gitcore/SHELL-LESSONS.md",
+      "line": 1,
+      "commits": [
+        "72a205e",
+        "d229792"
+      ],
+      "status": "synced",
+      "last_modified": "2026-07-08 22:03:46 -0500",
+      "req_ids": [
+        "REQ-007"
+      ]
+    },
     {
       "id": "FUNC-001",
       "type": "function",
@@ -33,7 +83,193 @@
       ]
     },
     {
+      "id": "SCRIPT-004",
+      "type": "script",
+      "name": "README.md",
+      "file": ".gitcore/harness/README.md",
+      "line": 1,
+      "commits": [
+        "c3fdf83"
+      ],
+      "status": "synced",
+      "last_modified": "2026-07-08 22:49:50 -0500",
+      "req_ids": [
+        "REQ-006"
+      ]
+    },
+    {
+      "id": "SCRIPT-005",
+      "type": "script",
+      "name": "PLANNING.md",
+      "file": ".gitcore/planning/PLANNING.md",
+      "line": 1,
+      "commits": [
+        "c3fdf83",
+        "aa96dfe",
+        "d9b899e"
+      ],
+      "status": "synced",
+      "last_modified": "2026-07-08 22:49:50 -0500",
+      "req_ids": [
+        "REQ-002"
+      ]
+    },
+    {
+      "id": "SCRIPT-006",
+      "type": "script",
+      "name": "TASK.md",
+      "file": ".gitcore/planning/TASK.md",
+      "line": 1,
+      "commits": [
+        "c3fdf83",
+        "2307266",
+        "d9b899e"
+      ],
+      "status": "synced",
+      "last_modified": "2026-07-08 22:49:50 -0500",
+      "req_ids": [
+        "REQ-002"
+      ]
+    },
+    {
+      "id": "SCRIPT-007",
+      "type": "script",
+      "name": "SKILL.md",
+      "file": ".gitcore/skills/trace-harness/SKILL.md",
+      "line": 1,
+      "commits": [
+        "a56182b"
+      ],
+      "status": "synced",
+      "last_modified": "2026-07-09 01:33:57 -0500",
+      "req_ids": [
+        "REQ-006"
+      ]
+    },
+    {
+      "id": "SCRIPT-008",
+      "type": "script",
+      "name": "TEMPLATE.md",
+      "file": ".gitcore/skills/trace-harness/TEMPLATE.md",
+      "line": 1,
+      "commits": [
+        "a56182b"
+      ],
+      "status": "synced",
+      "last_modified": "2026-07-09 01:33:57 -0500",
+      "req_ids": [
+        "REQ-006"
+      ]
+    },
+    {
+      "id": "SCRIPT-009",
+      "type": "script",
+      "name": "ARCHITECTURE.md",
+      "file": "docs/SRS/ARCHITECTURE.md",
+      "line": 1,
+      "commits": [
+        "d511e19"
+      ],
+      "status": "synced",
+      "last_modified": "2026-07-09 00:15:15 -0500",
+      "req_ids": [
+        "REQ-001"
+      ]
+    },
+    {
+      "id": "SCRIPT-010",
+      "type": "script",
+      "name": "index.md",
+      "file": "docs/SRS/index.md",
+      "line": 1,
+      "commits": [
+        "d511e19"
+      ],
+      "status": "synced",
+      "last_modified": "2026-07-09 00:15:15 -0500",
+      "req_ids": [
+        "REQ-001"
+      ]
+    },
+    {
+      "id": "SCRIPT-011",
+      "type": "script",
+      "name": "REQUIREMENTS.md",
+      "file": "docs/SRS/REQUIREMENTS.md",
+      "line": 1,
+      "commits": [
+        "c3f1897",
+        "d511e19"
+      ],
+      "status": "synced",
+      "last_modified": "2026-07-09 01:41:23 -0500",
+      "req_ids": [
+        "REQ-001"
+      ]
+    },
+    {
       "id": "FUNC-002",
+      "type": "function",
+      "name": "score_feature",
+      "file": ".gitcore/harness/orionhealth-scan.py",
+      "line": 48,
+      "commits": [
+        "fe49664",
+        "c3fdf83"
+      ],
+      "status": "synced",
+      "last_modified": "2026-07-09 04:01:07 +0000",
+      "req_ids": [
+        "REQ-006"
+      ]
+    },
+    {
+      "id": "SCRIPT-012",
+      "type": "script",
+      "name": "README.md",
+      "file": ".gitcore/harness/README.md",
+      "line": 1,
+      "commits": [
+        "c3fdf83"
+      ],
+      "status": "synced",
+      "last_modified": "2026-07-08 22:49:50 -0500",
+      "req_ids": [
+        "REQ-006"
+      ]
+    },
+    {
+      "id": "SCRIPT-013",
+      "type": "script",
+      "name": "SKILL.md",
+      "file": ".gitcore/skills/trace-harness/SKILL.md",
+      "line": 1,
+      "commits": [
+        "a56182b"
+      ],
+      "status": "synced",
+      "last_modified": "2026-07-09 01:33:57 -0500",
+      "req_ids": [
+        "REQ-006"
+      ]
+    },
+    {
+      "id": "SCRIPT-014",
+      "type": "script",
+      "name": "TEMPLATE.md",
+      "file": ".gitcore/skills/trace-harness/TEMPLATE.md",
+      "line": 1,
+      "commits": [
+        "a56182b"
+      ],
+      "status": "synced",
+      "last_modified": "2026-07-09 01:33:57 -0500",
+      "req_ids": [
+        "REQ-006"
+      ]
+    },
+    {
+      "id": "FUNC-003",
       "type": "function",
       "name": "Get-AgentState",
       "file": "scripts/agent-state.ps1",
@@ -50,7 +286,7 @@
       ]
     },
     {
-      "id": "FUNC-003",
+      "id": "FUNC-004",
       "type": "function",
       "name": "New-AgentState",
       "file": "scripts/agent-state.ps1",
@@ -67,7 +303,7 @@
       ]
     },
     {
-      "id": "FUNC-004",
+      "id": "FUNC-005",
       "type": "function",
       "name": "extract_field",
       "file": "scripts/agent-state.sh",
@@ -84,7 +320,7 @@
       ]
     },
     {
-      "id": "FUNC-005",
+      "id": "FUNC-006",
       "type": "function",
       "name": "get_agent_state",
       "file": "scripts/agent-state.sh",
@@ -101,7 +337,7 @@
       ]
     },
     {
-      "id": "FUNC-006",
+      "id": "FUNC-007",
       "type": "function",
       "name": "new_agent_state",
       "file": "scripts/agent-state.sh",
@@ -118,7 +354,7 @@
       ]
     },
     {
-      "id": "FUNC-007",
+      "id": "FUNC-008",
       "type": "function",
       "name": "info",
       "file": "scripts/ai-report.sh",
@@ -132,7 +368,7 @@
       "last_modified": "2026-05-26 12:17:19 -0500"
     },
     {
-      "id": "FUNC-008",
+      "id": "FUNC-009",
       "type": "function",
       "name": "success",
       "file": "scripts/ai-report.sh",
@@ -146,7 +382,7 @@
       "last_modified": "2026-05-26 12:17:19 -0500"
     },
     {
-      "id": "FUNC-009",
+      "id": "FUNC-010",
       "type": "function",
       "name": "warn",
       "file": "scripts/ai-report.sh",
@@ -160,7 +396,7 @@
       "last_modified": "2026-05-26 12:17:19 -0500"
     },
     {
-      "id": "FUNC-010",
+      "id": "FUNC-011",
       "type": "function",
       "name": "error",
       "file": "scripts/ai-report.sh",
@@ -174,7 +410,7 @@
       "last_modified": "2026-05-26 12:17:19 -0500"
     },
     {
-      "id": "FUNC-011",
+      "id": "FUNC-012",
       "type": "function",
       "name": "check_deps",
       "file": "scripts/ai-report.sh",
@@ -188,7 +424,7 @@
       "last_modified": "2026-05-26 12:17:19 -0500"
     },
     {
-      "id": "FUNC-012",
+      "id": "FUNC-013",
       "type": "function",
       "name": "get_current_pr",
       "file": "scripts/ai-report.sh",
@@ -202,7 +438,7 @@
       "last_modified": "2026-05-26 12:17:19 -0500"
     },
     {
-      "id": "FUNC-013",
+      "id": "FUNC-014",
       "type": "function",
       "name": "generate_gemini_report",
       "file": "scripts/ai-report.sh",
@@ -216,7 +452,7 @@
       "last_modified": "2026-05-26 12:17:19 -0500"
     },
     {
-      "id": "FUNC-014",
+      "id": "FUNC-015",
       "type": "function",
       "name": "generate_copilot_report",
       "file": "scripts/ai-report.sh",
@@ -230,7 +466,7 @@
       "last_modified": "2026-05-26 12:17:19 -0500"
     },
     {
-      "id": "FUNC-015",
+      "id": "FUNC-016",
       "type": "function",
       "name": "categorize_file",
       "file": "scripts/analyze-atomicity.sh",
@@ -242,7 +478,7 @@
       "last_modified": "2025-11-30 12:59:28 -0500"
     },
     {
-      "id": "FUNC-016",
+      "id": "FUNC-017",
       "type": "function",
       "name": "is_excluded",
       "file": "scripts/analyze-atomicity.sh",
@@ -254,7 +490,7 @@
       "last_modified": "2025-11-30 12:59:28 -0500"
     },
     {
-      "id": "FUNC-017",
+      "id": "FUNC-018",
       "type": "function",
       "name": "analyze_commit",
       "file": "scripts/analyze-atomicity.sh",
@@ -266,7 +502,7 @@
       "last_modified": "2025-11-30 12:59:28 -0500"
     },
     {
-      "id": "FUNC-018",
+      "id": "FUNC-019",
       "type": "function",
       "name": "is_bot_author",
       "file": "scripts/analyze-atomicity.sh",
@@ -278,7 +514,7 @@
       "last_modified": "2025-11-30 12:59:28 -0500"
     },
     {
-      "id": "FUNC-019",
+      "id": "FUNC-020",
       "type": "function",
       "name": "main",
       "file": "scripts/analyze-atomicity.sh",
@@ -290,7 +526,7 @@
       "last_modified": "2025-11-30 12:59:28 -0500"
     },
     {
-      "id": "FUNC-020",
+      "id": "FUNC-021",
       "type": "function",
       "name": "main",
       "file": "scripts/auto-issue-gaps.py",
@@ -305,7 +541,7 @@
       ]
     },
     {
-      "id": "SCRIPT-001",
+      "id": "SCRIPT-015",
       "type": "script",
       "name": "bump-version.ps1",
       "file": "scripts/bump-version.ps1",
@@ -319,7 +555,7 @@
       "last_modified": "2026-05-26 11:59:17 -0500"
     },
     {
-      "id": "SCRIPT-002",
+      "id": "SCRIPT-016",
       "type": "script",
       "name": "bump-version.sh",
       "file": "scripts/bump-version.sh",
@@ -333,7 +569,7 @@
       "last_modified": "2026-05-26 12:17:19 -0500"
     },
     {
-      "id": "SCRIPT-003",
+      "id": "SCRIPT-017",
       "type": "script",
       "name": "check-protocol-update.ps1",
       "file": "scripts/check-protocol-update.ps1",
@@ -347,7 +583,7 @@
       "last_modified": "2026-05-26 10:54:35 -0500"
     },
     {
-      "id": "SCRIPT-004",
+      "id": "SCRIPT-018",
       "type": "script",
       "name": "check-protocol-update.sh",
       "file": "scripts/check-protocol-update.sh",
@@ -361,7 +597,7 @@
       "last_modified": "2026-05-26 12:17:19 -0500"
     },
     {
-      "id": "SCRIPT-005",
+      "id": "SCRIPT-019",
       "type": "script",
       "name": "detect-repo-config.ps1",
       "file": "scripts/detect-repo-config.ps1",
@@ -375,7 +611,7 @@
       "last_modified": "2026-07-09 03:41:40 +0000"
     },
     {
-      "id": "SCRIPT-006",
+      "id": "SCRIPT-020",
       "type": "script",
       "name": "detect-repo-config.sh",
       "file": "scripts/detect-repo-config.sh",
@@ -389,7 +625,7 @@
       "last_modified": "2026-05-26 12:17:19 -0500"
     },
     {
-      "id": "FUNC-021",
+      "id": "FUNC-022",
       "type": "function",
       "name": "Log-Info",
       "file": "scripts/dispatcher-core.ps1",
@@ -406,7 +642,7 @@
       ]
     },
     {
-      "id": "FUNC-022",
+      "id": "FUNC-023",
       "type": "function",
       "name": "Log-Success",
       "file": "scripts/dispatcher-core.ps1",
@@ -423,7 +659,7 @@
       ]
     },
     {
-      "id": "FUNC-023",
+      "id": "FUNC-024",
       "type": "function",
       "name": "Log-Warn",
       "file": "scripts/dispatcher-core.ps1",
@@ -440,7 +676,7 @@
       ]
     },
     {
-      "id": "FUNC-024",
+      "id": "FUNC-025",
       "type": "function",
       "name": "Log-Error",
       "file": "scripts/dispatcher-core.ps1",
@@ -457,7 +693,187 @@
       ]
     },
     {
-      "id": "SCRIPT-007",
+      "id": "FUNC-026",
+      "type": "function",
+      "name": "get_git_log_days",
+      "file": "scripts/drift-detector.py",
+      "line": 54,
+      "commits": [
+        "da96282"
+      ],
+      "status": "synced",
+      "last_modified": "2026-07-09 01:45:35 -0500"
+    },
+    {
+      "id": "FUNC-027",
+      "type": "function",
+      "name": "get_overall_git_days",
+      "file": "scripts/drift-detector.py",
+      "line": 71,
+      "commits": [
+        "da96282"
+      ],
+      "status": "synced",
+      "last_modified": "2026-07-09 01:45:35 -0500"
+    },
+    {
+      "id": "FUNC-028",
+      "type": "function",
+      "name": "check_xavier_health",
+      "file": "scripts/drift-detector.py",
+      "line": 88,
+      "commits": [
+        "da96282"
+      ],
+      "status": "synced",
+      "last_modified": "2026-07-09 01:45:35 -0500"
+    },
+    {
+      "id": "FUNC-029",
+      "type": "function",
+      "name": "xavier_search",
+      "file": "scripts/drift-detector.py",
+      "line": 98,
+      "commits": [
+        "da96282"
+      ],
+      "status": "synced",
+      "last_modified": "2026-07-09 01:45:35 -0500"
+    },
+    {
+      "id": "FUNC-030",
+      "type": "function",
+      "name": "send_telegram_alert",
+      "file": "scripts/drift-detector.py",
+      "line": 119,
+      "commits": [
+        "da96282"
+      ],
+      "status": "synced",
+      "last_modified": "2026-07-09 01:45:35 -0500"
+    },
+    {
+      "id": "FUNC-031",
+      "type": "function",
+      "name": "load_json",
+      "file": "scripts/drift-detector.py",
+      "line": 140,
+      "commits": [
+        "da96282"
+      ],
+      "status": "synced",
+      "last_modified": "2026-07-09 01:45:35 -0500"
+    },
+    {
+      "id": "FUNC-032",
+      "type": "function",
+      "name": "save_json",
+      "file": "scripts/drift-detector.py",
+      "line": 150,
+      "commits": [
+        "da96282"
+      ],
+      "status": "synced",
+      "last_modified": "2026-07-09 01:45:35 -0500"
+    },
+    {
+      "id": "FUNC-033",
+      "type": "function",
+      "name": "detect_drift_offline",
+      "file": "scripts/drift-detector.py",
+      "line": 161,
+      "commits": [
+        "da96282"
+      ],
+      "status": "synced",
+      "last_modified": "2026-07-09 01:45:35 -0500"
+    },
+    {
+      "id": "FUNC-034",
+      "type": "function",
+      "name": "save_drift_history",
+      "file": "scripts/drift-detector.py",
+      "line": 281,
+      "commits": [
+        "da96282"
+      ],
+      "status": "synced",
+      "last_modified": "2026-07-09 01:45:35 -0500"
+    },
+    {
+      "id": "FUNC-035",
+      "type": "function",
+      "name": "main",
+      "file": "scripts/drift-detector.py",
+      "line": 313,
+      "commits": [
+        "da96282"
+      ],
+      "status": "synced",
+      "last_modified": "2026-07-09 01:45:35 -0500"
+    },
+    {
+      "id": "FUNC-036",
+      "type": "function",
+      "name": "main",
+      "file": "scripts/enlazar-srs.py",
+      "line": 35,
+      "commits": [
+        "c3f1897"
+      ],
+      "status": "synced",
+      "last_modified": "2026-07-09 01:41:23 -0500",
+      "req_ids": [
+        "REQ-006"
+      ]
+    },
+    {
+      "id": "FUNC-037",
+      "type": "function",
+      "name": "parse_srs",
+      "file": "scripts/enlazar-srs.py",
+      "line": 167,
+      "commits": [
+        "c3f1897"
+      ],
+      "status": "synced",
+      "last_modified": "2026-07-09 01:41:23 -0500",
+      "req_ids": [
+        "REQ-006"
+      ]
+    },
+    {
+      "id": "FUNC-038",
+      "type": "function",
+      "name": "index_entries_by_req",
+      "file": "scripts/enlazar-srs.py",
+      "line": 231,
+      "commits": [
+        "c3f1897"
+      ],
+      "status": "synced",
+      "last_modified": "2026-07-09 01:41:23 -0500",
+      "req_ids": [
+        "REQ-006"
+      ]
+    },
+    {
+      "id": "FUNC-039",
+      "type": "function",
+      "name": "write_updated_srs",
+      "file": "scripts/enlazar-srs.py",
+      "line": 240,
+      "commits": [
+        "c3f1897"
+      ],
+      "status": "synced",
+      "last_modified": "2026-07-09 01:41:23 -0500",
+      "req_ids": [
+        "REQ-006"
+      ]
+    },
+    {
+      "id": "SCRIPT-021",
       "type": "script",
       "name": "equip-agent.sh",
       "file": "scripts/equip-agent.sh",
@@ -471,7 +887,7 @@
       "last_modified": "2026-05-26 12:17:19 -0500"
     },
     {
-      "id": "FUNC-025",
+      "id": "FUNC-040",
       "type": "function",
       "name": "Get-StagedFiles",
       "file": "scripts/git-atomize.ps1",
@@ -485,7 +901,7 @@
       "last_modified": "2026-07-09 03:41:40 +0000"
     },
     {
-      "id": "FUNC-026",
+      "id": "FUNC-041",
       "type": "function",
       "name": "Get-FileGroup",
       "file": "scripts/git-atomize.ps1",
@@ -499,7 +915,7 @@
       "last_modified": "2026-07-09 03:41:40 +0000"
     },
     {
-      "id": "FUNC-027",
+      "id": "FUNC-042",
       "type": "function",
       "name": "Get-CommitMessage",
       "file": "scripts/git-atomize.ps1",
@@ -513,7 +929,7 @@
       "last_modified": "2026-07-09 03:41:40 +0000"
     },
     {
-      "id": "FUNC-028",
+      "id": "FUNC-043",
       "type": "function",
       "name": "Invoke-Analysis",
       "file": "scripts/git-atomize.ps1",
@@ -527,7 +943,7 @@
       "last_modified": "2026-07-09 03:41:40 +0000"
     },
     {
-      "id": "FUNC-029",
+      "id": "FUNC-044",
       "type": "function",
       "name": "Invoke-Commits",
       "file": "scripts/git-atomize.ps1",
@@ -541,7 +957,7 @@
       "last_modified": "2026-07-09 03:41:40 +0000"
     },
     {
-      "id": "FUNC-030",
+      "id": "FUNC-045",
       "type": "function",
       "name": "json_escape",
       "file": "scripts/git-atomize.sh",
@@ -555,7 +971,7 @@
       "last_modified": "2026-03-13 16:50:10 -0500"
     },
     {
-      "id": "FUNC-031",
+      "id": "FUNC-046",
       "type": "function",
       "name": "get_staged_files",
       "file": "scripts/git-atomize.sh",
@@ -569,7 +985,7 @@
       "last_modified": "2026-03-13 16:50:10 -0500"
     },
     {
-      "id": "FUNC-032",
+      "id": "FUNC-047",
       "type": "function",
       "name": "get_file_group",
       "file": "scripts/git-atomize.sh",
@@ -583,7 +999,7 @@
       "last_modified": "2026-03-13 16:50:10 -0500"
     },
     {
-      "id": "FUNC-033",
+      "id": "FUNC-048",
       "type": "function",
       "name": "generate_commit_message",
       "file": "scripts/git-atomize.sh",
@@ -597,7 +1013,7 @@
       "last_modified": "2026-03-13 16:50:10 -0500"
     },
     {
-      "id": "FUNC-034",
+      "id": "FUNC-049",
       "type": "function",
       "name": "analyze_staged_files",
       "file": "scripts/git-atomize.sh",
@@ -611,7 +1027,7 @@
       "last_modified": "2026-03-13 16:50:10 -0500"
     },
     {
-      "id": "FUNC-035",
+      "id": "FUNC-050",
       "type": "function",
       "name": "execute_commits",
       "file": "scripts/git-atomize.sh",
@@ -625,7 +1041,7 @@
       "last_modified": "2026-03-13 16:50:10 -0500"
     },
     {
-      "id": "FUNC-036",
+      "id": "FUNC-051",
       "type": "function",
       "name": "Log-Info",
       "file": "scripts/guardian-core.ps1",
@@ -639,7 +1055,7 @@
       "last_modified": "2026-07-09 03:41:40 +0000"
     },
     {
-      "id": "FUNC-037",
+      "id": "FUNC-052",
       "type": "function",
       "name": "Log-Success",
       "file": "scripts/guardian-core.ps1",
@@ -653,7 +1069,7 @@
       "last_modified": "2026-07-09 03:41:40 +0000"
     },
     {
-      "id": "FUNC-038",
+      "id": "FUNC-053",
       "type": "function",
       "name": "Log-Warn",
       "file": "scripts/guardian-core.ps1",
@@ -667,7 +1083,7 @@
       "last_modified": "2026-07-09 03:41:40 +0000"
     },
     {
-      "id": "FUNC-039",
+      "id": "FUNC-054",
       "type": "function",
       "name": "Log-Error",
       "file": "scripts/guardian-core.ps1",
@@ -681,7 +1097,7 @@
       "last_modified": "2026-07-09 03:41:40 +0000"
     },
     {
-      "id": "FUNC-040",
+      "id": "FUNC-055",
       "type": "function",
       "name": "Invoke-OrganizeFiles",
       "file": "scripts/init_project.ps1",
@@ -695,7 +1111,7 @@
       "last_modified": "2026-07-09 03:41:40 +0000"
     },
     {
-      "id": "FUNC-041",
+      "id": "FUNC-056",
       "type": "function",
       "name": "Create-Label",
       "file": "scripts/init_project.ps1",
@@ -709,7 +1125,7 @@
       "last_modified": "2026-07-09 03:41:40 +0000"
     },
     {
-      "id": "FUNC-042",
+      "id": "FUNC-057",
       "type": "function",
       "name": "organize_files",
       "file": "scripts/init_project.sh",
@@ -723,7 +1139,7 @@
       "last_modified": "2026-05-26 12:17:19 -0500"
     },
     {
-      "id": "FUNC-043",
+      "id": "FUNC-058",
       "type": "function",
       "name": "create_label",
       "file": "scripts/init_project.sh",
@@ -737,137 +1153,157 @@
       "last_modified": "2026-05-26 12:17:19 -0500"
     },
     {
-      "id": "FUNC-044",
+      "id": "FUNC-059",
       "type": "function",
       "name": "next_id",
       "file": "scripts/mapa-tecnico.py",
-      "line": 55,
-      "commits": [],
-      "status": "drifted",
-      "last_modified": "",
+      "line": 57,
+      "commits": [
+        "1b55d6d"
+      ],
+      "status": "synced",
+      "last_modified": "2026-07-09 01:38:39 -0500",
       "req_ids": [
         "REQ-006"
       ]
     },
     {
-      "id": "FUNC-045",
+      "id": "FUNC-060",
       "type": "function",
       "name": "run_git_log",
       "file": "scripts/mapa-tecnico.py",
-      "line": 61,
-      "commits": [],
-      "status": "drifted",
-      "last_modified": "",
+      "line": 63,
+      "commits": [
+        "1b55d6d"
+      ],
+      "status": "synced",
+      "last_modified": "2026-07-09 01:38:39 -0500",
       "req_ids": [
         "REQ-006"
       ]
     },
     {
-      "id": "FUNC-046",
+      "id": "FUNC-061",
       "type": "function",
       "name": "has_recent_commits",
       "file": "scripts/mapa-tecnico.py",
-      "line": 94,
-      "commits": [],
-      "status": "drifted",
-      "last_modified": "",
+      "line": 96,
+      "commits": [
+        "1b55d6d"
+      ],
+      "status": "synced",
+      "last_modified": "2026-07-09 01:38:39 -0500",
       "req_ids": [
         "REQ-006"
       ]
     },
     {
-      "id": "FUNC-047",
+      "id": "FUNC-062",
       "type": "function",
       "name": "determine_status",
       "file": "scripts/mapa-tecnico.py",
-      "line": 108,
-      "commits": [],
-      "status": "drifted",
-      "last_modified": "",
+      "line": 110,
+      "commits": [
+        "1b55d6d"
+      ],
+      "status": "synced",
+      "last_modified": "2026-07-09 01:38:39 -0500",
       "req_ids": [
         "REQ-006"
       ]
     },
     {
-      "id": "FUNC-048",
+      "id": "FUNC-063",
       "type": "function",
       "name": "get_relative_path",
       "file": "scripts/mapa-tecnico.py",
-      "line": 118,
-      "commits": [],
-      "status": "drifted",
-      "last_modified": "",
+      "line": 120,
+      "commits": [
+        "1b55d6d"
+      ],
+      "status": "synced",
+      "last_modified": "2026-07-09 01:38:39 -0500",
       "req_ids": [
         "REQ-006"
       ]
     },
     {
-      "id": "FUNC-049",
+      "id": "FUNC-064",
       "type": "function",
       "name": "scan_python_file",
       "file": "scripts/mapa-tecnico.py",
-      "line": 133,
-      "commits": [],
-      "status": "drifted",
-      "last_modified": "",
+      "line": 135,
+      "commits": [
+        "1b55d6d"
+      ],
+      "status": "synced",
+      "last_modified": "2026-07-09 01:38:39 -0500",
       "req_ids": [
         "REQ-006"
       ]
     },
     {
-      "id": "FUNC-050",
+      "id": "FUNC-065",
       "type": "function",
       "name": "scan_powershell_file",
       "file": "scripts/mapa-tecnico.py",
-      "line": 171,
-      "commits": [],
-      "status": "drifted",
-      "last_modified": "",
+      "line": 173,
+      "commits": [
+        "1b55d6d"
+      ],
+      "status": "synced",
+      "last_modified": "2026-07-09 01:38:39 -0500",
       "req_ids": [
         "REQ-006"
       ]
     },
     {
-      "id": "FUNC-051",
+      "id": "FUNC-066",
       "type": "function",
       "name": "scan_shell_file",
       "file": "scripts/mapa-tecnico.py",
-      "line": 199,
-      "commits": [],
-      "status": "drifted",
-      "last_modified": "",
+      "line": 201,
+      "commits": [
+        "1b55d6d"
+      ],
+      "status": "synced",
+      "last_modified": "2026-07-09 01:38:39 -0500",
       "req_ids": [
         "REQ-006"
       ]
     },
     {
-      "id": "FUNC-052",
+      "id": "FUNC-067",
       "type": "function",
       "name": "scan_script_entry",
       "file": "scripts/mapa-tecnico.py",
-      "line": 227,
-      "commits": [],
-      "status": "drifted",
-      "last_modified": "",
+      "line": 229,
+      "commits": [
+        "1b55d6d"
+      ],
+      "status": "synced",
+      "last_modified": "2026-07-09 01:38:39 -0500",
       "req_ids": [
         "REQ-006"
       ]
     },
     {
-      "id": "FUNC-053",
+      "id": "FUNC-068",
       "type": "function",
       "name": "main",
       "file": "scripts/mapa-tecnico.py",
-      "line": 249,
-      "commits": [],
-      "status": "drifted",
-      "last_modified": "",
+      "line": 251,
+      "commits": [
+        "1b55d6d"
+      ],
+      "status": "synced",
+      "last_modified": "2026-07-09 01:38:39 -0500",
       "req_ids": [
         "REQ-006"
       ]
     },
     {
-      "id": "SCRIPT-008",
+      "id": "SCRIPT-022",
       "type": "script",
       "name": "merge-draft-pr.sh",
       "file": "scripts/merge-draft-pr.sh",
@@ -881,7 +1317,7 @@
       "last_modified": "2026-05-26 12:17:19 -0500"
     },
     {
-      "id": "FUNC-054",
+      "id": "FUNC-069",
       "type": "function",
       "name": "Write-Success",
       "file": "scripts/sync-issues.ps1",
@@ -895,7 +1331,7 @@
       "last_modified": "2026-07-09 03:41:40 +0000"
     },
     {
-      "id": "FUNC-055",
+      "id": "FUNC-070",
       "type": "function",
       "name": "Write-Info",
       "file": "scripts/sync-issues.ps1",
@@ -909,7 +1345,7 @@
       "last_modified": "2026-07-09 03:41:40 +0000"
     },
     {
-      "id": "FUNC-056",
+      "id": "FUNC-071",
       "type": "function",
       "name": "Write-Warn",
       "file": "scripts/sync-issues.ps1",
@@ -923,7 +1359,7 @@
       "last_modified": "2026-07-09 03:41:40 +0000"
     },
     {
-      "id": "FUNC-057",
+      "id": "FUNC-072",
       "type": "function",
       "name": "Write-Err",
       "file": "scripts/sync-issues.ps1",
@@ -937,7 +1373,7 @@
       "last_modified": "2026-07-09 03:41:40 +0000"
     },
     {
-      "id": "FUNC-058",
+      "id": "FUNC-073",
       "type": "function",
       "name": "Test-GhCli",
       "file": "scripts/sync-issues.ps1",
@@ -951,7 +1387,7 @@
       "last_modified": "2026-07-09 03:41:40 +0000"
     },
     {
-      "id": "FUNC-059",
+      "id": "FUNC-074",
       "type": "function",
       "name": "Get-IssueMapping",
       "file": "scripts/sync-issues.ps1",
@@ -965,7 +1401,7 @@
       "last_modified": "2026-07-09 03:41:40 +0000"
     },
     {
-      "id": "FUNC-060",
+      "id": "FUNC-075",
       "type": "function",
       "name": "Save-IssueMapping",
       "file": "scripts/sync-issues.ps1",
@@ -979,7 +1415,7 @@
       "last_modified": "2026-07-09 03:41:40 +0000"
     },
     {
-      "id": "FUNC-061",
+      "id": "FUNC-076",
       "type": "function",
       "name": "Get-IssueFrontmatter",
       "file": "scripts/sync-issues.ps1",
@@ -993,7 +1429,7 @@
       "last_modified": "2026-07-09 03:41:40 +0000"
     },
     {
-      "id": "FUNC-062",
+      "id": "FUNC-077",
       "type": "function",
       "name": "New-GitHubIssueFromFile",
       "file": "scripts/sync-issues.ps1",
@@ -1007,7 +1443,7 @@
       "last_modified": "2026-07-09 03:41:40 +0000"
     },
     {
-      "id": "FUNC-063",
+      "id": "FUNC-078",
       "type": "function",
       "name": "Get-ClosedIssues",
       "file": "scripts/sync-issues.ps1",
@@ -1021,7 +1457,7 @@
       "last_modified": "2026-07-09 03:41:40 +0000"
     },
     {
-      "id": "FUNC-064",
+      "id": "FUNC-079",
       "type": "function",
       "name": "Invoke-Push",
       "file": "scripts/sync-issues.ps1",
@@ -1035,7 +1471,7 @@
       "last_modified": "2026-07-09 03:41:40 +0000"
     },
     {
-      "id": "FUNC-065",
+      "id": "FUNC-080",
       "type": "function",
       "name": "Invoke-Pull",
       "file": "scripts/sync-issues.ps1",
@@ -1049,7 +1485,7 @@
       "last_modified": "2026-07-09 03:41:40 +0000"
     },
     {
-      "id": "FUNC-066",
+      "id": "FUNC-081",
       "type": "function",
       "name": "Invoke-Watch",
       "file": "scripts/sync-issues.ps1",
@@ -1063,7 +1499,7 @@
       "last_modified": "2026-07-09 03:41:40 +0000"
     },
     {
-      "id": "FUNC-067",
+      "id": "FUNC-082",
       "type": "function",
       "name": "success",
       "file": "scripts/sync-issues.sh",
@@ -1077,7 +1513,7 @@
       "last_modified": "2026-05-26 12:17:19 -0500"
     },
     {
-      "id": "FUNC-068",
+      "id": "FUNC-083",
       "type": "function",
       "name": "info",
       "file": "scripts/sync-issues.sh",
@@ -1091,7 +1527,7 @@
       "last_modified": "2026-05-26 12:17:19 -0500"
     },
     {
-      "id": "FUNC-069",
+      "id": "FUNC-084",
       "type": "function",
       "name": "warn",
       "file": "scripts/sync-issues.sh",
@@ -1105,7 +1541,7 @@
       "last_modified": "2026-05-26 12:17:19 -0500"
     },
     {
-      "id": "FUNC-070",
+      "id": "FUNC-085",
       "type": "function",
       "name": "err",
       "file": "scripts/sync-issues.sh",
@@ -1119,7 +1555,7 @@
       "last_modified": "2026-05-26 12:17:19 -0500"
     },
     {
-      "id": "FUNC-071",
+      "id": "FUNC-086",
       "type": "function",
       "name": "check_deps",
       "file": "scripts/sync-issues.sh",
@@ -1133,7 +1569,7 @@
       "last_modified": "2026-05-26 12:17:19 -0500"
     },
     {
-      "id": "FUNC-072",
+      "id": "FUNC-087",
       "type": "function",
       "name": "init_mapping",
       "file": "scripts/sync-issues.sh",
@@ -1147,7 +1583,7 @@
       "last_modified": "2026-05-26 12:17:19 -0500"
     },
     {
-      "id": "FUNC-073",
+      "id": "FUNC-088",
       "type": "function",
       "name": "get_mapping",
       "file": "scripts/sync-issues.sh",
@@ -1161,7 +1597,7 @@
       "last_modified": "2026-05-26 12:17:19 -0500"
     },
     {
-      "id": "FUNC-074",
+      "id": "FUNC-089",
       "type": "function",
       "name": "set_mapping",
       "file": "scripts/sync-issues.sh",
@@ -1175,7 +1611,7 @@
       "last_modified": "2026-05-26 12:17:19 -0500"
     },
     {
-      "id": "FUNC-075",
+      "id": "FUNC-090",
       "type": "function",
       "name": "del_mapping",
       "file": "scripts/sync-issues.sh",
@@ -1189,7 +1625,7 @@
       "last_modified": "2026-05-26 12:17:19 -0500"
     },
     {
-      "id": "FUNC-076",
+      "id": "FUNC-091",
       "type": "function",
       "name": "parse_frontmatter",
       "file": "scripts/sync-issues.sh",
@@ -1203,7 +1639,7 @@
       "last_modified": "2026-05-26 12:17:19 -0500"
     },
     {
-      "id": "FUNC-077",
+      "id": "FUNC-092",
       "type": "function",
       "name": "create_issue_from_file",
       "file": "scripts/sync-issues.sh",
@@ -1217,7 +1653,7 @@
       "last_modified": "2026-05-26 12:17:19 -0500"
     },
     {
-      "id": "FUNC-078",
+      "id": "FUNC-093",
       "type": "function",
       "name": "do_push",
       "file": "scripts/sync-issues.sh",
@@ -1231,7 +1667,7 @@
       "last_modified": "2026-05-26 12:17:19 -0500"
     },
     {
-      "id": "FUNC-079",
+      "id": "FUNC-094",
       "type": "function",
       "name": "do_pull",
       "file": "scripts/sync-issues.sh",
@@ -1245,7 +1681,7 @@
       "last_modified": "2026-05-26 12:17:19 -0500"
     },
     {
-      "id": "FUNC-080",
+      "id": "FUNC-095",
       "type": "function",
       "name": "do_watch",
       "file": "scripts/sync-issues.sh",
@@ -1259,7 +1695,7 @@
       "last_modified": "2026-05-26 12:17:19 -0500"
     },
     {
-      "id": "FUNC-081",
+      "id": "FUNC-096",
       "type": "function",
       "name": "show_mapping",
       "file": "scripts/sync-issues.sh",
@@ -1273,7 +1709,7 @@
       "last_modified": "2026-05-26 12:17:19 -0500"
     },
     {
-      "id": "FUNC-082",
+      "id": "FUNC-097",
       "type": "function",
       "name": "main",
       "file": "scripts/sync-issues.sh",
@@ -1303,7 +1739,7 @@
       ]
     },
     {
-      "id": "FUNC-083",
+      "id": "FUNC-098",
       "type": "function",
       "name": "main",
       "file": "scripts/sync-to-xavier.py",
@@ -1319,7 +1755,7 @@
       ]
     },
     {
-      "id": "FUNC-084",
+      "id": "FUNC-099",
       "type": "function",
       "name": "__init__",
       "file": "scripts/sync-to-xavier.py",
@@ -1335,7 +1771,7 @@
       ]
     },
     {
-      "id": "FUNC-085",
+      "id": "FUNC-100",
       "type": "function",
       "name": "_load_config",
       "file": "scripts/sync-to-xavier.py",
@@ -1351,7 +1787,7 @@
       ]
     },
     {
-      "id": "FUNC-086",
+      "id": "FUNC-101",
       "type": "function",
       "name": "discover_src_documents",
       "file": "scripts/sync-to-xavier.py",
@@ -1367,7 +1803,7 @@
       ]
     },
     {
-      "id": "FUNC-087",
+      "id": "FUNC-102",
       "type": "function",
       "name": "_infer_doc_type",
       "file": "scripts/sync-to-xavier.py",
@@ -1383,7 +1819,7 @@
       ]
     },
     {
-      "id": "FUNC-088",
+      "id": "FUNC-103",
       "type": "function",
       "name": "_infer_module",
       "file": "scripts/sync-to-xavier.py",
@@ -1399,7 +1835,7 @@
       ]
     },
     {
-      "id": "FUNC-089",
+      "id": "FUNC-104",
       "type": "function",
       "name": "_get_repo_url",
       "file": "scripts/sync-to-xavier.py",
@@ -1415,7 +1851,7 @@
       ]
     },
     {
-      "id": "FUNC-090",
+      "id": "FUNC-105",
       "type": "function",
       "name": "sync_to_xavier",
       "file": "scripts/sync-to-xavier.py",
@@ -1431,7 +1867,7 @@
       ]
     },
     {
-      "id": "FUNC-091",
+      "id": "FUNC-106",
       "type": "function",
       "name": "_sync_via_mcp",
       "file": "scripts/sync-to-xavier.py",
@@ -1447,7 +1883,7 @@
       ]
     },
     {
-      "id": "FUNC-092",
+      "id": "FUNC-107",
       "type": "function",
       "name": "_sync_via_rest",
       "file": "scripts/sync-to-xavier.py",
@@ -1463,7 +1899,7 @@
       ]
     },
     {
-      "id": "FUNC-093",
+      "id": "FUNC-108",
       "type": "function",
       "name": "_save_local_fallback",
       "file": "scripts/sync-to-xavier.py",
@@ -1479,7 +1915,7 @@
       ]
     },
     {
-      "id": "FUNC-094",
+      "id": "FUNC-109",
       "type": "function",
       "name": "query_xavier",
       "file": "scripts/sync-to-xavier.py",
@@ -1495,7 +1931,7 @@
       ]
     },
     {
-      "id": "FUNC-095",
+      "id": "FUNC-110",
       "type": "function",
       "name": "show_status",
       "file": "scripts/sync-to-xavier.py",
@@ -1511,7 +1947,7 @@
       ]
     },
     {
-      "id": "FUNC-096",
+      "id": "FUNC-111",
       "type": "function",
       "name": "Test-Assert",
       "file": "scripts/test-adaptive-system.ps1",
@@ -1525,7 +1961,7 @@
       "last_modified": "2026-07-09 03:41:40 +0000"
     },
     {
-      "id": "FUNC-097",
+      "id": "FUNC-112",
       "type": "function",
       "name": "test_assert",
       "file": "scripts/test-adaptive-system.sh",
@@ -1539,7 +1975,7 @@
       "last_modified": "2026-05-26 12:17:19 -0500"
     },
     {
-      "id": "FUNC-098",
+      "id": "FUNC-113",
       "type": "function",
       "name": "Test-Assert",
       "file": "scripts/test-integration.ps1",
@@ -1553,7 +1989,7 @@
       "last_modified": "2026-07-09 03:41:40 +0000"
     },
     {
-      "id": "FUNC-099",
+      "id": "FUNC-114",
       "type": "function",
       "name": "Write-TestHeader",
       "file": "scripts/test-integration.ps1",
@@ -1567,7 +2003,7 @@
       "last_modified": "2026-07-09 03:41:40 +0000"
     },
     {
-      "id": "SCRIPT-009",
+      "id": "SCRIPT-023",
       "type": "script",
       "name": "test-sandbox.ps1",
       "file": "scripts/test-sandbox.ps1",
@@ -1579,7 +2015,7 @@
       "last_modified": "2026-07-08 21:49:38 -0500"
     },
     {
-      "id": "FUNC-100",
+      "id": "FUNC-115",
       "type": "function",
       "name": "check_hooks",
       "file": "scripts/hooks/install-hooks.sh",
@@ -1591,7 +2027,7 @@
       "last_modified": "2025-11-30 12:59:06 -0500"
     },
     {
-      "id": "FUNC-101",
+      "id": "FUNC-116",
       "type": "function",
       "name": "install_hooks",
       "file": "scripts/hooks/install-hooks.sh",
@@ -1603,7 +2039,7 @@
       "last_modified": "2025-11-30 12:59:06 -0500"
     },
     {
-      "id": "FUNC-102",
+      "id": "FUNC-117",
       "type": "function",
       "name": "uninstall_hooks",
       "file": "scripts/hooks/install-hooks.sh",
@@ -1615,7 +2051,7 @@
       "last_modified": "2025-11-30 12:59:06 -0500"
     },
     {
-      "id": "SCRIPT-010",
+      "id": "SCRIPT-024",
       "type": "script",
       "name": "auto-assign.yml",
       "file": ".github/workflows/auto-assign.yml",
@@ -1633,7 +2069,7 @@
       ]
     },
     {
-      "id": "SCRIPT-011",
+      "id": "SCRIPT-025",
       "type": "script",
       "name": "auto-release.yml",
       "file": ".github/workflows/auto-release.yml",
@@ -1649,7 +2085,7 @@
       ]
     },
     {
-      "id": "SCRIPT-012",
+      "id": "SCRIPT-026",
       "type": "script",
       "name": "build-tools.yml",
       "file": ".github/workflows/build-tools.yml",
@@ -1667,7 +2103,7 @@
       ]
     },
     {
-      "id": "SCRIPT-013",
+      "id": "SCRIPT-027",
       "type": "script",
       "name": "ci-health.yml",
       "file": ".github/workflows/ci-health.yml",
@@ -1685,7 +2121,7 @@
       ]
     },
     {
-      "id": "SCRIPT-014",
+      "id": "SCRIPT-028",
       "type": "script",
       "name": "commit-atomicity.yml",
       "file": ".github/workflows/commit-atomicity.yml",
@@ -1703,7 +2139,7 @@
       ]
     },
     {
-      "id": "SCRIPT-015",
+      "id": "SCRIPT-029",
       "type": "script",
       "name": "e2e-testing.yml",
       "file": ".github/workflows/e2e-testing.yml",
@@ -1721,7 +2157,7 @@
       ]
     },
     {
-      "id": "SCRIPT-016",
+      "id": "SCRIPT-030",
       "type": "script",
       "name": "guardian-agent.yml",
       "file": ".github/workflows/guardian-agent.yml",
@@ -1739,23 +2175,24 @@
       ]
     },
     {
-      "id": "SCRIPT-017",
+      "id": "SCRIPT-031",
       "type": "script",
       "name": "harness-scan.yml",
       "file": ".github/workflows/harness-scan.yml",
       "line": 1,
       "commits": [
+        "da96282",
         "d511e19"
       ],
       "status": "synced",
-      "last_modified": "2026-07-09 00:15:15 -0500",
+      "last_modified": "2026-07-09 01:45:35 -0500",
       "req_ids": [
         "REQ-003",
         "REQ-004"
       ]
     },
     {
-      "id": "SCRIPT-018",
+      "id": "SCRIPT-032",
       "type": "script",
       "name": "living-context.yml",
       "file": ".github/workflows/living-context.yml",
@@ -1773,7 +2210,7 @@
       ]
     },
     {
-      "id": "SCRIPT-019",
+      "id": "SCRIPT-033",
       "type": "script",
       "name": "protocol-propagation.yml",
       "file": ".github/workflows/protocol-propagation.yml",
@@ -1791,7 +2228,7 @@
       ]
     },
     {
-      "id": "SCRIPT-020",
+      "id": "SCRIPT-034",
       "type": "script",
       "name": "release.yml",
       "file": ".github/workflows/release.yml",
@@ -1809,7 +2246,7 @@
       ]
     },
     {
-      "id": "SCRIPT-021",
+      "id": "SCRIPT-035",
       "type": "script",
       "name": "security.yml",
       "file": ".github/workflows/security.yml",
@@ -1827,7 +2264,7 @@
       ]
     },
     {
-      "id": "SCRIPT-022",
+      "id": "SCRIPT-036",
       "type": "script",
       "name": "setup-labels.yml",
       "file": ".github/workflows/setup-labels.yml",
@@ -1845,7 +2282,7 @@
       ]
     },
     {
-      "id": "SCRIPT-023",
+      "id": "SCRIPT-037",
       "type": "script",
       "name": "src.yml",
       "file": ".github/workflows/src.yml",
@@ -1862,7 +2299,7 @@
       ]
     },
     {
-      "id": "SCRIPT-024",
+      "id": "SCRIPT-038",
       "type": "script",
       "name": "structure-validator.yml",
       "file": ".github/workflows/structure-validator.yml",
@@ -1880,7 +2317,7 @@
       ]
     },
     {
-      "id": "SCRIPT-025",
+      "id": "SCRIPT-039",
       "type": "script",
       "name": "sync-issues.yml",
       "file": ".github/workflows/sync-issues.yml",
@@ -1898,7 +2335,7 @@
       ]
     },
     {
-      "id": "SCRIPT-026",
+      "id": "SCRIPT-040",
       "type": "script",
       "name": "triage-agent.yml",
       "file": ".github/workflows/triage-agent.yml",
@@ -1915,7 +2352,7 @@
       ]
     },
     {
-      "id": "SCRIPT-027",
+      "id": "SCRIPT-041",
       "type": "script",
       "name": "update-protocol.yml",
       "file": ".github/workflows/update-protocol.yml",
@@ -1933,7 +2370,7 @@
       ]
     },
     {
-      "id": "SCRIPT-028",
+      "id": "SCRIPT-042",
       "type": "script",
       "name": "workflow-validator.yml",
       "file": ".github/workflows/workflow-validator.yml",
@@ -1951,7 +2388,7 @@
       ]
     },
     {
-      "id": "SCRIPT-029",
+      "id": "SCRIPT-043",
       "type": "script",
       "name": "_repo-config.yml",
       "file": ".github/workflows/_repo-config.yml",

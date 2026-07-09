@@ -1,31 +1,82 @@
 {
   "project": "GitCore",
-  "generated": "2026-07-09T06:41:13Z",
-  "git_head": "a56182b",
+  "generated": "2026-07-09T06:49:23Z",
+  "git_head": "da96282",
   "stats": {
     "total_reqs": 7,
-    "synced": 3,
-    "drifted": 1,
+    "synced": 7,
+    "drifted": 0,
     "orphan": 0,
-    "ghost": 3,
-    "entries_without_req": 77
+    "ghost": 0,
+    "entries_without_req": 87
   },
   "results": [
     {
       "req_id": "REQ-001",
       "title": "Protocol Definition Publication",
       "priority": null,
-      "status": "ghost",
-      "entries_count": 0,
-      "entries": []
+      "status": "synced",
+      "entries_count": 5,
+      "entries": [
+        {
+          "id": "SCRIPT-001",
+          "file": ".gitcore/AGENT_INDEX.md",
+          "line": 1,
+          "exists": true,
+          "status": "synced"
+        },
+        {
+          "id": "SCRIPT-002",
+          "file": ".gitcore/ARCHITECTURE.md",
+          "line": 1,
+          "exists": true,
+          "status": "synced"
+        },
+        {
+          "id": "SCRIPT-009",
+          "file": "docs/SRS/ARCHITECTURE.md",
+          "line": 1,
+          "exists": true,
+          "status": "synced"
+        },
+        {
+          "id": "SCRIPT-010",
+          "file": "docs/SRS/index.md",
+          "line": 1,
+          "exists": true,
+          "status": "synced"
+        },
+        {
+          "id": "SCRIPT-011",
+          "file": "docs/SRS/REQUIREMENTS.md",
+          "line": 1,
+          "exists": true,
+          "status": "synced"
+        }
+      ]
     },
     {
       "req_id": "REQ-002",
       "title": "Planning Local + Memoria Persistente",
       "priority": null,
-      "status": "ghost",
-      "entries_count": 0,
-      "entries": []
+      "status": "synced",
+      "entries_count": 2,
+      "entries": [
+        {
+          "id": "SCRIPT-005",
+          "file": ".gitcore/planning/PLANNING.md",
+          "line": 1,
+          "exists": true,
+          "status": "synced"
+        },
+        {
+          "id": "SCRIPT-006",
+          "file": ".gitcore/planning/TASK.md",
+          "line": 1,
+          "exists": true,
+          "status": "synced"
+        }
+      ]
     },
     {
       "req_id": "REQ-003",
@@ -35,203 +86,203 @@
       "entries_count": 29,
       "entries": [
         {
-          "id": "FUNC-002",
+          "id": "FUNC-003",
           "file": "scripts/agent-state.ps1",
           "line": 45,
           "exists": true,
           "status": "synced"
         },
         {
-          "id": "FUNC-003",
+          "id": "FUNC-004",
           "file": "scripts/agent-state.ps1",
           "line": 93,
           "exists": true,
           "status": "synced"
         },
         {
-          "id": "FUNC-004",
+          "id": "FUNC-005",
           "file": "scripts/agent-state.sh",
           "line": 27,
           "exists": true,
           "status": "synced"
         },
         {
-          "id": "FUNC-005",
+          "id": "FUNC-006",
           "file": "scripts/agent-state.sh",
           "line": 34,
           "exists": true,
           "status": "synced"
         },
         {
-          "id": "FUNC-006",
+          "id": "FUNC-007",
           "file": "scripts/agent-state.sh",
           "line": 83,
           "exists": true,
           "status": "synced"
         },
         {
-          "id": "FUNC-021",
+          "id": "FUNC-022",
           "file": "scripts/dispatcher-core.ps1",
           "line": 57,
           "exists": true,
           "status": "synced"
         },
         {
-          "id": "FUNC-022",
+          "id": "FUNC-023",
           "file": "scripts/dispatcher-core.ps1",
           "line": 58,
           "exists": true,
           "status": "synced"
         },
         {
-          "id": "FUNC-023",
+          "id": "FUNC-024",
           "file": "scripts/dispatcher-core.ps1",
           "line": 59,
           "exists": true,
           "status": "synced"
         },
         {
-          "id": "FUNC-024",
+          "id": "FUNC-025",
           "file": "scripts/dispatcher-core.ps1",
           "line": 60,
           "exists": true,
           "status": "synced"
         },
         {
-          "id": "SCRIPT-010",
+          "id": "SCRIPT-024",
           "file": ".github/workflows/auto-assign.yml",
           "line": 1,
           "exists": true,
           "status": "synced"
         },
         {
-          "id": "SCRIPT-011",
+          "id": "SCRIPT-025",
           "file": ".github/workflows/auto-release.yml",
           "line": 1,
           "exists": true,
           "status": "synced"
         },
         {
-          "id": "SCRIPT-012",
+          "id": "SCRIPT-026",
           "file": ".github/workflows/build-tools.yml",
           "line": 1,
           "exists": true,
           "status": "synced"
         },
         {
-          "id": "SCRIPT-013",
+          "id": "SCRIPT-027",
           "file": ".github/workflows/ci-health.yml",
           "line": 1,
           "exists": true,
           "status": "synced"
         },
         {
-          "id": "SCRIPT-014",
+          "id": "SCRIPT-028",
           "file": ".github/workflows/commit-atomicity.yml",
           "line": 1,
           "exists": true,
           "status": "synced"
         },
         {
-          "id": "SCRIPT-015",
+          "id": "SCRIPT-029",
           "file": ".github/workflows/e2e-testing.yml",
           "line": 1,
           "exists": true,
           "status": "synced"
         },
         {
-          "id": "SCRIPT-016",
+          "id": "SCRIPT-030",
           "file": ".github/workflows/guardian-agent.yml",
           "line": 1,
           "exists": true,
           "status": "synced"
         },
         {
-          "id": "SCRIPT-017",
+          "id": "SCRIPT-031",
           "file": ".github/workflows/harness-scan.yml",
           "line": 1,
           "exists": true,
           "status": "synced"
         },
         {
-          "id": "SCRIPT-018",
+          "id": "SCRIPT-032",
           "file": ".github/workflows/living-context.yml",
           "line": 1,
           "exists": true,
           "status": "synced"
         },
         {
-          "id": "SCRIPT-019",
+          "id": "SCRIPT-033",
           "file": ".github/workflows/protocol-propagation.yml",
           "line": 1,
           "exists": true,
           "status": "synced"
         },
         {
-          "id": "SCRIPT-020",
+          "id": "SCRIPT-034",
           "file": ".github/workflows/release.yml",
           "line": 1,
           "exists": true,
           "status": "synced"
         },
         {
-          "id": "SCRIPT-021",
+          "id": "SCRIPT-035",
           "file": ".github/workflows/security.yml",
           "line": 1,
           "exists": true,
           "status": "synced"
         },
         {
-          "id": "SCRIPT-022",
+          "id": "SCRIPT-036",
           "file": ".github/workflows/setup-labels.yml",
           "line": 1,
           "exists": true,
           "status": "synced"
         },
         {
-          "id": "SCRIPT-023",
+          "id": "SCRIPT-037",
           "file": ".github/workflows/src.yml",
           "line": 1,
           "exists": true,
           "status": "synced"
         },
         {
-          "id": "SCRIPT-024",
+          "id": "SCRIPT-038",
           "file": ".github/workflows/structure-validator.yml",
           "line": 1,
           "exists": true,
           "status": "synced"
         },
         {
-          "id": "SCRIPT-025",
+          "id": "SCRIPT-039",
           "file": ".github/workflows/sync-issues.yml",
           "line": 1,
           "exists": true,
           "status": "synced"
         },
         {
-          "id": "SCRIPT-026",
+          "id": "SCRIPT-040",
           "file": ".github/workflows/triage-agent.yml",
           "line": 1,
           "exists": true,
           "status": "synced"
         },
         {
-          "id": "SCRIPT-027",
+          "id": "SCRIPT-041",
           "file": ".github/workflows/update-protocol.yml",
           "line": 1,
           "exists": true,
           "status": "synced"
         },
         {
-          "id": "SCRIPT-028",
+          "id": "SCRIPT-042",
           "file": ".github/workflows/workflow-validator.yml",
           "line": 1,
           "exists": true,
           "status": "synced"
         },
         {
-          "id": "SCRIPT-029",
+          "id": "SCRIPT-043",
           "file": ".github/workflows/_repo-config.yml",
           "line": 1,
           "exists": true,
@@ -247,147 +298,147 @@
       "entries_count": 21,
       "entries": [
         {
-          "id": "FUNC-020",
+          "id": "FUNC-021",
           "file": "scripts/auto-issue-gaps.py",
           "line": 9,
           "exists": true,
           "status": "synced"
         },
         {
-          "id": "SCRIPT-010",
+          "id": "SCRIPT-024",
           "file": ".github/workflows/auto-assign.yml",
           "line": 1,
           "exists": true,
           "status": "synced"
         },
         {
-          "id": "SCRIPT-011",
+          "id": "SCRIPT-025",
           "file": ".github/workflows/auto-release.yml",
           "line": 1,
           "exists": true,
           "status": "synced"
         },
         {
-          "id": "SCRIPT-012",
+          "id": "SCRIPT-026",
           "file": ".github/workflows/build-tools.yml",
           "line": 1,
           "exists": true,
           "status": "synced"
         },
         {
-          "id": "SCRIPT-013",
+          "id": "SCRIPT-027",
           "file": ".github/workflows/ci-health.yml",
           "line": 1,
           "exists": true,
           "status": "synced"
         },
         {
-          "id": "SCRIPT-014",
+          "id": "SCRIPT-028",
           "file": ".github/workflows/commit-atomicity.yml",
           "line": 1,
           "exists": true,
           "status": "synced"
         },
         {
-          "id": "SCRIPT-015",
+          "id": "SCRIPT-029",
           "file": ".github/workflows/e2e-testing.yml",
           "line": 1,
           "exists": true,
           "status": "synced"
         },
         {
-          "id": "SCRIPT-016",
+          "id": "SCRIPT-030",
           "file": ".github/workflows/guardian-agent.yml",
           "line": 1,
           "exists": true,
           "status": "synced"
         },
         {
-          "id": "SCRIPT-017",
+          "id": "SCRIPT-031",
           "file": ".github/workflows/harness-scan.yml",
           "line": 1,
           "exists": true,
           "status": "synced"
         },
         {
-          "id": "SCRIPT-018",
+          "id": "SCRIPT-032",
           "file": ".github/workflows/living-context.yml",
           "line": 1,
           "exists": true,
           "status": "synced"
         },
         {
-          "id": "SCRIPT-019",
+          "id": "SCRIPT-033",
           "file": ".github/workflows/protocol-propagation.yml",
           "line": 1,
           "exists": true,
           "status": "synced"
         },
         {
-          "id": "SCRIPT-020",
+          "id": "SCRIPT-034",
           "file": ".github/workflows/release.yml",
           "line": 1,
           "exists": true,
           "status": "synced"
         },
         {
-          "id": "SCRIPT-021",
+          "id": "SCRIPT-035",
           "file": ".github/workflows/security.yml",
           "line": 1,
           "exists": true,
           "status": "synced"
         },
         {
-          "id": "SCRIPT-022",
+          "id": "SCRIPT-036",
           "file": ".github/workflows/setup-labels.yml",
           "line": 1,
           "exists": true,
           "status": "synced"
         },
         {
-          "id": "SCRIPT-023",
+          "id": "SCRIPT-037",
           "file": ".github/workflows/src.yml",
           "line": 1,
           "exists": true,
           "status": "synced"
         },
         {
-          "id": "SCRIPT-024",
+          "id": "SCRIPT-038",
           "file": ".github/workflows/structure-validator.yml",
           "line": 1,
           "exists": true,
           "status": "synced"
         },
         {
-          "id": "SCRIPT-025",
+          "id": "SCRIPT-039",
           "file": ".github/workflows/sync-issues.yml",
           "line": 1,
           "exists": true,
           "status": "synced"
         },
         {
-          "id": "SCRIPT-026",
+          "id": "SCRIPT-040",
           "file": ".github/workflows/triage-agent.yml",
           "line": 1,
           "exists": true,
           "status": "synced"
         },
         {
-          "id": "SCRIPT-027",
+          "id": "SCRIPT-041",
           "file": ".github/workflows/update-protocol.yml",
           "line": 1,
           "exists": true,
           "status": "synced"
         },
         {
-          "id": "SCRIPT-028",
+          "id": "SCRIPT-042",
           "file": ".github/workflows/workflow-validator.yml",
           "line": 1,
           "exists": true,
           "status": "synced"
         },
         {
-          "id": "SCRIPT-029",
+          "id": "SCRIPT-043",
           "file": ".github/workflows/_repo-config.yml",
           "line": 1,
           "exists": true,
@@ -410,91 +461,91 @@
           "status": "synced"
         },
         {
-          "id": "FUNC-083",
+          "id": "FUNC-098",
           "file": "scripts/sync-to-xavier.py",
           "line": 274,
           "exists": true,
           "status": "synced"
         },
         {
-          "id": "FUNC-084",
+          "id": "FUNC-099",
           "file": "scripts/sync-to-xavier.py",
           "line": 31,
           "exists": true,
           "status": "synced"
         },
         {
-          "id": "FUNC-085",
+          "id": "FUNC-100",
           "file": "scripts/sync-to-xavier.py",
           "line": 36,
           "exists": true,
           "status": "synced"
         },
         {
-          "id": "FUNC-086",
+          "id": "FUNC-101",
           "file": "scripts/sync-to-xavier.py",
           "line": 50,
           "exists": true,
           "status": "synced"
         },
         {
-          "id": "FUNC-087",
+          "id": "FUNC-102",
           "file": "scripts/sync-to-xavier.py",
           "line": 93,
           "exists": true,
           "status": "synced"
         },
         {
-          "id": "FUNC-088",
+          "id": "FUNC-103",
           "file": "scripts/sync-to-xavier.py",
           "line": 114,
           "exists": true,
           "status": "synced"
         },
         {
-          "id": "FUNC-089",
+          "id": "FUNC-104",
           "file": "scripts/sync-to-xavier.py",
           "line": 124,
           "exists": true,
           "status": "synced"
         },
         {
-          "id": "FUNC-090",
+          "id": "FUNC-105",
           "file": "scripts/sync-to-xavier.py",
           "line": 143,
           "exists": true,
           "status": "synced"
         },
         {
-          "id": "FUNC-091",
+          "id": "FUNC-106",
           "file": "scripts/sync-to-xavier.py",
           "line": 153,
           "exists": true,
           "status": "synced"
         },
         {
-          "id": "FUNC-092",
+          "id": "FUNC-107",
           "file": "scripts/sync-to-xavier.py",
           "line": 160,
           "exists": true,
           "status": "synced"
         },
         {
-          "id": "FUNC-093",
+          "id": "FUNC-108",
           "file": "scripts/sync-to-xavier.py",
           "line": 194,
           "exists": true,
           "status": "synced"
         },
         {
-          "id": "FUNC-094",
+          "id": "FUNC-109",
           "file": "scripts/sync-to-xavier.py",
           "line": 212,
           "exists": true,
           "status": "synced"
         },
         {
-          "id": "FUNC-095",
+          "id": "FUNC-110",
           "file": "scripts/sync-to-xavier.py",
           "line": 250,
           "exists": true,
@@ -506,8 +557,8 @@
       "req_id": "REQ-006",
       "title": "OrionHealth Harness — Evaluacion Automatica",
       "priority": null,
-      "status": "drifted",
-      "entries_count": 11,
+      "status": "synced",
+      "entries_count": 22,
       "entries": [
         {
           "id": "FUNC-001",
@@ -517,74 +568,151 @@
           "status": "synced"
         },
         {
-          "id": "FUNC-044",
-          "file": "scripts/mapa-tecnico.py",
-          "line": 55,
+          "id": "SCRIPT-004",
+          "file": ".gitcore/harness/README.md",
+          "line": 1,
           "exists": true,
-          "status": "drifted"
+          "status": "synced"
         },
         {
-          "id": "FUNC-045",
-          "file": "scripts/mapa-tecnico.py",
-          "line": 61,
+          "id": "SCRIPT-007",
+          "file": ".gitcore/skills/trace-harness/SKILL.md",
+          "line": 1,
           "exists": true,
-          "status": "drifted"
+          "status": "synced"
         },
         {
-          "id": "FUNC-046",
-          "file": "scripts/mapa-tecnico.py",
-          "line": 94,
+          "id": "SCRIPT-008",
+          "file": ".gitcore/skills/trace-harness/TEMPLATE.md",
+          "line": 1,
           "exists": true,
-          "status": "drifted"
+          "status": "synced"
         },
         {
-          "id": "FUNC-047",
-          "file": "scripts/mapa-tecnico.py",
-          "line": 108,
+          "id": "FUNC-002",
+          "file": ".gitcore/harness/orionhealth-scan.py",
+          "line": 48,
           "exists": true,
-          "status": "drifted"
+          "status": "synced"
         },
         {
-          "id": "FUNC-048",
-          "file": "scripts/mapa-tecnico.py",
-          "line": 118,
+          "id": "SCRIPT-012",
+          "file": ".gitcore/harness/README.md",
+          "line": 1,
           "exists": true,
-          "status": "drifted"
+          "status": "synced"
         },
         {
-          "id": "FUNC-049",
-          "file": "scripts/mapa-tecnico.py",
-          "line": 133,
+          "id": "SCRIPT-013",
+          "file": ".gitcore/skills/trace-harness/SKILL.md",
+          "line": 1,
           "exists": true,
-          "status": "drifted"
+          "status": "synced"
         },
         {
-          "id": "FUNC-050",
-          "file": "scripts/mapa-tecnico.py",
-          "line": 171,
+          "id": "SCRIPT-014",
+          "file": ".gitcore/skills/trace-harness/TEMPLATE.md",
+          "line": 1,
           "exists": true,
-          "status": "drifted"
+          "status": "synced"
         },
         {
-          "id": "FUNC-051",
-          "file": "scripts/mapa-tecnico.py",
-          "line": 199,
+          "id": "FUNC-036",
+          "file": "scripts/enlazar-srs.py",
+          "line": 35,
           "exists": true,
-          "status": "drifted"
+          "status": "synced"
         },
         {
-          "id": "FUNC-052",
-          "file": "scripts/mapa-tecnico.py",
-          "line": 227,
+          "id": "FUNC-037",
+          "file": "scripts/enlazar-srs.py",
+          "line": 167,
           "exists": true,
-          "status": "drifted"
+          "status": "synced"
         },
         {
-          "id": "FUNC-053",
-          "file": "scripts/mapa-tecnico.py",
-          "line": 249,
+          "id": "FUNC-038",
+          "file": "scripts/enlazar-srs.py",
+          "line": 231,
           "exists": true,
-          "status": "drifted"
+          "status": "synced"
+        },
+        {
+          "id": "FUNC-039",
+          "file": "scripts/enlazar-srs.py",
+          "line": 240,
+          "exists": true,
+          "status": "synced"
+        },
+        {
+          "id": "FUNC-059",
+          "file": "scripts/mapa-tecnico.py",
+          "line": 57,
+          "exists": true,
+          "status": "synced"
+        },
+        {
+          "id": "FUNC-060",
+          "file": "scripts/mapa-tecnico.py",
+          "line": 63,
+          "exists": true,
+          "status": "synced"
+        },
+        {
+          "id": "FUNC-061",
+          "file": "scripts/mapa-tecnico.py",
+          "line": 96,
+          "exists": true,
+          "status": "synced"
+        },
+        {
+          "id": "FUNC-062",
+          "file": "scripts/mapa-tecnico.py",
+          "line": 110,
+          "exists": true,
+          "status": "synced"
+        },
+        {
+          "id": "FUNC-063",
+          "file": "scripts/mapa-tecnico.py",
+          "line": 120,
+          "exists": true,
+          "status": "synced"
+        },
+        {
+          "id": "FUNC-064",
+          "file": "scripts/mapa-tecnico.py",
+          "line": 135,
+          "exists": true,
+          "status": "synced"
+        },
+        {
+          "id": "FUNC-065",
+          "file": "scripts/mapa-tecnico.py",
+          "line": 173,
+          "exists": true,
+          "status": "synced"
+        },
+        {
+          "id": "FUNC-066",
+          "file": "scripts/mapa-tecnico.py",
+          "line": 201,
+          "exists": true,
+          "status": "synced"
+        },
+        {
+          "id": "FUNC-067",
+          "file": "scripts/mapa-tecnico.py",
+          "line": 229,
+          "exists": true,
+          "status": "synced"
+        },
+        {
+          "id": "FUNC-068",
+          "file": "scripts/mapa-tecnico.py",
+          "line": 251,
+          "exists": true,
+          "status": "synced"
         }
       ]
     },
@@ -592,9 +720,17 @@
       "req_id": "REQ-007",
       "title": "Sandbox Execution Rules — Cross-Agent Compliance",
       "priority": null,
-      "status": "ghost",
-      "entries_count": 0,
-      "entries": []
+      "status": "synced",
+      "entries_count": 1,
+      "entries": [
+        {
+          "id": "SCRIPT-003",
+          "file": ".gitcore/SHELL-LESSONS.md",
+          "line": 1,
+          "exists": true,
+          "status": "synced"
+        }
+      ]
     }
   ]
 }
