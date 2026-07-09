@@ -1,0 +1,14 @@
+[
+  {
+    "timestamp": "2026-07-09T06:44:06Z",
+    "alerts_count": 1,
+    "alerts": [
+      {
+        "req_id": "N/A",
+        "type": "orphan",
+        "severity": "low",
+        "message": "*Entries sin REQ-ID* (77 total)\nCodigo existe pero no esta vinculado a ningun requisito\nMuestras:\n  - `FUNC-007` `scripts/ai-report.sh`\n  - `FUNC-008` `scripts/ai-report.sh`\n  - `FUNC-009` `scripts/ai"
+      }
+    ]
+  }
+]
