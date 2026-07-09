@@ -1,79 +1,109 @@
-# PROJECT_README.md
+﻿---
+title: "Agent Index"
+type: INDEX
+project: Git-Core-Protocol
+protocol_version: 3.7.0
+updated: 2026-07-08
+---
 
-> **IMPORTANT:** Replace all `<!-- QUESTION: ... -->` blocks with actual answers from Bel.
+# Agent Index (Minimal v3.7.0)
 
-## Overview
+## Routing
 
-**GitCore** is the Git-Core Protocol - a living standard for AI-assisted development, now powered by Rust-native agents for 10-30x speedup. It provides a structured workflow where **Human ↔ AI Agent ↔ GitHub** communicate seamlessly via GitHub Issues as state.
+| Agent | Role | Trigger |
+|-------|------|---------|
+| @architect | Architecture decisions | architecture label |
+| @protocol-codex | Implementation | default coding |
+| @protocol-claude | Reviews and complex engineering | complex label |
+| @protocol-gemini | Large-context analysis | analysis label |
 
-## Problem Statement
+## Context Load Order
 
-AI coding assistants lose context, produce inconsistent commits, and don't follow team conventions. Git-Core Protocol enforces architectural consistency, atomic commits, and automated documentation.
+`ash
+cat .gitcore/ARCHITECTURE.md
+cat .gitcore/features.json
+cat .gitcore/planning/PLANNING.md
+cat .gitcore/planning/TASK.md
+`
 
-## Target Users
+## Git Workflow
 
-- Software development teams using AI coding assistants
-- Individual developers wanting structured AI workflows
-- Organizations needing AI agent governance
+`ash
+gh issue view <issue-id>
+git checkout -b feat/issue-<id>
+git commit -m "type(scope): description (closes #<id>)"
+git push -u origin <branch>
+gh pr create --fill
+`
 
-## Tech Stack
+## xavier Memory
 
-| Component | Technology |
-|-----------|------------|
-| CLI / Core | Pure Git & GitHub CLI (`git`, `gh`) |
-| Scripts | Bash + PowerShell (nativos) |
-| CI/CD | GitHub Actions (adaptive) |
-| Agents | Claude, Gemini, OpenCode, Jules |
+All agents query and store context in xavier (localhost:8006).
 
-## Architecture Overview
+`ash
+curl -s -X POST http://localhost:8006/memory/search -H "Authorization: Bearer dev-token" -H "Content-Type: application/json" -d '{"query": "project context"}'
+curl -s -X POST http://localhost:8006/memory/add -H "Authorization: Bearer dev-token" -H "Content-Type: application/json" -d '{"path": "decisions/<project>/<date>", "content": "decision text"}'
+`
+"@ | Set-Content -Path "E:\scripts-python\GitCore\.gitcore\AGENT_INDEX.md" -Encoding UTF8
 
-```
-Git-Core Protocol
-├── Git & GitHub CLI      → Core tools for repository state
-├── Scripts               → Native PowerShell/Bash workflow shims
-├── Agent Roles           → Context Injector (Software, Research, Security, etc.)
-├── Adaptive Workflows     → Public/Private repo optimization
-├── Evolution Protocol    → Self-improvement cycle
-└── Federated Telemetry    → Anonymous usage metrics
-```
+# ======================================================================
+# 4. Eliminar docs obsoletos de .gitcore/
+# ======================================================================
+ = @(
+    "CORTEX_INTEGRATION.md",
+    "CLI_CONFIG.md",
+    "SRC_CONFIG.md",
+    "SDLC_WORKFLOW.md",
+    "cortex-config.json",
+    "STATE.md",
+    "TODO.md",
+    "CONTEXT_LOG.md",
+    "STRUCTURE.md"
+)
 
-## Key Modules
+foreach ( in ) {
+     = "E:\scripts-python\GitCore\.gitcore\"
+    if (Test-Path ) {
+        Remove-Item  -Force
+        Write-Output "  DELETED: .gitcore/"
+    } else {
+        Write-Output "  NOT FOUND: .gitcore/"
+    }
+}
 
-| Module | Purpose |
-|--------|---------|
-| `tools/git-core-cli/` | Rust CLI source |
-| `scripts/` | Install and equip scripts |
-| `.github/agents/` | Model-specific agent definitions |
-| `docs/` | Full protocol documentation |
-| `telemetry/` | Federated telemetry system |
+# ======================================================================
+# 5. PROJECT_README.md - Simplificado
+# ======================================================================
+@"
+# Git-Core Protocol
+
+> Protocolo de workflow para desarrollo asistido por IA.
+> Template que cualquier proyecto SWAL adopta.
 
 ## Quick Start
 
-```bash
-# Inicializar GitCore en tu proyecto
+`ash
 cd mi-proyecto
-pwsh ./scripts/init_project.ps1   # Windows
-bash ./scripts/init_project.sh    # Unix
+pwsh ./scripts/init_project.ps1
+`
 
-# O instalar vía script remoto
-curl -fsSL https://raw.githubusercontent.com/iberi22/Git-Core-Protocol/main/install.sh | bash
-```
+## Core
 
-## Status
+- **git** + **gh** CLI: unica interfaz operativa
+- **xavier** (localhost:8006): memoria central
+- **SCRIPTS**: PowerShell/Bash para orquestacion
+- **CI/CD**: GitHub Actions minimos
 
-**Production Ready** - v3.6.0
+## Directorios
 
-## License
+| Path | Contenido |
+|------|-----------|
+| .gitcore/ | Protocolo (ARCHITECTURE, features, planning) |
+| .github/workflows/ | CI/CD pipelines |
+| .github/agents/ | Definiciones de agentes |
+| scripts/ | Scripts de orquestacion |
+| docs/ | Documentacion del protocolo |
 
-CC BY-NC-SA 4.0 (documentation) + custom for code
+## Version
 
-## Related Projects
-
-| Project | Relationship |
-|---------|-------------|
-| gestalt-rust | Rust CLI implementing Git-Core |
-| gestalt-cli | The CLI that uses Git-Core |
-
----
-
-*Questions marked with `<!-- QUESTION: ... -->` need answers from Bel.*
+**v3.7.0** (2026-07-08)

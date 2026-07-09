@@ -1,35 +1,23 @@
-# Software Requirements Specification (SRC)
+# SRC - Software Requirements Specification
 
-**Proyecto:** GitCore  
-**Versión:** 1.0  
-**Fecha:** 2026-03-13  
-**Estado:** Draft
+**Project:** GitCore Protocol
+**Version:** 3.7.0
+**Status:** Stored in xavier memory
 
----
+All system requirements are stored in xavier (localhost:8006)
+as structured memory. This file is a reference index.
 
-## Tabla de Contenidos
+## xavier Structure
 
-1. [REQUIREMENTS.md](REQUIREMENTS.md) - Requisitos Funcionales
-2. [NON-FUNCTIONAL.md](NON-FUNCTIONAL.md) - Requisitos No Funcionales
-3. [INTERFACES.md](INTERFACES.md) - Interfaces de Sistema
-4. [DATABASE.md](DATABASE.md) - Modelo de Datos
-5. [GLOSSARY.md](GLOSSARY.md) - Glosario de Términos
+| Path | Content |
+|------|---------|
+| projects/gitcore/requirements | Functional requirements |
+| projects/gitcore/non-functional | Non-functional requirements |
+| projects/gitcore/interfaces | System interfaces |
+| projects/gitcore/glossary | Glossary of terms |
 
----
+## Query from xavier
 
-## Resumen Ejecutivo
-
-*Por completar*
-
-## Metadata
-
-```yaml
-src_version: "1.0"
-project: "GitCore"
-created: "2026-03-13"
-status: "draft"
+```bash
+curl -X POST http://localhost:8006/memory/search -H "Authorization: Bearer ***" -H "Content-Type: application/json" -d '{"query":"gitcore requirements"}'
 ```
-
----
-
-*Documento generado automáticamente - SWAL*

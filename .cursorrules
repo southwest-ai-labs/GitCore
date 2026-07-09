@@ -1,31 +1,23 @@
-# GitCore Cursor Rules (Minimal)
+# GitCore Protocol v3.7.0 - Cursor Rules
 
 ## State Model
-
-- Long-term: GitHub Issues.
-- Session planning: `.gitcore/planning/PLANNING.md`.
-- Session execution: `.gitcore/planning/TASK.md`.
+- Long-term: GitHub Issues
+- Session planning: .gitcore/planning/PLANNING.md
+- Session execution: .gitcore/planning/TASK.md
+- Memory: xavier (localhost:8006)
 
 ## Startup Sequence
- 
- 1. Read `.gitcore/ARCHITECTURE.md`.
- 2. Read `.gitcore/planning/PLANNING.md`.
- 3. Read `.gitcore/planning/TASK.md`.
- 4. Run health check/tests (e.g., `pwsh .\scripts\test-integration.ps1` on Windows or `./scripts/test-adaptive-system.sh` on Unix).
- 
- ## Mandatory Behavior
- 
- - Use standard `git` and `gh` (GitHub CLI) as primary tools for repository and issue operations.
- - Update `TASK.md` as work progresses.
- - Add issue + commit references in `TASK.md`.
+1. Read .gitcore/ARCHITECTURE.md
+2. Read .gitcore/planning/TASK.md
+3. Run health check: pwsh .\scripts\test-integration.ps1
 
-## Forbidden Tracking Files Outside Canonical Path
+## Mandatory Behavior
+- Use git + gh as primary interface
+- Update TASK.md as work progresses
+- Save decisions to xavier after milestones
 
-- `TODO.md`, `TASKS.md`, `BACKLOG.md`
-- `PLANNING.md`, `TASK.md`, `ROADMAP.md`, `PROGRESS.md`
-- `NOTES.md`, `SCRATCH.md`, `STATUS.md`, `CHECKLIST.md`
+## Forbidden Files
+- TODO.md, TASKS.md, BACKLOG.md, NOTES.md, STATUS.md
 
 ## Architecture Precedence
-
-If issue text conflicts with architecture, `.gitcore/ARCHITECTURE.md` wins.
-
+If issue conflicts with ARCHITECTURE.md, architecture wins.

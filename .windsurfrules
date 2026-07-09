@@ -1,42 +1,17 @@
-# GitCore Windsurf Rules (Minimal)
+﻿# GitCore Windsurf Rules v3.7.0
 
 ## Protocol Sources
+1. .gitcore/ARCHITECTURE.md
+2. .gitcore/features.json
+3. .gitcore/planning/TASK.md
 
-1. `AGENTS.md`
-2. `.gitcore/ARCHITECTURE.md`
-3. `.gitcore/features.json`
-4. `.gitcore/planning/PLANNING.md`
-5. `.gitcore/planning/TASK.md`
+## Execution Loop
+gh issue list --assignee @me
+pwsh .\scripts\test-integration.ps1
 
-## Required Execution Loop
- 
- ```bash
- # 1. Check issue assignment and details
- gh issue list --assignee "@me"
- gh issue view <issue-number>
- 
- # 2. Run protocol tests to ensure health
- pwsh .\scripts\test-integration.ps1  # Windows
- ./scripts/test-adaptive-system.sh    # Unix
- ```
- 
- Read planning files before coding and update `TASK.md` after each meaningful milestone.
- 
- ## Canonical Planning Location
- 
- Only these planning files are valid:
- 
- - `.gitcore/planning/PLANNING.md`
- - `.gitcore/planning/TASK.md`
- 
- ## Forbidden Files Outside Canonical Path
- 
- - `TODO.md`, `TASKS.md`, `BACKLOG.md`
- - `PLANNING.md`, `TASK.md`, `ROADMAP.md`, `PROGRESS.md`
- - `NOTES.md`, `SCRATCH.md`, `STATUS.md`, `CHECKLIST.md`
- 
- ## Tool Priority
- 
- 1. Standard version control (`git`) and GitHub CLI (`gh`)
- 2. Custom utility scripts (`scripts/*.ps1`, `scripts/*.sh`) as helpers
+## Tool Priority
+1. git + gh CLI
+2. scripts/*.ps1 / scripts/*.sh
 
+## Memory
+xavier (localhost:8006) for persistent context.

@@ -1,51 +1,46 @@
----
+﻿---
 title: "System Architecture"
 type: ARCHITECTURE
-id: "arch-system"
+id: arch-system
 created: 2025-12-01
-updated: 2026-03-03
-agent: copilot
+updated: 2026-07-08
+agent: openclaw
 project: Git-Core-Protocol
-protocol_version: 3.6.0
+protocol_version: 3.7.0
 ---
 
-# Architecture (GitCore Minimal)
+# Architecture (GitCore Minimal v3.7.0)
 
 ## Critical Decisions
 
 | # | Category | Decision | Rationale | Never Use |
 |---|----------|----------|-----------|-----------|
-| 1 | Hosting | GitHub Pages | Native git workflow, low cost | Vercel/Netlify/AWS for this project |
-| 2 | Task State | GitHub Issues | Shared external state for all agents | TODO/TASK tracking files outside canonical path |
-| 3 | Session State | `.gitcore/planning/TASK.md` | Local execution trace tied to commits | Ad-hoc task markdowns in root/docs |
-| 4 | Planning State | `.gitcore/planning/PLANNING.md` | Scope and phase source of truth | Scattered planning docs |
-| 5 | Primary Interface | `gc` CLI | Consistent operational workflow | Script-first orchestration as primary path |
+| 1 | Hosting | GitHub Pages | Native git workflow, low cost | Vercel/Netlify/AWS |
+| 2 | Task State | GitHub Issues | Shared external state | TODO/TASK files outside canonical path |
+| 3 | Session State | .gitcore/planning/TASK.md | Local execution trace | Ad-hoc task markdowns |
+| 4 | Planning State | .gitcore/planning/PLANNING.md | Scope source of truth | Scattered planning docs |
+| 5 | Primary Interface | git + gh CLI | Maduros, estandar | CLI propietario (eliminado) |
+| 6 | Memory System | xavier (localhost:8006) | Unico sistema de memoria | Cortex (eliminado 2026-04-29) |
 
 ## System Components
 
-1. `tools/git-core/`: Rust workspace for `gc` and supporting crates.
-2. `.github/workflows/`: automation (planner, guardian, dependency, validation, release).
-3. `.gitcore/`: protocol state and contracts.
-4. `scripts/`: compatibility wrappers and project utilities.
-
-## Mandatory Dependency Context
-
-Read `docs/agent-docs/RESEARCH_STACK_CONTEXT.md` before dependency upgrades.
+1. .gitcore/: protocol state, contracts y planning.
+2. .github/workflows/: automation pipelines.
+3. scripts/: PowerShell y Bash shims.
+4. docs/: documentacion del protocolo.
+5. .github/agents/: definiciones de agentes.
+6. xavier (http://localhost:8006): memoria central.
 
 ## Data Flow
 
-```mermaid
-graph TD
-    User[User] --> CLI[gc CLI]
-    CLI --> GH[GitHub Issues/PRs]
-    Agents[AI Agents] --> Planning[.gitcore/planning]
-    Planning --> GH
-    Workflows[GitHub Workflows] --> GH
-```
+    User --> git/gh CLI
+    AI Agents --> .gitcore/planning + xavier memory
+    xavier --> project context + rules
+    GitHub Workflows --> Issues + PRs
 
 ## Enforcement
 
 1. Architecture overrides ambiguous issue wording.
-2. Every phase maps to tasks in `.gitcore/planning/TASK.md`.
-3. Completed tasks must carry issue and commit references.
-
+2. Every phase maps to tasks in .gitcore/planning/TASK.md.
+3. Completed tasks must carry issue references.
+4. All memory operations through xavier (localhost:8006).

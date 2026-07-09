@@ -1,188 +1,74 @@
 ﻿{
-  "_comment": "Git-Core protocol feature tracking. Prioritize entries where passes=false.",
+  "_comment": "Git-Core Protocol feature tracking v3.7.0",
   "metadata": {
     "project": "Git-Core Protocol",
-    "protocol_version": "3.6.1",
+    "protocol_version": "3.7.0",
     "created": "2025-12-05",
-    "last_verified": "2026-04-21",
-    "total_features": 11,
-    "passing": 9,
+    "updated": "2026-07-08",
+    "total_features": 5,
+    "passing": 3,
     "failing": 2
   },
   "features": [
     {
       "id": "protocol_docs_minimal_core",
       "category": "protocol",
-      "description": "AGENTS and copilot instructions are minimal, consistent, and non-contradictory.",
+      "description": "ARCHITECTURE.md y AGENTS.md como unica fuente de verdad del protocolo.",
       "steps": [
-        "Align AGENTS.md, copilot-instructions, and IDE rule files",
-        "Remove contradictory forbidden/allowed file definitions",
-        "Keep architecture-first and issue-first principles"
+        "ARCHITECTURE.md define decisiones no-negociables",
+        "AGENTS.md define ejecucion y routing",
+        "features.json define estado de features"
       ],
       "passes": true,
-      "verified_by": "manual",
-      "github_issue": null,
-      "last_tested": "2026-04-21",
-      "notes": "Core simplification completed. Copilot references removed, SWAL agents updated."
+      "notes": "Core simplificado. v3.7.0 sin CLI propietario."
     },
     {
-      "id": "planning_contract_gitcore_planning",
+      "id": "planning_gitcore_contract",
       "category": "planning",
-      "description": "Canonical planning files exist under .gitcore/planning and are referenced by protocol docs.",
+      "description": "Planning files en .gitcore/planning + Xavier como memoria persistente.",
       "steps": [
-        "Create .gitcore/planning/PLANNING.md",
-        "Create .gitcore/planning/TASK.md",
-        "Reference both files in startup and execution loops"
+        ".gitcore/planning/PLANNING.md como scope",
+        ".gitcore/planning/TASK.md como sesion",
+        "Xavier guarda decisiones y contexto persistente"
       ],
       "passes": true,
-      "verified_by": "manual",
-      "github_issue": null,
-      "last_tested": "2026-04-21",
-      "notes": "Canonical planning files maintained and referenced."
+      "notes": "Planning local + memoria en Xavier."
     },
     {
-      "id": "task_commit_issue_traceability",
-      "category": "planning",
-      "description": "TASK.md entries track issue IDs and commit hashes.",
-      "steps": [
-        "Add issue and commit columns to active tables",
-        "Update rows as state changes",
-        "Enforce update after each meaningful milestone"
-      ],
-      "passes": true,
-      "verified_by": "manual",
-      "github_issue": null,
-      "last_tested": "2026-04-21",
-      "notes": "TASK.md format with issue/commit columns in use."
-    },
-    {
-      "id": "workflow_path_normalization_gitcore",
-      "category": "automation",
-      "description": "Workflows and scripts use .gitcore canonical paths with legacy fallback only where needed.",
-      "steps": [
-        "Replace obsolete path references",
-        "Confirm planner/dependency workflows read .gitcore files",
-        "Run workflow validation checks"
-      ],
-      "passes": true,
-      "verified_by": "manual",
-      "github_issue": null,
-      "last_tested": "2026-04-21",
-      "notes": "Deprecated workflows deleted. All active workflows use .gitcore canonical paths."
-    },
-    {
-      "id": "git_gh_standard_interface",
+      "id": "git_gh_primary_interface",
       "category": "operations",
-      "description": "Standard Git and GitHub CLI tools are the primary operational interface for agents.",
+      "description": "git y gh CLI como unica interfaz operativa. Sin CLI propietario.",
       "steps": [
-        "Use gh issue list to check task state",
-        "Use standard git commands for atomic commits",
-        "Use native PowerShell/Bash scripts for health checks and PR reports"
+        "gh issue list para estado de tareas",
+        "git commit + push para cambios",
+        "gh pr create para PRs"
       ],
       "passes": true,
-      "verified_by": "manual",
-      "github_issue": null,
-      "last_tested": "2026-05-26",
-      "notes": "Standard CLI tools successfully established as the primary interface."
+      "notes": "gc CLI eliminado en v3.7.0. Solo git+gh."
     },
     {
-      "id": "skill_gitcore_protocol_admin",
-      "category": "skill",
-      "description": "Multi-agent skill encapsulates install, usage, and protocol directives.",
-      "steps": [
-        "Create skill folder with SKILL.md",
-        "Add references and scripts for planning bootstrap and protocol doctor",
-        "Validate skill package"
-      ],
-      "passes": true,
-      "verified_by": "manual",
-      "github_issue": null,
-      "last_tested": "2026-04-21",
-      "notes": "gitcore-admin skill created at C:/Users/belal/clawd/skills/gitcore-admin/SKILL.md"
-    },
-    {
-      "id": "workflow_complexity_reduction",
+      "id": "workflow_ci_cd_minimal",
       "category": "automation",
-      "description": "Non-critical workflows are shifted to manual triggers to reduce operational noise.",
+      "description": "Workflows CI/CD minimos y funcionales.",
       "steps": [
-        "Define core auto workflows",
-        "Shift secondary workflows to workflow_dispatch",
-        "Re-validate CI behavior"
+        "Workflows reducidos a 5-6 esenciales",
+        "src.yml combinado (generate+validate)",
+        "guardian-agent.yml para PR merge decisions"
       ],
-      "passes": true,
-      "verified_by": "manual",
-      "github_issue": null,
-      "last_tested": "2026-04-21",
-      "notes": "8 deprecated workflows deleted. Core workflows: guardian, src, ci-health, auto-release kept."
+      "passes": false,
+      "notes": "Requiere limpieza de workflows legacy (src-generate, src-validate, cortex-sync)."
     },
     {
-      "id": "protocol_consistency_checks",
-      "category": "quality",
-      "description": "Automated checks enforce protocol consistency for version, paths, and planning contract.",
+      "id": "xavier_memory_integration",
+      "category": "memory",
+      "description": "Xavier como unico sistema de memoria. Cortex eliminado.",
       "steps": [
-        "Add consistency check script or workflow step",
-        "Validate canonical planning paths",
-        "Validate protocol version references"
+        "gc-cortex-sync.py actualizado a Xavier endpoint",
+        "cortex-config.json reemplazado por xavier-config.json",
+        "Skills y workflows apuntan a Xavier (8006)"
       ],
-      "passes": true,
-      "verified_by": "manual",
-      "github_issue": null,
-      "last_tested": "2026-04-21",
-      "notes": "Version 3.6.1 enforced in AGENT_INDEX.md, features.json, ARCHITECTURE.md, AGENTS.md"
-    },
-    {
-      "id": "src_documentation_system",
-      "category": "documentation",
-      "description": "Sistema SRC de documentacion automatica en DOCS/SRC con estructura IEEE 830",
-      "steps": [
-        "Crear estructura DOCS/SRC en GitCore",
-        "Crear SRC_CONFIG.md con configuracion",
-        "Crear SDLC_WORKFLOW.md con flujo",
-        "Configurar agent routing para @src-generator"
-      ],
-      "passes": true,
-      "verified_by": "manual",
-      "github_issue": null,
-      "last_tested": "2026-04-21",
-      "notes": "SRC system operational. src.yml generates and validates automatically."
-    },
-    {
-      "id": "src_agent_routing",
-      "category": "documentation",
-      "description": "Agentes @src-generator y @protocol-validator configurados en AGENT_INDEX.md",
-      "steps": [
-        "Agregar @src-generator al agent index",
-        "Agregar @protocol-validator al agent index",
-        "Definir triggers para routing SRC"
-      ],
-      "passes": true,
-      "verified_by": "manual",
-      "github_issue": null,
-      "last_tested": "2026-04-21",
-      "notes": "SRC routing via needs-src, update-src, validate-src labels."
-    },
-    {
-      "id": "src_script_commands",
-      "category": "documentation",
-      "description": "Comandos de inicializaciÃ³n y chequeo por scripts nativos documentados",
-      "steps": [
-        "Documentar init_project en AGENT_INDEX.md",
-        "Agregar a SDLC_WORKFLOW.md",
-        "Referenciar scripts en CLI_CONFIG.md"
-      ],
-      "passes": true,
-      "verified_by": "manual",
-      "github_issue": null,
-      "last_tested": "2026-05-26",
-      "notes": "Script-based commands fully documented."
+      "passes": false,
+      "notes": "Requiere actualizar gc-cortex-sync.py y limpiar referencias a Cortex."
     }
-  ],
-  "verification_commands": {
-    "health": "pwsh -File ./scripts/test-integration.ps1",
-    "issues": "gh issue list --limit 5",
-    "planning": "cat .gitcore/planning/PLANNING.md && cat .gitcore/planning/TASK.md",
-    "protocol_version": "3.6.1",
-    "workflows": "gh workflow list",
-    "report": "bash ./scripts/ai-report.sh"
-  }
+  ]
 }
