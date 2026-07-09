@@ -41,8 +41,8 @@ gh pr create --fill
 All agents query and store context in xavier (localhost:8006).
 
 `ash
-curl -s -X POST http://localhost:8006/memory/search -H "Authorization: Bearer dev-token" -H "Content-Type: application/json" -d '{"query": "project context"}'
-curl -s -X POST http://localhost:8006/memory/add -H "Authorization: Bearer dev-token" -H "Content-Type: application/json" -d '{"path": "decisions/<project>/<date>", "content": "decision text"}'
+curl -s -X POST http://localhost:8006/memory/search -H "Authorization: Bearer 8ae8b4...91f7" -H "Content-Type: application/json" -d '{"query": "project context"}'
+curl -s -X POST http://localhost:8006/memory/add -H "Authorization: Bearer 8ae8b4...91f7" -H "Content-Type: application/json" -d '{"path": "decisions/<project>/<date>", "content": "decision text"}'
 `
 "@ | Set-Content -Path "E:\scripts-python\GitCore\.gitcore\AGENT_INDEX.md" -Encoding UTF8
 
@@ -50,11 +50,11 @@ curl -s -X POST http://localhost:8006/memory/add -H "Authorization: Bearer dev-t
 # 4. Eliminar docs obsoletos de .gitcore/
 # ======================================================================
  = @(
-    "CORTEX_INTEGRATION.md",
+    "XAVIER_INTEGRATION.md",
     "CLI_CONFIG.md",
     "SRC_CONFIG.md",
     "SDLC_WORKFLOW.md",
-    "cortex-config.json",
+    "xavier-config.json",
     "STATE.md",
     "TODO.md",
     "CONTEXT_LOG.md",

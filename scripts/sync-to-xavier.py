@@ -4,10 +4,10 @@ GitCore - xavier Sync Script
 Syncs DOCS/SRC documentation to xavier Memory System
 
 Usage:
-    python gc-xavier-sync.py sync [--project PROJECT]
-    python gc-xavier-sync.py query --query "search terms"
-    python gc-xavier-sync.py status
-    python gc-xavier-sync.py init
+    python sync-to-xavier.py sync [--project PROJECT]
+    python sync-to-xavier.py query --query "search terms"
+    python sync-to-xavier.py status
+    python sync-to-xavier.py init
 """
 
 import os

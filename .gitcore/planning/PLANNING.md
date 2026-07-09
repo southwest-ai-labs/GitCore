@@ -37,7 +37,7 @@ Objetivo: simplificar el protocolo y operar GitCore con menor fricción, máxima
 
 1. Reglas de protocolo coherentes y sin contradicciones.
 2. `TASK.md` actualizado con referencias a issue + commit.
-3. `gc check` operativo y utilizado por defecto.
+3. `git + gh` operativo y utilizado por defecto.
 4. Skill reutilizable y validada para agentes.
 
 ## Riesgos y Mitigación

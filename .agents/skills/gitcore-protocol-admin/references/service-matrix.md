@@ -10,9 +10,9 @@
 ## Recommended Command Set
 
 ```bash
-gc check
-gc issue list --limit 5
-gc report --dry-run
+# git status + gh issue list
+# gh issue list --assignee @me
+# git log --oneline -10
 ```
 
 ## Legacy Compatibility Policy

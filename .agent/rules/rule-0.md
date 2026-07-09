@@ -14,7 +14,7 @@ trigger: always_on
 ## Mandatory Startup
 
 ```bash
-gc check
+git status + gh issue list
 cat .gitcore/ARCHITECTURE.md
 cat .gitcore/planning/PLANNING.md
 cat .gitcore/planning/TASK.md

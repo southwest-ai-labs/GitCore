@@ -26,7 +26,7 @@ When you detect work intent, execute silently:
 ```bash
 gc git status
 gc git log --limit 3
-gc issue list --limit 5
+gh issue list --assignee @me
 ```
 
 ## Response Format (max 3 context lines)

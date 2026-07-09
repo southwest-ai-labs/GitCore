@@ -14,15 +14,15 @@ Finalize the `git-core-cli` (Rust) as the primary interface for the protocol, re
 
 ## 🏗️ Architecture Analysis
 The current CLI is well-structured using a hexagonal/adapter pattern:
-- **Core**: `gc-core` (Business logic)
-- **adapters**: `gc-adapter-fs`, `gc-adapter-github`, `gc-adapter-system`
-- **Interface**: `gc-cli` (Clap v4)
+- **Core**: `git-core` (Business logic)
+- **adapters**: `git-core`, `git-core`, `git-core`
+- **Interface**: `git+gh` (Clap v4)
 
 ## 🧩 Gap Analysis
 
 ### 1. Feature Gaps
-- [ ] **`gc workflow`**: Currently a stub. Needs to integrate with `gc-validator` to lint/run workflows.
-- [x] **`gc check`**: Add a "doctor" command to verify environment health (GH token, Git config, dependencies).
+- [ ] **`git workflow`**: Currently a stub. Needs to integrate with `git-integration` to lint/run workflows.
+- [x] **`gh issue list`**: Add a "doctor" command to verify environment health (GH token, Git config, dependencies).
 - [x] **`gc next`**: Automated agent dispatcher (Prioritization + Branching + Agent Selection).
 - [ ] **`gc context`**: Ensure it fully supports the new `.github/agents` structure (Agent v2).
 
@@ -42,7 +42,7 @@ The current CLI is well-structured using a hexagonal/adapter pattern:
 - ✅ `gc finish`: PR automation.
 
 ### Phase 2: Refinement & Developer Experience
-- [x] Implement `gc check` (Doctor).
+- [x] Implement `gh issue list` (Doctor).
 - [x] Implement `gc next` (Dispatcher).
 - [ ] Polish error messages (use `color-eyre` everywhere).
 - [ ] Add `gc feedback` command to open GitHub issues with logs.

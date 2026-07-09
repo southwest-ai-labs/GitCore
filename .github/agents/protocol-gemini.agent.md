@@ -90,9 +90,9 @@ gemini -p "Identify architectural drift from ARCHITECTURE.md decisions" -y
 # 3. Generate report with specific file references
 # Include: file paths, line numbers, specific violations
 
-# 4. Log to Cortex
-curl -X POST http://localhost:8003/memory/add \
-  -H "Authorization: Bearer dev-token" \
+# 4. Log to xavier
+curl -X POST http://localhost:8006/memory/add \
+  -H "Authorization: Bearer 8ae8b4...91f7" \
   -d '{"path":"projects/<name>/decisions/$(date +%Y-%m-%d)/analysis","content":{...}}'
 ```
 

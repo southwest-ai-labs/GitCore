@@ -20,7 +20,7 @@ protocol_version: 3.7.0
 | 3 | Session State | .gitcore/planning/TASK.md | Local execution trace | Ad-hoc task markdowns |
 | 4 | Planning State | .gitcore/planning/PLANNING.md | Scope source of truth | Scattered planning docs |
 | 5 | Primary Interface | git + gh CLI | Maduros, estandar | CLI propietario (eliminado) |
-| 6 | Memory System | xavier (localhost:8006) | Unico sistema de memoria | Cortex (eliminado 2026-04-29) |
+| 6 | Memory System | xavier (localhost:8006) | Unico sistema de memoria | xavier (eliminado 2026-04-29) |
 
 ## System Components
 

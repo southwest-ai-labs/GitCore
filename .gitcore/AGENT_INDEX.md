@@ -89,43 +89,43 @@ Implementation (@protocol-codex) â†’ Commit with SRC refs
 PR â†’ @protocol-validator validates â†’ Merge
 ```
 
-## Cortex Integration
+## xavier Integration
 
-GitCore integrates with Cortex Memory System for centralized SRC documentation.
+GitCore integrates with xavier Memory System for centralized SRC documentation.
 
 ### Configuration
 
-Edit `.gitcore/cortex-config.json` to configure connection.
+Edit `.gitcore/xavier-config.json` to configure connection.
 
 ### Sync Commands
 
 ```bash
-# Sync SRC to Cortex
-python scripts/gc-cortex-sync.py sync
+# Sync SRC to xavier
+python scripts/sync-to-xavier.py sync
 
-# Query Cortex
-python scripts/gc-cortex-sync.py query --query "authentication"
+# Query xavier
+python scripts/sync-to-xavier.py query --query "authentication"
 
 # Check status
-python scripts/gc-cortex-sync.py status
+python scripts/sync-to-xavier.py status
 ```
 
 ### MCP Tools for Agents
 
 | Tool | Description |
 |------|-------------|
-| `get_src_context` | Get context for a query from Cortex |
+| `get_src_context` | Get context for a query from xavier |
 | `search_src_documents` | Search SRC documents by keywords |
 | `get_module_spec` | Get module specification |
 | `list_project_src` | List all SRC documents |
 
-### Context Load Order (with Cortex)
+### Context Load Order (with xavier)
 
 ```bash
-# Check if Cortex is available
-# If yes, load from Cortex:
-cat cortex:src:project:requirements
-cat cortex:src:project:architecture
+# Check if xavier is available
+# If yes, load from xavier:
+cat xavier:src:project:requirements
+cat xavier:src:project:architecture
 
 # If not, fall back to local
 cat DOCS/SRC/REQUIREMENTS.md
@@ -135,9 +135,9 @@ cat DOCS/SRC/ARCHITECTURE.md
 ### Workflow
 
 ```
-GitHub Push â†’ Workflow Triggered â†’ Sync to Cortex â†’ Agents Query Cortex
+GitHub Push â†’ Workflow Triggered â†’ Sync to xavier â†’ Agents Query xavier
 ```
 
 ---
 
-*Updated: 2026-03-13 - Added SRC system + Cortex integration*
+*Updated: 2026-03-13 - Added SRC system + xavier integration*

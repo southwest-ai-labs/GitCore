@@ -40,8 +40,8 @@ Use this skill for:
 
 ```bash
 # Health and context
-gc check
-gc issue list --limit 5
+# git status + gh issue list
+# gh issue list --assignee @me
 
 # Planning bootstrap
 powershell -File .agents/skills/gitcore-protocol-admin/scripts/bootstrap_planning.ps1

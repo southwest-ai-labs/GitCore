@@ -56,19 +56,19 @@
         "guardian-agent.yml para PR merge decisions"
       ],
       "passes": false,
-      "notes": "Requiere limpieza de workflows legacy (src-generate, src-validate, cortex-sync)."
+      "notes": "Requiere limpieza de workflows legacy (src-generate, src-validate, xavier-sync)."
     },
     {
       "id": "xavier_memory_integration",
       "category": "memory",
-      "description": "Xavier como unico sistema de memoria. Cortex eliminado.",
+      "description": "Xavier como unico sistema de memoria. xavier eliminado.",
       "steps": [
-        "gc-cortex-sync.py actualizado a Xavier endpoint",
-        "cortex-config.json reemplazado por xavier-config.json",
+        "sync-to-xavier.py actualizado a Xavier endpoint",
+        "xavier-config.json reemplazado por xavier-config.json",
         "Skills y workflows apuntan a Xavier (8006)"
       ],
       "passes": false,
-      "notes": "Requiere actualizar gc-cortex-sync.py y limpiar referencias a Cortex."
+      "notes": "Requiere actualizar sync-to-xavier.py y limpiar referencias a xavier."
     }
   ]
 }
