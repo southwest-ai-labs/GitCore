@@ -1,5 +1,5 @@
 import json, os, datetime
-ROOT = r"E:\scripts-python\GitCore"
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 FEATURES_FILE = os.path.join(ROOT, ".gitcore", "features.json")
 DETAILS_DIR = os.path.join(ROOT, ".gitcore", "features.details")
 HARNESS_DIR = os.path.join(ROOT, ".gitcore", "harness")
@@ -130,3 +130,12 @@ with open(report_file, "w") as f:
 print(f"\nOverall Score: {overall_pct}%")
 print(f"Report: {report_file}")
 print(f"Details: {DETAILS_DIR}")
+
+# Auto-create issues for feature gaps
+print("\nScanning for feature gaps...")
+auto_issue_script = os.path.join(ROOT, "scripts", "auto-issue-gaps.py")
+if os.path.exists(auto_issue_script):
+    import subprocess, sys
+    subprocess.run([sys.executable, auto_issue_script], check=True)
+else:
+    print(f"Warning: auto-issue script not found at {auto_issue_script}")
