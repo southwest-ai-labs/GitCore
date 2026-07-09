@@ -28,7 +28,6 @@ $Cyan = "`e[36m"
 $Reset = "`e[0m"
 
 Write-Host "${Cyan}🔍 Repository Configuration Detection${Reset}`n"
-Write-Warning "⚠️ DEPRECATION NOTICE: This script is deprecated. Use 'gc ci-detect' instead."
 
 # Detect repository visibility
 try {

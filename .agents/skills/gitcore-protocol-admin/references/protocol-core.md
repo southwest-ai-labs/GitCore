@@ -9,7 +9,7 @@
 ## Mandatory Startup
 
 ```bash
-gc check
+gh auth status
 cat .gitcore/ARCHITECTURE.md
 cat .gitcore/planning/PLANNING.md
 cat .gitcore/planning/TASK.md
@@ -18,6 +18,6 @@ cat .gitcore/planning/TASK.md
 ## Non-Negotiables
 
 1. Architecture overrides ambiguous issue descriptions.
-2. `gc` is the primary operational interface.
+2. `git` and `gh` are the primary operational interfaces.
 3. Planning files outside `.gitcore/planning/` are non-compliant.
 

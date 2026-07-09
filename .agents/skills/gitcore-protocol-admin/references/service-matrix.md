@@ -10,12 +10,11 @@
 ## Recommended Command Set
 
 ```bash
-gc check
-gc issue list --limit 5
-gc report --dry-run
+gh auth status
+gh issue list --limit 5
+bash scripts/ai-report.sh --dry-run
 ```
 
 ## Legacy Compatibility Policy
 
-Legacy scripts may remain but should delegate to `gc` whenever feasible.
 

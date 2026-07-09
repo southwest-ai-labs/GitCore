@@ -1,6 +1,6 @@
 ---
 name: gitcore-protocol-admin
-description: Administer GitCore protocol operations, including planning/task contract bootstrap, protocol consistency checks, and gc-first execution guidance for multi-agent project management.
+description: Administer GitCore protocol operations, including planning/task contract bootstrap, protocol consistency checks, and git/gh-first execution guidance for multi-agent project management.
 ---
 
 # GitCore Protocol Admin
@@ -15,7 +15,7 @@ Use this skill for:
 
 1. Creating or repairing `.gitcore/planning/PLANNING.md` and `.gitcore/planning/TASK.md`.
 2. Auditing protocol consistency (version, canonical paths, forbidden file policy).
-3. Enforcing `gc`-first operational flows.
+3. Enforcing `git/gh`-first operational flows.
 4. Preparing or validating multi-agent protocol rollouts.
 
 ## Primary Workflow
@@ -33,15 +33,15 @@ Use this skill for:
 
 1. Canonical planning files are only valid at `.gitcore/planning/PLANNING.md` and `.gitcore/planning/TASK.md`.
 2. Task progress must reference issue ID and commit hash.
-3. Use `gc` commands before legacy script paths.
+3. Use `git` and `gh` commands before legacy script paths.
 4. Keep protocol docs concise and non-contradictory.
 
 ## Quick Commands
 
 ```bash
 # Health and context
-gc check
-gc issue list --limit 5
+gh auth status
+gh issue list --limit 5
 
 # Planning bootstrap
 powershell -File .agents/skills/gitcore-protocol-admin/scripts/bootstrap_planning.ps1

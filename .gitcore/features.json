@@ -63,12 +63,12 @@
       "category": "memory",
       "description": "Xavier como unico sistema de memoria. Cortex eliminado.",
       "steps": [
-        "gc-cortex-sync.py actualizado a Xavier endpoint",
-        "cortex-config.json reemplazado por xavier-config.json",
+        "xavier-sync.py para sincronizacion de memoria",
+        "xavier-config.json para configuracion",
         "Skills y workflows apuntan a Xavier (8006)"
       ],
       "passes": false,
-      "notes": "Requiere actualizar gc-cortex-sync.py y limpiar referencias a Cortex."
+      "notes": "Requiere implementar xavier-sync.py y limpiar referencias a Cortex."
     }
   ]
 }

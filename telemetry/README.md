@@ -49,13 +49,13 @@ This directory manages the **federated telemetry system** that collects anonymiz
 
  ```bash
  # Preview what would be sent
- gc telemetry --dry-run
+ gh workflow run telemetry.yml --dry-run
 
  # Send anonymized metrics (creates a Discussion)
- gc telemetry
+ gh workflow run telemetry.yml
 
  # Include detected patterns
- gc telemetry --include-patterns
+ gh workflow run telemetry.yml -f include-patterns=true
  ```
 
 ### Aggregate Metrics (Automatic)
@@ -140,14 +140,13 @@ To stop sending telemetry:
 | File | Purpose |
 |------|---------|
 | `README.md` | This documentation |
-| `gc telemetry` | CLI command to send metrics |
+| `gh workflow run telemetry.yml` | CLI command to send metrics |
 | `../.github/workflows/aggregate-telemetry.yml` | Weekly aggregation |
 
 ## Changelog
 
-### v2.1 (Rust Migration)
-- 🚀 Migrated client-side submission to `gc telemetry`
-- Unified with Git-Core CLI
+### v2.1
+- 🚀 Migrated client-side submission to `gh workflow run telemetry.yml`
 
 ### v2.0 (2025-12-06)
 - 🔄 **Breaking:** Switched from PRs to Discussions

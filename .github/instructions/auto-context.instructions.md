@@ -24,9 +24,9 @@ At the beginning of each conversation, detect the user's intent:
 When you detect work intent, execute silently:
 
 ```bash
-gc git status
-gc git log --limit 3
-gc issue list --limit 5
+git status
+git log --limit 3
+gh issue list --limit 5
 ```
 
 ## Response Format (max 3 context lines)

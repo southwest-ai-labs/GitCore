@@ -11,15 +11,15 @@ Objetivo: simplificar el protocolo y operar GitCore con menor fricción, máxima
 
 1. Estado de largo plazo: GitHub Issues.
 2. Estado de planificación/sesión: `.gitcore/planning/PLANNING.md` y `.gitcore/planning/TASK.md`.
-3. Interfaz primaria para agentes: `gc` CLI.
-4. Scripts PowerShell/Bash: compatibilidad (shim), no interfaz principal.
+3. Interfaz primaria para agentes: `git` y `gh` CLI.
+4. Scripts PowerShell/Bash: herramientas de soporte y automatización.
 5. Arquitectura manda sobre ambigüedad de issues.
 
 ## Servicios y Herramientas
 
 | Capa | Herramienta | Uso |
 |------|-------------|-----|
-| Protocolo | `gc` | Health check, contexto, reportes, issue/pr/task |
+| Protocolo | `git/gh` | Gestión de tareas, ramas y cambios |
 | Integración GitHub | `gh` | Operaciones directas de issues/PR/workflows |
 | Control de versión | `git` | Branching, commits, historial |
 | Compatibilidad | `scripts/*` | Wrappers y migraciones |
@@ -37,7 +37,7 @@ Objetivo: simplificar el protocolo y operar GitCore con menor fricción, máxima
 
 1. Reglas de protocolo coherentes y sin contradicciones.
 2. `TASK.md` actualizado con referencias a issue + commit.
-3. `gc check` operativo y utilizado por defecto.
+3. `gh auth status` operativo y utilizado por defecto para verificar salud.
 4. Skill reutilizable y validada para agentes.
 
 ## Riesgos y Mitigación

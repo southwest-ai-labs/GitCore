@@ -14,7 +14,7 @@ trigger: always_on
 ## Mandatory Startup
 
 ```bash
-gc check
+gh auth status
 cat .gitcore/ARCHITECTURE.md
 cat .gitcore/planning/PLANNING.md
 cat .gitcore/planning/TASK.md
@@ -28,9 +28,8 @@ cat .gitcore/planning/TASK.md
 
 ## Tooling Order
 
-1. `gc`
-2. `gh`
-3. Legacy scripts (shim only)
+1. `gh` and `git`
+2. Legacy scripts (shim only)
 
 ## Architecture Rule
 

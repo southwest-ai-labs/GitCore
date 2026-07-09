@@ -92,7 +92,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - **🧠 Architecture Analysis Engine**:
-    - New `gc analyze` CLI command for instant project context auditing.
+    - New `scripts/analyze-architecture.ps1` script for instant project context auditing.
     - Generates AI-optimized prompts in `docs/prompts/ARCHITECTURE_REVIEW_*.md` containing:
         - Project file structure
         - README, AGENTS.md, ARCHITECTURE.md content
@@ -105,7 +105,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **CLI**: `gc` CLI now supports `analyze` subcommand with `--target-path` support.
 - **Protocol**: Version bumped to 3.4.0.
 
 

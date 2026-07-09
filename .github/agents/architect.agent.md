@@ -104,9 +104,9 @@ Load specialized architecture roles:
 
 ```bash
 # Equip specialized role
-gc context equip --role "SystemArchitect"
-gc context equip --role "SecurityReviewer"
-gc context equip --role "APIDesigner"
+bash scripts/equip-agent.sh --role "SystemArchitect"
+bash scripts/equip-agent.sh --role "SecurityReviewer"
+bash scripts/equip-agent.sh --role "APIDesigner"
 
 # Read loaded context
 cat .gitcore/CURRENT_CONTEXT.md

@@ -1,6 +1,6 @@
 ---
 github_issue: 120
-title: "PLAN: Git-Core Protocol CLI v1.0 Roadmap"
+title: "PLAN: Git-Core Protocol CLI Retirement & Integration"
 labels:
   - enhancement
   - cli
@@ -10,7 +10,7 @@ assignees: []
 ---
 
 ## 🎯 Goal
-Finalize the `git-core-cli` (Rust) as the primary interface for the protocol, replacing legacy shell scripts as the recommended method.
+Deprecate and remove the `git-core-cli` (Rust) as the primary interface for the protocol, moving all operations to native git and gh commands.
 
 ## 🏗️ Architecture Analysis
 The current CLI is well-structured using a hexagonal/adapter pattern:
@@ -21,10 +21,10 @@ The current CLI is well-structured using a hexagonal/adapter pattern:
 ## 🧩 Gap Analysis
 
 ### 1. Feature Gaps
-- [ ] **`gc workflow`**: Currently a stub. Needs to integrate with `gc-validator` to lint/run workflows.
-- [x] **`gc check`**: Add a "doctor" command to verify environment health (GH token, Git config, dependencies).
-- [x] **`gc next`**: Automated agent dispatcher (Prioritization + Branching + Agent Selection).
-- [ ] **`gc context`**: Ensure it fully supports the new `.github/agents` structure (Agent v2).
+- [ ] **Workflow Management**: Currently a stub. Needs to integrate with `gc-validator` to lint/run workflows.
+- [x] **Environment Check**: Add a "doctor" command to verify environment health (GH token, Git config, dependencies).
+- [x] **Agent Dispatcher**: Automated agent dispatcher (Prioritization + Branching + Agent Selection).
+- [ ] **Context Loading**: Ensure it fully supports the new `.github/agents` structure (Agent v2).
 
 ### 2. Distribution
 - [ ] **Binaries**: Automate release builds for Windows/Linux/macOS via `release.yml`.
@@ -37,15 +37,15 @@ The current CLI is well-structured using a hexagonal/adapter pattern:
 ## 📅 Roadmap to v1.0
 
 ### Phase 1: Core Stability (Current)
-- ✅ `gc init`: Project scaffolding.
-- ✅ `gc task`: Issue-branch binding.
-- ✅ `gc finish`: PR automation.
+- ✅ Project Initialization: Project scaffolding.
+- ✅ Task Binding: Issue-branch binding.
+- ✅ PR Automation: PR automation.
 
 ### Phase 2: Refinement & Developer Experience
-- [x] Implement `gc check` (Doctor).
-- [x] Implement `gc next` (Dispatcher).
+- [x] Implement Environment Check (Doctor).
+- [x] Implement Agent Dispatcher (Dispatcher).
 - [ ] Polish error messages (use `color-eyre` everywhere).
-- [ ] Add `gc feedback` command to open GitHub issues with logs.
+- [ ] Add feedback command command to open GitHub issues with logs.
 
 ### Phase 3: Agent Integration
 - [ ] Integrate local LLM execution capabilities (optional feature flag).
@@ -53,6 +53,6 @@ The current CLI is well-structured using a hexagonal/adapter pattern:
 
 ## 📝 Immediate Action Items
 1. Audit `task.rs` and `finish.rs` for edge cases.
-2. Create "Good First Issue" tickets for `gc doctor`.
+2. Create "Good First Issue" tickets for doctor functionality.
 3. Set up a "nightly" build workflow.
 
