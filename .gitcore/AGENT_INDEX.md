@@ -1,129 +1,112 @@
----
-title: "Agent Index"
-type: INDEX
-id: "index-agents"
-created: 2025-12-01
-updated: 2026-07-09
-project: Git-Core-Protocol
-protocol_version: 3.7.1
----
+# AGENT_INDEX.md — GitCore Agent Protocol
 
-# Agent Index v3.7.1
+> **Version:** 3.7.1 | **Commit:** b997f8e | **Updated:** 2026-07-09
 
-## Routing
+## Company
 
-| Agent | Role | Trigger |
-|-------|------|---------|
-| `@architect` | Architecture decisions | `architecture` label |
-| `@protocol-codex` | Implementation and refactors | default coding tasks |
-| `@protocol-claude` | Structured engineering and reviews | complex integration tasks |
-| `@protocol-gemini` | Large-context analysis | wide-scope analysis/refactor |
-| `@router` | Dispatch assistant | issue triage and routing |
-| `@harness` | SRS generation, validation, drift detection | `needs-srs`, `drift-detected` labels |
-| `@jules` | Autonomous coding (via GitHub Issues + `@jules-ai`) | `jules` label |
+**SouthWest AI Labs** — Laboratorio de IA
+- Repo: `iberi22/GitCore`
 
-## Context Load Order
+**Stakeholders:**
+- **Sebas (CEO)** — Telegram: 5885831693
+- **Bel (Belal)** — Telegram: 2076598024
+- **Leonardo Duque** — Ventas ManteniApp
+
+## Trace Harness Pipeline (F0-F4 COMPLETE ✅)
+
+### Estado Actual
+
+| Métrica | Valor |
+|---------|-------|
+| Entries escaneadas | 161 |
+| Requisitos SRS | 7/7 synced |
+| Synced ratio | 100.0% |
+| Ghost | 0 |
+| Orphan | 0 |
+| Drifted | 0 |
+| Scripts harness | 4 |
+
+### Pipeline Integrado (GH Action: harness-scan.yml)
+
+| Paso | Script | Trigger |
+|------|--------|---------|
+| 1. OrionHealth Scan | `orionhealth-scan.py` | push + schedule + dispatch |
+| 2. Mapa Técnico | `mapa-tecnico.py` | push + schedule + dispatch |
+| 3. SRS Vivo | `enlazar-srs.py` | push + schedule + dispatch |
+| 4. Drift Detector | `drift-detector.py` | schedule (6am UTC) + dispatch |
+| 5. Agent Roles | `auto-roles.py` | manual (--all) |
+| 6. Auto-issue gaps | `auto-issue-gaps.py` | post-merge |
+
+### Agent Routing
+
+| Agente | Método | Uso |
+|--------|--------|-----|
+| @harness | GH Action + Python scripts | Evaluación automática |
+| @rastreador | `auto-roles.py --role rastreador` | Detectar orphan functions |
+| @redactor | `auto-roles.py --role redactor` | Sugerir nuevos REQ-IDs |
+| @arqueólogo | `auto-roles.py --role arqueologo` | Resumir commits recientes |
+| @protocol-codex | OpenCode Z.AI GLM 5.2 | Implementación |
+| @protocol-claude | Claude Code Z.AI GLM 5.2 | Engineering pesado |
+| @jules | Label `jules` + `@jules-ai` | Issues pequeñas |
+
+### Provider Priority
+
+| Prioridad | Provider | Modelo | Límite |
+|-----------|----------|--------|--------|
+| 🔥 1 | Z.AI (OpenCode) | zai/glm-5.2 | ∞ |
+| 🔥 2 | Z.AI (Claude Code) | glm-5.2 anthropic | ∞ |
+| 3 | MiniMax (OpenCode) | minimax/MiniMax-M2.7 | ∞ |
+| 4 | Gemini | gemini-3.1-pro | ~50/d |
+| 5 | DeepSeek | deepseek-chat | 10K req/d |
+| ⛔ | NVIDIA | devstral-2 | FALLBACK ONLY |
+
+### Xavier — Memoria Central
+
+```
+URL: http://localhost:8006
+Auth: Authorization: Bearer ***
+```
+
+**Paths en Xavier:**
+- `projects/gitcore/srs/mapa-tecnico`
+- `projects/gitcore/sprint/2026-07-09/trace-harness-complete`
+- `projects/gitcore/architecture`
+
+**Ciclo Save/Retrieve (OBLIGATORIO):**
+```
+SAVE → RETRIEVE → VERIFY → REPORT
+```
+
+### Sandbox Rules (Windows)
+
+| Bug | Fix |
+|-----|-----|
+| `$_`, `$?` perdidos en -Command | Backtick escape o Python |
+| `&&` no válido | Usar `;` o scripts Python |
+| cp1252 no imprime emojis | Texto plano en prints |
+| Sandbox solo escribe en ~/clawd/ | Usar exec para paths externos |
+
+### Scripts Creados
+
+| Script | Tamaño | Función |
+|--------|--------|---------|
+| `scripts/mapa-tecnico.py` | 13.7KB | Blueprint scanner (AST + git) |
+| `scripts/enlazar-srs.py` | 12.5KB | SRS hipertextual |
+| `scripts/drift-detector.py` | 14KB | Drift detection + Telegram |
+| `scripts/auto-roles.py` | 10.5KB | Agent roles (rastreador/redactor/arqueólogo) |
+
+### Quick Start
 
 ```bash
-# Core protocol (always)
-cat .gitcore/ARCHITECTURE.md
-cat .gitcore/features.json
-cat .gitcore/planning/PLANNING.md
-cat .gitcore/planning/TASK.md
-
-# Harness context
-cat .gitcore/harness/scan-report.json
-cat .gitcore/harness/README.md
-
-# SRS context (when applicable)
-cat docs/SRS/index.md
-cat docs/SRS/REQUIREMENTS.md
-cat docs/SRS/ARCHITECTURE.md
+python scripts/mapa-tecnico.py          # F1: escanear
+python scripts/enlazar-srs.py           # F2: enlazar SRS
+python scripts/drift-detector.py --offline  # F3: drift local
+python scripts/auto-roles.py --all      # F4: todos los roles
+python .gitcore/harness/orionhealth-scan.py  # Scan original
 ```
 
-## Work Assignment Rules
+### Issues Status
 
-1. Architecture changes go to `@architect`.
-2. Implementation goes to `@protocol-codex` or `@protocol-claude`.
-3. Large context tasks go to `@protocol-gemini`.
-4. **SRS tasks** go to `@harness` (label: `needs-srs`, `drift-detected`).
-5. **Autonomous coding** goes to `@jules` (label: `jules` + comment `@jules-ai`).
-6. Routing metadata is maintained by `@router`.
-
-## SDLC Flow
-
-```
-Issue (needs-srs) -> @harness generates SRS -> @architect approves
-    |
-    v
-Implementation (@protocol-codex) -> Commit with SRS refs
-    |
-    v
-PR -> @harness validates (via orionhealth-scan) -> Merge
-    |
-    v
-Post-merge -> GitHub Action runs scanner -> Updates features.json
-    |
-    v
-If score < 50% -> auto-issue-gaps.py creates issues
-If drift detected -> @jules fixes
-If score >= 90% -> human review hook (#251)
-```
-
-## xavier Integration
-
-GitCore integrates with xavier Memory System via MCP tools.
-
-### Tools Available in xavier
-
-| Tool | Description |
-|------|-------------|
-| `sync_gitcore` | Sync docs from GitCore project |
-| `get_src_context` | Get context for a query from xavier |
-| `search_src_documents` | Search SRC documents by keywords |
-| `get_module_spec` | Get module specification |
-| `list_project_src` | List all SRC documents |
-| `codegraph_explore` | Explore code structure (AST) |
-| `xavier_context_save/restore/search` | Memory operations |
-
-### Sync Commands
-
-```bash
-# Sync SRS to xavier
-python scripts/sync-to-xavier.py sync
-
-# Query xavier
-python scripts/sync-to-xavier.py query --query "authentication"
-
-# Check status
-python scripts/sync-to-xavier.py status
-```
-
-### Context Load Order (with xavier)
-
-```bash
-# Check if xavier is available
-# If yes, load from xavier:
-#   xavier:projects/gitcore/requirements
-#   xavier:projects/gitcore/non-functional
-
-# If not, fall back to local
-cat docs/SRS/REQUIREMENTS.md
-cat docs/SRS/ARCHITECTURE.md
-```
-
-## Cross-Agent Rules (Sandbox)
-
-**All agents MUST read `.cursorrules` -> Sandbox Execution Rules before running PowerShell commands.**
-
-Critical rules:
-1. Use Python scripts for complex commands (pipes + ForEach)
-2. Escape `$_` as `` `$_ ``, `$?` as `` `$? ``, `$LASTEXITCODE` as `` `$LASTEXITCODE ``
-3. Use `;` instead of `&&` in PowerShell
-4. Do NOT use NVIDIA as primary provider (overloaded errors)
-
-See `.gitcore/SHELL-LESSONS.md` for full documentation.
-
----
-
-*Updated: 2026-07-09 - v3.7.1: SRS directory, harness integration, cross-agent rules*
+- ✅ Todos los issues del harness cerrados
+- ✅ Skill trace-harness disponible en `.gitcore/skills/trace-harness/`
+- ✅ Template de adopción multi-proyecto en `TEMPLATE.md`

@@ -1,46 +1,37 @@
-﻿---
-title: "System Architecture"
-type: ARCHITECTURE
-id: arch-system
-created: 2025-12-01
-updated: 2026-07-08
-agent: openclaw
-project: Git-Core-Protocol
-protocol_version: 3.7.0
----
+# GitCore Architecture
 
-# Architecture (GitCore Minimal v3.7.0)
+> **Version:** 3.7.1 | **Commit:** b997f8e
 
-## Critical Decisions
+## Three-Layer Architecture
 
-| # | Category | Decision | Rationale | Never Use |
-|---|----------|----------|-----------|-----------|
-| 1 | Hosting | GitHub Pages | Native git workflow, low cost | Vercel/Netlify/AWS |
-| 2 | Task State | GitHub Issues | Shared external state | TODO/TASK files outside canonical path |
-| 3 | Session State | .gitcore/planning/TASK.md | Local execution trace | Ad-hoc task markdowns |
-| 4 | Planning State | .gitcore/planning/PLANNING.md | Scope source of truth | Scattered planning docs |
-| 5 | Primary Interface | git + gh CLI | Maduros, estandar | CLI propietario (eliminado) |
-| 6 | Memory System | xavier (localhost:8006) | Unico sistema de memoria | xavier (eliminado 2026-04-29) |
+```
+GitCore (Python)
+  scripts/         ← Harness scripts (F0-F4)
+  .gitcore/        ← Config, skill, SRS data
+    harness/       ← Scanner + report
+    skills/        ← trace-harness skill template
+    srs/           ← mapa-tecnico, srs-status, drift-log
 
-## System Components
+Xavier (Rust, port 8006)
+  Memoria persistente
+  MCP tools (27+)
+  Embedding search
 
-1. .gitcore/: protocol state, contracts y planning.
-2. .github/workflows/: automation pipelines.
-3. scripts/: PowerShell y Bash shims.
-4. docs/: documentacion del protocolo.
-5. .github/agents/: definiciones de agentes.
-6. xavier (http://localhost:8006): memoria central.
+GitHub Actions (YAML)
+  Post-merge trigger
+  Cron schedule (6am UTC)
+```
 
-## Data Flow
+## Files
 
-    User --> git/gh CLI
-    AI Agents --> .gitcore/planning + xavier memory
-    xavier --> project context + rules
-    GitHub Workflows --> Issues + PRs
+| File | Size | Purpose |
+|------|------|---------|
+| `.gitcore/srs/mapa-tecnico.json` | — | 161 entries, 100.0% synced |
+| `.gitcore/srs/srs-status.json` | — | SRS state snapshot |
+| `.gitcore/srs/drift-log.json` | — | Drift detector output |
+| `docs/SRS/REQUIREMENTS.md` | 290 lines | 7 REQ-IDs with traceability |
+| `.gitcore/harness/scan-report.json` | — | OrionHealth score |
 
-## Enforcement
+## Agents
 
-1. Architecture overrides ambiguous issue wording.
-2. Every phase maps to tasks in .gitcore/planning/TASK.md.
-3. Completed tasks must carry issue references.
-4. All memory operations through xavier (localhost:8006).
+See [AGENT_INDEX.md](AGENT_INDEX.md) for full agent routing and provider priority.

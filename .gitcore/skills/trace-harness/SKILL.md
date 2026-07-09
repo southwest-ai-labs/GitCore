@@ -1,238 +1,141 @@
----
-name: trace-harness
-description: "Pipeline SRS bidireccional + traceabilidad codigo<->requisitos. Template generico para adopcion en 1..N proyectos SWAL. Conecta Python + Xavier (Rust)."
-metadata:
-  author: swal
-  protocol:
-    version: "3.7.1"
-    updated: "2026-07-09"
-  variables:
-    PROJECT_NAME: "{{PROJECT_NAME}}"
-    PROJECT_PATH: "{{PROJECT_PATH}}"
-    REPO: "{{REPO}}"
-    XAVIER_PORT: "{{XAVIER_PORT}}"
-    XAVIER_TOKEN: "***"
----
+# Trace Harness — SRS Bidireccional + Traceabilidad
 
-# Trace Harness -- SRS Bidireccional + Traceabilidad
-
-> Template generico para traceabilidad codigo<->requisitos en proyectos SWAL.
-> Basado en Cairn, SpecKit, ReqView. Protocol: 3.7.1
-
-**COMO USAR ESTE TEMPLATE:**
-1. Copiar `.gitcore/skills/trace-harness/` al proyecto destino
-2. Reemplazar {{PROJECT_NAME}}, {{PROJECT_PATH}}, {{REPO}} en todo el directorio
-3. Ejecutar primer scan: `python .gitcore/harness/scan.py`
-4. Ver TEMPLATE.md para instrucciones detalladas
+> **Estado:** Pipeline F0-F4 COMPLETO en GitCore (b997f8e)
+> **Repositorio de referencia:** iberi22/GitCore
+> **Skill:** Template genérico para adopción en 1..N proyectos SWAL
+> **Variables:**
+> - `{{PROJECT_NAME}}` — Nombre del proyecto (ej: GitCore)
+> - `{{PROJECT_PATH}}` — Ruta absoluta (ej: E:\scripts-python\GitCore)
+> - `{{REPO}}` — Repo GitHub (ej: iberi22/GitCore)
+> - `{{XAVIER_PORT}}` — Puerto Xavier (default: 8006)
 
 ---
 
-## 1. Stack de Lenguajes
+## Pipeline F0-F4
 
-| Capa | Lenguaje | Rol |
-|------|----------|-----|
-| Xavier | Rust | Servidor pesado: AST, embeddings, memoria, 27+ MCP tools. Puerto {{XAVIER_PORT}}. NO modificar, consumir via API. |
-| Scripts Pipeline | Python | Orquestacion liviana: scan, report, sync, mapa tecnico, drift detection. Unico lenguaje de scripting del harness. |
-| Trigger CI | YAML + bash | GH Action: invoca "python script.py". Cron nocturno: drift detector. |
-| Datos compartidos | JSON | features.json, scan-report.json, mapa-tecnico.json |
+| Fase | Qué hace | Script |
+|------|----------|--------|
+| **F0** Reconciliación | Crear docs/SRS/, REQUIREMENTS.md (7 REQ-IDs), ARCHITECTURE.md, AGENT_INDEX.md, GH Action | Manual |
+| **F1** Mapa Técnico | Escanea scripts/ + workflows/, extrae funciones con AST, cruza con git log | `{{PROJECT_PATH}}/scripts/mapa-tecnico.py` |
+| **F2** SRS Vivo | Cruza mapa-tecnico.json contra REQUIREMENTS.md, agrega enlaces `[ver código]` | `{{PROJECT_PATH}}/scripts/enlazar-srs.py` |
+| **F3** Drift Detector | GH Action schedule, alerta si requisito +3d sin cambios | `{{PROJECT_PATH}}/scripts/drift-detector.py` |
+| **F4** Agent Roles | @rastreador (orphan), @redactor (SRS update), @arqueólogo (commits) | `{{PROJECT_PATH}}/scripts/auto-roles.py` |
 
-**Reglas:**
-- NO usar TypeScript (no hay frontend web)
-- NO usar Rust para scripts del harness (compilar binario cada cambio es overkill)
-- NO usar PowerShell para scripts complejos (sandbox bug con $_, $?, $LASTEXITCODE)
+## Métricas de Referencia (GitCore)
 
----
+| Métrica | Valor |
+|---------|-------|
+| Entries escaneadas | 161 |
+| Synced ratio | 100% |
+| REQ-IDs vinculados | 7/7 |
+| Ghost/Orphan/Drifted | 0/0/0 |
+| Scripts creados | 4 (~50KB) |
 
-## 2. Terminologia (Cairn-style)
+## Stack de Lenguajes
 
-| Termino | Significado |
+```
+Xavier (Rust)       → Servidor: AST, embeddings, MCP, memoria. Puerto {{XAVIER_PORT}}.
+Scripts (Python)    → Orquestación liviana: scanner, SRS, drift, roles.
+GH Actions (YAML)   → Trigger post-merge + cron.
+Datos (JSON)        → features.json, mapa-tecnico.json, srs-status.json.
+```
+
+## Terminología Cairn
+
+| Término | Significado |
 |---------|-------------|
-| Synced | Codigo y documentacion coinciden |
-| Drifted | Docs existen pero codigo cambio sin actualizar SRS |
-| Orphan | Codigo existe pero sin documentacion (sin REQ-ID) |
-| Ghost | Docs existen pero sin implementacion |
-| Blueprint | features.json + ARCHITECTURE.md |
-| Reconcile | Comparar blueprint contra codigo real |
-| Gate | Bloquear/alertar commits que rompen el plan |
-| Query | Agentes consultan estado actual via Xavier |
+| Synced | Código y documentación coinciden |
+| Drifted | Documentación existe pero código cambió |
+| Orphan | Código existe pero sin documentación |
+| Ghost | Documentación existe pero sin implementación |
 
----
-
-## 3. Estructura de Archivos (template)
+## Archivos Canónicos
 
 ```
-{{PROJECT_PATH}}/
-├── .gitcore/
-│   ├── ARCHITECTURE.md          Decisiones canonicas
-│   ├── AGENT_INDEX.md           Routing de agentes
-│   ├── features.json            Features core con score
-│   ├── features.details/        Score por feature
-│   ├── SHELL-LESSONS.md         Sandbox bugs
-│   ├── skills/
-│   │   └── trace-harness/
-│   │       ├── SKILL.md         Este archivo
-│   │       └── TEMPLATE.md      Instrucciones de adopcion
-│   ├── srs/
-│   │   └── mapa-tecnico.json    Mapa FUNC-001 <-> codigo (Fase 1)
-│   ├── planning/
-│   │   ├── PLANNING.md
-│   │   └── TASK.md
-│   └── harness/
-│       ├── scan.py              Scanner principal
-│       ├── scan-report.json     Ultimo resultado
-│       └── README.md            Documentacion
+.gitcore/
+  srs/mapa-tecnico.json
+  srs/srs-status.json
+  srs/drift-log.json
+  skills/trace-harness/SKILL.md
+  skills/trace-harness/TEMPLATE.md
+  harness/orionhealth-scan.py
 
-    docs/SRS/
-    ├── index.md
-    ├── REQUIREMENTS.md           REQ-001 a REQ-00N
-    └── ARCHITECTURE.md           ARQ <-> REQ
+docs/SRS/
+  index.md
+  REQUIREMENTS.md
+  ARCHITECTURE.md
 
-    .github/workflows/harness-scan.yml
-
-    scripts/
-    ├── sync-to-xavier.py         Cliente -> Xavier API (Rust)
-    ├── auto-issue-gaps.py        Issues para features < 50%
-    ├── mapa-tecnico.py           (F1) AST + Git -> IDs
-    └── drift-detector.py         (F3) Cron nocturno
+scripts/
+  mapa-tecnico.py
+  enlazar-srs.py
+  drift-detector.py
+  auto-roles.py
 ```
 
----
+## GH Action (harness-scan.yml)
 
-## 4. Pipeline Completo (Fase 0 a 4)
+```yaml
+# Pipeline completo:
+# 1. orionhealth-scan.py
+# 2. mapa-tecnico.py
+# 3. enlazar-srs.py
+# 4. drift-detector.py (solo schedule + dispatch)
+# 5. auto-issue-gaps.py (solo post-merge)
+```
 
-### Fase 0: Reconciliacion
+## Agent Routing
 
-**Entregables:**
-- docs/SRS/index.md, REQUIREMENTS.md (con REQ-IDs), ARCHITECTURE.md
-- .github/workflows/harness-scan.yml
-- .gitcore/AGENT_INDEX.md actualizado
-- Stubs deprecated eliminados
+| Agente | Método | Uso |
+|--------|--------|-----|
+| @harness | GH Action + Python | Evaluación automática |
+| @rastreador | `auto-roles.py --role rastreador` | Detectar orphan |
+| @redactor | `auto-roles.py --role redactor` | Sugerir REQ-IDs |
+| @arqueólogo | `auto-roles.py --role arqueologo` | Resumir commits |
+| @jules | Label `jules` + `@jules-ai` | Issues pequeñas |
 
-### Fase 1: Mapa Tecnico
-
-**Script:** scripts/mapa-tecnico.py
-
-Escanea scripts/, harness/, workflows/, extrae funciones/clases con ast, cruza con git log.
-Genera .gitcore/srs/mapa-tecnico.json con entries:
-  {id: FUNC-001, type: function, file: path, line: N,
-   req_ids: [REQ-N], commits: [hash...], status: synced|drifted|orphan}
-
-### Fase 2: SRS Vivo
-
-Toma SRS + mapa-tecnico.json, verifica rutas en disco, agrega enlaces hipertextuales,
-marca estado synced/drifted/orphan por REQ-ID.
-
-### Fase 3: Drift Detector
-
-Script drift-detector.py. Corre via GH Action schedule (0 6 * * *).
-Compara mapa-tecnico.json actual vs Xavier.
-Si requisito lleva +3 dias sin cambios pese a codigo cambiado -> alerta Telegram.
-
-### Fase 4: Agent Roles (opcional)
-
-| Agente | Rol | Label |
-|--------|-----|-------|
-| @rastreador | Detecta funciones huerfanas | needs-trace |
-| @redactor | PR de actualizacion SRS | needs-srs-update |
-| @arqueologo | Resume commits recientes | needs-summary |
-
----
-
-## 5. Agentes y Routing
-
-| Agente | Metodo | Cuando |
-|--------|--------|--------|
-| @harness | python .gitcore/harness/scan.py | Evaluacion automatica |
-| @protocol-codex | opencode run --model zai/glm-5.2 "tarea" | Implementacion |
-| @protocol-claude | claude -p "tarea" | Engineering pesado |
-| @jules | Label jules + @jules-ai | Issues pequenas |
-| @architect | Label architecture | Decisiones arq. |
-
-Provider Priority:
-  #1 Z.AI GLM 5.2 (OpenCode/Claude Code) Ilimitado
-  #3 MiniMax M2.7                           Ilimitado backup
-  #4 Google Gemini 3.1 Pro                   ~50 req/d
-  #5 DeepSeek chat                           10K req/d
-  #6 NVIDIA devstral-2                       FALLBACK ONLY
-
-Cross-agent: Leer .cursorrules -> Sandbox Rules antes de PowerShell.
-
----
-
-## 6. Flujo SDLC
-
-1. Issue (needs-srs) -> @harness genera SRS + REQ-ID
-2. @architect aprueba
-3. @protocol-codex implementa con SRS ref en commit
-4. PR -> @harness valida (scan)
-5. Merge -> GH Action: scan + auto-issue-gaps
-   - Score < 50%: auto-issue-gaps.py
-   - Drift: @jules
-   - Score >= 90%: Human review
-6. Xavier sync
-
----
-
-## 7. Xavier API (Rust) -- Consumo Python
-
-Endpoint: http://localhost:{{XAVIER_PORT}} (default 8006)
-Auth: Authorization: Bearer {{XAVIER_TOKEN}} (NO X-xavier-Token)
+## Xavier API (consume desde Python)
 
 ```python
-import requests
-# Guardar
-requests.post(f"http://localhost:{port}/memory/add",
-    headers={"Authorization": token},
-    json={"path": f"projects/{{PROJECT_NAME}}/srs/mapa-tecnico",
-          "content": {"features": 5, "score": 35.9}})
-# Buscar
-requests.post(f"http://localhost:{port}/memory/search",
-    headers={"Authorization": token},
-    json={"query": "{{PROJECT_NAME}} requirements", "limit": 5})
+import urllib.request, json
+TOKEN = "8ae8b432..."
+URL = "http://localhost:{{XAVIER_PORT}}"
+
+# Guardar memoria
+data = json.dumps({"path": "projects/{{PROJECT_NAME}}/srs/status",
+      "content": "..."}).encode()
+urllib.request.Request(f"{URL}/memory/add", data=data,
+    headers={"Authorization": f"Bearer {TOKEN}"}, method="POST")
+
+# Buscar memoria
+urllib.request.Request(f"{URL}/memory/search",
+    data=json.dumps({"query": "{{PROJECT_NAME}} srs"}).encode(),
+    headers={...}, method="POST")
 ```
 
-MCP tools: sync_gitcore, codegraph_explore, xavier_context_save/restore/search,
-get_src_context, search_src_documents, get_module_spec, list_project_src
+## Ciclo Save/Retrieve Xavier (OBLIGATORIO)
 
----
-
-## 8. Sandbox Rules
-
-BUG: $_, $?, $LASTEXITCODE se pierden en PowerShell -Command.
-Fix: Backtick escape (`$_) o Python para pipes.
-
-PowerShell: usar ; no &&. Where-Object: escapar $_.
-Pipes + ForEach -> Python.
-
-Documentado en: .cursorrules, SHELL-LESSONS.md
-
----
-
-## 9. Quick Start
-
-```bash
-cd {{PROJECT_PATH}}
-cat .gitcore/features.json
-cat .gitcore/harness/scan-report.json
-python .gitcore/harness/scan.py
-python scripts/mapa-tecnico.py
-python scripts/sync-to-xavier.py sync
-gh issue list --state open
-git log --oneline -10
+```
+SAVE → RETRIEVE → VERIFY → REPORT
 ```
 
+## Validación vs Industria
+
+| Nosotros | Cairn | SpecKit | ReqView |
+|----------|-------|---------|---------|
+| mapa-tecnico.json | blueprint | spec.md | .reqw JSON |
+| enlazar-srs.py | scan gate | /analyze | Trace matrix |
+| drift-detector.py | pre-commit hook | — | — |
+| synced/drifted/orphan | synced/ghost/orphan | tasks | linked/unlinked |
+
+## Errores Conocidos
+
+| Error | Causa | Solución |
+|-------|-------|----------|
+| cp1252 emojis en prints | Windows console | Texto plano |
+| PowerShell `$_` bug | Sandbox interpreta `$` | Python |
+| Sandbox solo ~/clawd/ | Policy | exec(path) |
+| Xavier embedding unhealthy | Service partial | Endpoint funcional |
+
 ---
 
-## 10. Error Handling
-
-| Error | Causa | Accion |
-|-------|-------|--------|
-| Xavier 401 | Token invalido | .env o Credential Manager |
-| embedding unhealthy | Service down | curl /health |
-| GH Action fail | Paths incorrectos | Revisar YAML |
-| scan-report.json empty | Scanner no ejecutado | python scan.py |
-| PowerShell $_ bug | Sandbox interpreta $ | Usar Python |
-
----
-
-*Trace Harness v3.7.1 | Template generico SWAL | 2026-07-09*
+*Trace Harness v3.7.1 | Template genérico SWAL | 2026-07-09*

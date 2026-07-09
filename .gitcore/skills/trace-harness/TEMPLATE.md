@@ -1,92 +1,84 @@
-# Trace Harness -- Template de Adopcion
+# Template de Adopción — Trace Harness
 
-> Instrucciones para adoptar el pipeline de traceabilidad SRS en un proyecto SWAL nuevo.
+> Usa este template para adoptar el trace-harness en cualquier proyecto SWAL.
 
-## Variables a Reemplazar
+## Variables de Reemplazo
 
-| Variable | Descripcion | Ejemplo |
-|----------|-------------|---------|
-| {{PROJECT_NAME}} | Nombre del proyecto | MiProyecto |
-| {{PROJECT_PATH}} | Ruta absoluta local | E:\\scripts-python\\MiProyecto |
-| {{REPO}} | Repo en GitHub | iberi22/mi-proyecto |
-| {{XAVIER_PORT}} | Puerto de Xavier | 8006 |
-| {{XAVIER_TOKEN}} | Token de Xavier | Desde .env |
+| Variable | Ejemplo | Descripción |
+|----------|---------|-------------|
+| `{{PROJECT_NAME}}` | `GitCore` | Nombre del proyecto |
+| `{{PROJECT_PATH}}` | `E:\scripts-python\GitCore` | Ruta absoluta |
+| `{{REPO}}` | `iberi22/GitCore` | Repo GitHub |
+| `{{XAVIER_PORT}}` | `8006` | Puerto Xavier |
 
-## Pasos de Adopcion
+## Pipeline de Adopción
 
-### 1. Copiar template
-
-```bash
-cp -r .gitcore/skills/trace-harness/ {{PROJECT_PATH}}/.gitcore/skills/trace-harness/
-```
-
-### 2. Reemplazar variables
-
-En todo `.gitcore/skills/trace-harness/`, reemplazar los {{VARIABLES}}.
+### Paso 1: Copiar estructura
 
 ```bash
-python -c "
-import os
-for root, dirs, files in os.walk('.gitcore/skills/trace-harness'):
-    for f in files:
-        path = os.path.join(root, f)
-        content = open(path).read()
-        content = content.replace('{{PROJECT_NAME}}', 'MiProyecto')
-        content = content.replace('{{PROJECT_PATH}}', 'E:\\scripts-python\\MiProyecto')
-        content = content.replace('{{REPO}}', 'iberi22/mi-proyecto')
-        open(path, 'w').write(content)
-"
+cp -r .gitcore/skills/trace-harness/ .gitcore/skills/{{PROJECT_NAME}}-harness/
+# Editar variables en SKILL.md
 ```
 
-### 3. Crear estructura SRS (Fase 0)
+### Paso 2: Copiar scripts
 
 ```bash
-mkdir -p docs/SRS
-# Crear REQUIREMENTS.md con IEEE 830 reducido
-# Copiar features.json desde GitCore, editar para el proyecto
+cp scripts/mapa-tecnico.py scripts/enlazar-srs.py scripts/drift-detector.py scripts/auto-roles.py /nuevo/proyecto/scripts/
 ```
 
-### 4. Configurar .env
+### Paso 3: Crear SRS
+
+Crear `docs/SRS/REQUIREMENTS.md` con los requisitos del proyecto (mínimo 1, ideal 3-7).
+
+### Paso 4: Configurar GH Action
+
+```yaml
+# .github/workflows/harness-scan.yml
+name: Harness Scan
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 6 * * *"
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/mapa-tecnico.py
+      - run: python scripts/enlazar-srs.py
+```
+
+### Paso 5: Verificar
 
 ```bash
-echo XAVIER_TOKEN=*** > .env
-echo XAVIER_PORT=8006 >> .env
+python scripts/mapa-tecnico.py
+python scripts/enlazar-srs.py
+python scripts/drift-detector.py --offline
+python scripts/auto-roles.py --all
+python .gitcore/harness/orionhealth-scan.py
 ```
 
-### 5. Primer scan
+## Métricas Esperadas
 
-```bash
-python .gitcore/harness/scan.py
-```
+| Métrica | Baseline | Target |
+|---------|----------|--------|
+| Entries escaneadas | Depende del proyecto | — |
+| Synced ratio | 80%+ | 100% |
+| GH Action funcional | Sí | Sí |
+| Xavier sync | Sí | Sí |
 
-### 6. GH Action (opcional)
+## Referencia: Pipeline GitCore (iberi22/GitCore, b997f8e)
 
-Copiar `.github/workflows/harness-scan.yml` desde GitCore, reemplazar paths.
+- 161 entries escaneadas
+- 7/7 REQ-IDs vinculados
+- 100% synced ratio
+- 4 scripts de harness
+- GH Action post-merge + cron diario
 
-### 7. Verificar Xavier
+---
 
-```bash
-curl -s http://localhost:8006/health
-```
-
-## Multi-Proyecto
-
-Para adoptar en N proyectos:
-
-```bash
-PROYECTOS=("Gestalt" "ManteniApp" "WorldExams")
-for proyecto in "${PROYECTOS[@]}"; do
-    cp -r .gitcore/skills/trace-harness/ /ruta/$proyecto/.gitcore/skills/trace-harness/
-    python scripts/adoptar-harness.py --proyecto "$proyecto" --ruta "/ruta/$proyecto"
-done
-```
-
-## Verificacion
-
-```bash
-echo "SKILL: $(test -f .gitcore/skills/trace-harness/SKILL.md && echo OK || echo FALTA)"
-echo "SRS: $(test -d docs/SRS && echo OK || echo FALTA)"
-echo "features: $(test -f .gitcore/features.json && echo OK || echo FALTA)"
-echo "scan: $(test -f .gitcore/harness/scan.py && echo OK || echo FALTA)"
-echo "Xavier: $(curl -s -o /dev/null -w '%{http_code}' http://localhost:8006/health)"
-```
+*Trace Harness Template v3.7.1 | 2026-07-09*

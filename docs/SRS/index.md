@@ -1,35 +1,28 @@
-# SRS - Software Requirements Specification
+# GitCore Software Requirements Specification (SRS)
 
-**Project:** GitCore Protocol
-**Version:** 3.7.1
-**Status:** Inline + xavier memory
+> **Version:** 3.7.1 | **Commit:** b997f8e | **Updated:** 2026-07-09
 
-This directory contains the Software Requirements Specification for GitCore.
-Detailed requirement traces, non-functional constraints, and interface specs
-are stored in xavier as structured memory.
+## Estado Actual
 
-## xavier Structure
+| Métrica | Valor |
+|---------|-------|
+| Requisitos totales | 7 |
+| Synced (OK) | 7 |
+| Ghost | 0 |
+| Synced ratio | 100.0% |
+| Entries escaneadas | 161 |
 
-| Path | Content |
-|------|---------|
-| projects/gitcore/requirements | Functional requirements |
-| projects/gitcore/non-functional | Non-functional requirements |
-| projects/gitcore/interfaces | System interfaces |
-| projects/gitcore/glossary | Glossary of terms |
+## Documents
 
-## Local Files
+- [REQUIREMENTS.md](REQUIREMENTS.md) — 7 requisitos con traceabilidad mapa-tecnico.py, enlazar-srs.py
+- [ARCHITECTURE.md](ARCHITECTURE.md) — Mapeo arquitectónico
 
-| File | Purpose |
-|------|--------|
-| index.md | This file — SRS index |
-| REQUIREMENTS.md | Functional requirements with IDs and traceability |
-| ARCHITECTURE.md | Architecture decisions mapped to requirements |
+## Pipeline
 
-## Query from xavier
-
-```bash
-curl -X POST http://localhost:8006/memory/search \
-  -H "Authorization: Bearer ***" \
-  -H "Content-Type: application/json" \
-  -d '{"query":"gitcore requirements"}'
-```
+| Fase | Script | Estado |
+|------|--------|--------|
+| F0 Reconciliación | — | ✅ docs/SRS, GH Action, AGENT_INDEX v3.7.1 |
+| F1 Mapa Técnico | `scripts/mapa-tecnico.py` | ✅ 161 entries, AST + git log |
+| F2 SRS Vivo | `scripts/enlazar-srs.py` | ✅ Enlaces hipertextuales REQ-ID ↔ código |
+| F3 Drift Detector | `scripts/drift-detector.py` | ✅ GH Action schedule + Telegram |
+| F4 Agent Roles | `scripts/auto-roles.py` | ✅ @rastreador, @redactor, @arqueólogo |

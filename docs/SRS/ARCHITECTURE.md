@@ -1,32 +1,49 @@
-# Architecture Requirements — GitCore Protocol v3.7.1
+# GitCore Architecture — Trace Harness Integration
 
-> Mapa de decisiones arquitectonicas a requisitos SRS.
+> **Version:** 3.7.1 | **Commit:** b997f8e
 
-## Mapa ARQ ↔ REQ
+## Stack
 
-| Decision | Requisito | Archivos | Estado |
-|----------|-----------|----------|--------|
-| Hosting: GitHub Pages | REQ-001 | .gitcore/ARCHITECTURE.md | ✅ |
-| Task State: GitHub Issues | REQ-003 | gh CLI | ✅ |
-| Session State: TASK.md | REQ-002 | .gitcore/planning/TASK.md | ✅ |
-| Planning State: PLANNING.md | REQ-002 | .gitcore/planning/PLANNING.md | ✅ |
-| Primary Interface: git+gh | REQ-003 | — | ✅ |
-| Memory: Xavier | REQ-005 | scripts/sync-to-xavier.py | ⚠️ drifted |
-| CI/CD minimo | REQ-004 | .github/workflows/ | ⚠️ drifted |
-| Harness evaluacion | REQ-006 | .gitcore/harness/ | ✅ |
-| Cross-agent rules | REQ-007 | .cursorrules | ✅ |
+```
+┌─────────────┐     ┌──────────────────┐     ┌──────────────┐
+│  GitCore    │────▶│  Trace Harness   │────▶│  Xavier      │
+│  (Python)   │     │  (Python scripts) │     │  (Rust/MCP)  │
+│  scripts/   │     │  F0-F4 pipeline  │     │  port 8006   │
+│  .gitcore/  │     │  GH Action cron  │     │  memoria     │
+└─────────────┘     └──────────────────┘     └──────────────┘
+```
 
-## Restricciones Arquitectonicas (No-Funcionales)
+## Language Roles
 
-| ID | Restriccion | Afecta |
-|----|------------|--------|
-| NF-001 | Sin CLI propietario | REQ-003 |
-| NF-002 | PowerShell scripts escapados para sandbox | REQ-007 |
-| NF-003 | Todos los agentes leen .cursorrules antes de ejecutar | REQ-007 |
-| NF-004 | Memoria solo via Xavier (8006) | REQ-005 |
+| Layer | Lenguaje | Rol |
+|-------|----------|-----|
+| Memoria | Rust | Xavier server, AST, embeddings, MCP |
+| Harness | Python | Scanner, SRS, drift detector, roles |
+| CI/CD | YAML + bash | GH Action triggers |
+| Datos | JSON | features.json, mapa-tecnico.json |
 
-## Trazabilidad Hipertextual
+## Archivos Canónicos
 
-- [ARCHITECTURE.md](.gitcore/ARCHITECTURE.md) — decisiones canonicas
-- [features.json](.gitcore/features.json) — estado actual
-- [Xavier docs](http://localhost:8006) — memoria central
+```
+.gitcore/
+  srs/mapa-tecnico.json      (161 entries, 100% synced)
+  srs/srs-status.json        (7/7 reqs synced)
+  srs/drift-log.json         (drift detector output)
+  harness/orionhealth-scan.py
+  skills/trace-harness/       (template generico)
+
+docs/SRS/
+  index.md                    (este)
+  REQUIREMENTS.md             (7 REQ-IDs)
+  ARCHITECTURE.md             (mapeo ARQ<->REQ)
+```
+
+## Mapeo ARQ ↔ REQ
+
+| Componente | REQ-ID | Descripción |
+|------------|--------|-------------|
+| SRS Documentation | REQ-001 a REQ-007 | 7 requisitos IEEE 830 |
+| mapa-tecnico.py | REQ-001, REQ-003 | Blueprint scanner |
+| enlazar-srs.py | REQ-002, REQ-005 | SRS enlazado |
+| drift-detector.py | REQ-004 | Drift detection |
+| auto-roles.py | REQ-006, REQ-007 | Agent roles |
