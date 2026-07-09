@@ -107,8 +107,7 @@ try {
 
 # Filter out already assigned to SWAL agents
 $Candidates = @()
-foreach ($Issue in $AllIssues) {
-    $AssignedAgents = $Issue.labels.name | Where-Object { $_ -in @("jules","opencode","gemini","claude","needs-human") }
+foreach ($Issue in $AllIssues) { $AssignedAgents = $Issue.labels.name | Where-Object {`$$_-in @("jules","opencode","gemini","claude","needs-human") }
     if (-not $AssignedAgents) {
         $Candidates += $Issue
     }

@@ -127,9 +127,7 @@ try {
         Write-Host "    ${Cyan}Output:${Reset}"
         Write-Host "    $cleanOutput"
     }
-} catch {
-    Test-Assert $false "Script runs without errors" $_.Exception.Message
-}
+} catch { Test-Assert $false "Script runs without errors"`$$_.Exception.Message }
 
 # ═══════════════════════════════════════════════════════════════════
 # TEST 4: Workflow Syntax Validation

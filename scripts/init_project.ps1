@@ -37,9 +37,7 @@ function Invoke-OrganizeFiles {
         if ($_.Name -notin $keepInRoot) {
             Move-Item $_.FullName -Destination "docs/archive/" -Force -ErrorAction SilentlyContinue
             Write-Host "  → $($_.Name) moved to docs/archive/" -ForegroundColor Cyan
-        } else {
-            Write-Host "  ✓ Keeping $($_.Name) in root" -ForegroundColor Green
-        }
+        } else { Write-Host "  ✓ Keeping $(`$$_.Name) in root" -ForegroundColor Green }
     }
 
     # Move test files
@@ -95,7 +93,7 @@ Write-Host "✓ GitHub CLI installed" -ForegroundColor Green
 
 # Check if gh is authenticated
 $authStatus = gh auth status 2>&1
-if ($LASTEXITCODE -ne 0) {
+if (`$LASTEXITCODE -ne 0) {
     Write-Host "❌ Error: Not authenticated with GitHub CLI." -ForegroundColor Red
     Write-Host "  Run: gh auth login" -ForegroundColor Yellow
     exit 1
@@ -140,7 +138,7 @@ if (Test-Path ".git") {
 
     # Check if remote already exists
     $remoteUrl = git remote get-url origin 2>$null
-    if ($LASTEXITCODE -eq 0) {
+    if (`$LASTEXITCODE -eq 0) {
         Write-Host "✓ Remote 'origin' already configured" -ForegroundColor Green
         Write-Host "  $remoteUrl" -ForegroundColor Cyan
         $SKIP_REPO_CREATE = $true

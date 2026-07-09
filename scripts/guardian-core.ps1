@@ -88,12 +88,12 @@ if ($Labels -contains "high-stakes") {
 }
 
 # --- 3. Check CI Status ---
-$FailedChecks = $CheckData | Where-Object { $_.state -ne "SUCCESS" -and $_.state -ne "SKIPPED" -and $_.conclusion -ne "SUCCESS" }
+$FailedChecks = $CheckData | Where-Object { `$$_.state -ne "SUCCESS" -and $_.state -ne "SKIPPED" -and $_.conclusion -ne "SUCCESS" }
 $AllCiPassed = ($FailedChecks.Count -eq 0)
 
 # --- 4. Check Reviews ---
-$Approvals = ($PrData.reviews | Where-Object { $_.state -eq "APPROVED" }).Count
-$ChangesRequested = ($PrData.reviews | Where-Object { $_.state -eq "CHANGES_REQUESTED" }).Count
+$Approvals = ($PrData.reviews | Where-Object { `$$_.state -eq "APPROVED" }).Count
+$ChangesRequested = ($PrData.reviews | Where-Object { `$$_.state -eq "CHANGES_REQUESTED" }).Count
 $ReviewOk = ($Approvals -gt 0 -and $ChangesRequested -eq 0)
 
 # --- 5. Semantic Risk Analysis (Shadow Mode) ---

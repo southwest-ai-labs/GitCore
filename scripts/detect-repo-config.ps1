@@ -36,7 +36,7 @@ try {
     $ErrorActionPreference = 'SilentlyContinue'
     $warningPreference = 'SilentlyContinue'
 
-    $repoInfo = gh repo view $Repository --json visibility,isPrivate,name,owner 2>&1 | Where-Object { $_ -is [string] -and $_ -notmatch "GH_TOKEN" } | ConvertFrom-Json
+    $repoInfo = gh repo view $Repository --json visibility,isPrivate,name,owner 2>&1 | Where-Object { `$$_-is [string] -and $_ -notmatch "GH_TOKEN" } | ConvertFrom-Json
 
     if (-not $repoInfo) {
         throw "No repository information returned"
@@ -48,8 +48,7 @@ try {
     Write-Host "📊 Repository: ${Cyan}$Repository${Reset}"
     Write-Host "🔒 Visibility: ${Cyan}$visibility${Reset}"
 
-} catch {
-    Write-Host "${Red}❌ Error detecting repository visibility: $_${Reset}"
+} catch { Write-Host "${Red}❌ Error detecting repository visibility:`$$_${Reset }"
     Write-Host "${Yellow}⚠️  Defaulting to PRIVATE (conservative mode)${Reset}"
     $isPublic = $false
     $visibility = "PRIVATE"
