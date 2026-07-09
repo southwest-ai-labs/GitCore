@@ -1,50 +1,35 @@
-# PLANNING.md
+# PLAN: GitCore Protocol v3.7.0
 
-Gestión de Planificación: Git-Core Protocol
-Última actualización: 2026-03-03
+Last updated: 2026-07-08
 
-## Visión y Alcance
+## Vision
+GitCore = lightweight protocol harness. No CLI. No SRC. Pure git+gh + xavier memory.
+OrionHealth Harness = goal-driven implementation pipeline for all SWAL projects.
 
-Objetivo: simplificar el protocolo y operar GitCore con menor fricción, máxima trazabilidad y uso inteligente de servicios/herramientas.
+## Constraints
+1. Long-term state: GitHub Issues.
+2. Session state: `.gitcore/planning/PLANNING.md` and `.gitcore/planning/TASK.md`.
+3. Primary interface: `git` + `gh` CLI. NOT `gc`.
+4. Memory: xavier (localhost:8006). NOT Cortex.
+5. Sandbox: Python scripts for complex logic. Escaped `$` in PowerShell -Command.
 
-## Restricciones y Decisiones
+## Active Phase
+| Phase | Name | Objective | State |
+|-------|------|-----------|-------|
+| F1 | v3.7.0 Refactor | Remove gc CLI, Cortex, legacy docs | ✅ COMPLETE |
+| F2 | Sandbox Rules | Cross-agent PowerShell execution rules | ✅ COMPLETE |
+| F3 | **OrionHealth Harness** | Goal-driven implementation pipeline | 🔵 IN PROGRESS |
+| F4 | Multi-project template | .gitcore/harness/ as reusable template | ⏳ PENDING |
 
-1. Estado de largo plazo: GitHub Issues.
-2. Estado de planificación/sesión: `.gitcore/planning/PLANNING.md` y `.gitcore/planning/TASK.md`.
-3. Interfaz primaria para agentes: `gc` CLI.
-4. Scripts PowerShell/Bash: compatibilidad (shim), no interfaz principal.
-5. Arquitectura manda sobre ambigüedad de issues.
+## Success Criteria (F3)
+1. .gitcore/harness/ directory with scanner script
+2. features.details/<feature>.json for each feature
+3. Scores match actual repo state (5 features)
+4. Jules auto-creates issues for gaps
+5. Human review hook for CEO feedback
 
-## Servicios y Herramientas
-
-| Capa | Herramienta | Uso |
-|------|-------------|-----|
-| Protocolo | `gc` | Health check, contexto, reportes, issue/pr/task |
-| Integración GitHub | `gh` | Operaciones directas de issues/PR/workflows |
-| Control de versión | `git` | Branching, commits, historial |
-| Compatibilidad | `scripts/*` | Wrappers y migraciones |
-
-## Fases
-
-| Fase | Nombre | Objetivo | Estado |
-|------|--------|----------|--------|
-| F1 | Núcleo Minimalista | Reducir contradicciones y tamaño de reglas | En progreso |
-| F2 | Contrato Planning/Task | Institucionalizar PLANNING y TASK en `.gitcore/planning/` | En progreso |
-| F3 | Skill Multi-Agente | Encapsular instalación, uso y directrices del protocolo | Pendiente |
-| F4 | Reducción de Complejidad Operativa | Afinar workflows y controles automáticos | Pendiente |
-
-## Criterios de Éxito
-
-1. Reglas de protocolo coherentes y sin contradicciones.
-2. `TASK.md` actualizado con referencias a issue + commit.
-3. `git + gh` operativo y utilizado por defecto.
-4. Skill reutilizable y validada para agentes.
-
-## Riesgos y Mitigación
-
-| Riesgo | Mitigación |
-|--------|------------|
-| Saturación de workflows | Mover flujos secundarios a `workflow_dispatch` |
-| Inconsistencia documental | Validaciones de consistencia en CI |
-| Drift entre planes y ejecución | Actualización obligatoria de `TASK.md` por hito |
-
+## Risks
+| Risk | Mitigation |
+|------|-----------|
+| Jules reintroduces deleted files | Always PR from latest main |
+| PowerShell sandbox bugs | Python scripts for complex logic |
