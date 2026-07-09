@@ -11,7 +11,9 @@
     "synced": 122,
     "drifted": 10,
     "orphan": 0,
-    "synced_pct": 92.4
+    "synced_pct": 92.4,
+    "assigned_req_ids": 55,
+    "unassigned": 77
   },
   "entries": [
     {
@@ -25,7 +27,10 @@
         "c3fdf83"
       ],
       "status": "synced",
-      "last_modified": "2026-07-09 04:01:07 +0000"
+      "last_modified": "2026-07-09 04:01:07 +0000",
+      "req_ids": [
+        "REQ-006"
+      ]
     },
     {
       "id": "FUNC-002",
@@ -39,7 +44,10 @@
         "316131e"
       ],
       "status": "synced",
-      "last_modified": "2026-05-26 10:54:35 -0500"
+      "last_modified": "2026-05-26 10:54:35 -0500",
+      "req_ids": [
+        "REQ-003"
+      ]
     },
     {
       "id": "FUNC-003",
@@ -53,7 +61,10 @@
         "316131e"
       ],
       "status": "synced",
-      "last_modified": "2026-05-26 10:54:35 -0500"
+      "last_modified": "2026-05-26 10:54:35 -0500",
+      "req_ids": [
+        "REQ-003"
+      ]
     },
     {
       "id": "FUNC-004",
@@ -67,7 +78,10 @@
         "316131e"
       ],
       "status": "synced",
-      "last_modified": "2026-05-26 12:17:19 -0500"
+      "last_modified": "2026-05-26 12:17:19 -0500",
+      "req_ids": [
+        "REQ-003"
+      ]
     },
     {
       "id": "FUNC-005",
@@ -81,7 +95,10 @@
         "316131e"
       ],
       "status": "synced",
-      "last_modified": "2026-05-26 12:17:19 -0500"
+      "last_modified": "2026-05-26 12:17:19 -0500",
+      "req_ids": [
+        "REQ-003"
+      ]
     },
     {
       "id": "FUNC-006",
@@ -95,7 +112,10 @@
         "316131e"
       ],
       "status": "synced",
-      "last_modified": "2026-05-26 12:17:19 -0500"
+      "last_modified": "2026-05-26 12:17:19 -0500",
+      "req_ids": [
+        "REQ-003"
+      ]
     },
     {
       "id": "FUNC-007",
@@ -279,7 +299,10 @@
         "fe49664"
       ],
       "status": "synced",
-      "last_modified": "2026-07-09 04:01:07 +0000"
+      "last_modified": "2026-07-09 04:01:07 +0000",
+      "req_ids": [
+        "REQ-004"
+      ]
     },
     {
       "id": "SCRIPT-001",
@@ -377,7 +400,10 @@
         "df2f44d"
       ],
       "status": "synced",
-      "last_modified": "2026-07-09 03:41:40 +0000"
+      "last_modified": "2026-07-09 03:41:40 +0000",
+      "req_ids": [
+        "REQ-003"
+      ]
     },
     {
       "id": "FUNC-022",
@@ -391,7 +417,10 @@
         "df2f44d"
       ],
       "status": "synced",
-      "last_modified": "2026-07-09 03:41:40 +0000"
+      "last_modified": "2026-07-09 03:41:40 +0000",
+      "req_ids": [
+        "REQ-003"
+      ]
     },
     {
       "id": "FUNC-023",
@@ -405,7 +434,10 @@
         "df2f44d"
       ],
       "status": "synced",
-      "last_modified": "2026-07-09 03:41:40 +0000"
+      "last_modified": "2026-07-09 03:41:40 +0000",
+      "req_ids": [
+        "REQ-003"
+      ]
     },
     {
       "id": "FUNC-024",
@@ -419,7 +451,10 @@
         "df2f44d"
       ],
       "status": "synced",
-      "last_modified": "2026-07-09 03:41:40 +0000"
+      "last_modified": "2026-07-09 03:41:40 +0000",
+      "req_ids": [
+        "REQ-003"
+      ]
     },
     {
       "id": "SCRIPT-007",
@@ -709,7 +744,10 @@
       "line": 55,
       "commits": [],
       "status": "drifted",
-      "last_modified": ""
+      "last_modified": "",
+      "req_ids": [
+        "REQ-006"
+      ]
     },
     {
       "id": "FUNC-045",
@@ -719,7 +757,10 @@
       "line": 61,
       "commits": [],
       "status": "drifted",
-      "last_modified": ""
+      "last_modified": "",
+      "req_ids": [
+        "REQ-006"
+      ]
     },
     {
       "id": "FUNC-046",
@@ -729,7 +770,10 @@
       "line": 94,
       "commits": [],
       "status": "drifted",
-      "last_modified": ""
+      "last_modified": "",
+      "req_ids": [
+        "REQ-006"
+      ]
     },
     {
       "id": "FUNC-047",
@@ -739,7 +783,10 @@
       "line": 108,
       "commits": [],
       "status": "drifted",
-      "last_modified": ""
+      "last_modified": "",
+      "req_ids": [
+        "REQ-006"
+      ]
     },
     {
       "id": "FUNC-048",
@@ -749,7 +796,10 @@
       "line": 118,
       "commits": [],
       "status": "drifted",
-      "last_modified": ""
+      "last_modified": "",
+      "req_ids": [
+        "REQ-006"
+      ]
     },
     {
       "id": "FUNC-049",
@@ -759,7 +809,10 @@
       "line": 133,
       "commits": [],
       "status": "drifted",
-      "last_modified": ""
+      "last_modified": "",
+      "req_ids": [
+        "REQ-006"
+      ]
     },
     {
       "id": "FUNC-050",
@@ -769,7 +822,10 @@
       "line": 171,
       "commits": [],
       "status": "drifted",
-      "last_modified": ""
+      "last_modified": "",
+      "req_ids": [
+        "REQ-006"
+      ]
     },
     {
       "id": "FUNC-051",
@@ -779,7 +835,10 @@
       "line": 199,
       "commits": [],
       "status": "drifted",
-      "last_modified": ""
+      "last_modified": "",
+      "req_ids": [
+        "REQ-006"
+      ]
     },
     {
       "id": "FUNC-052",
@@ -789,7 +848,10 @@
       "line": 227,
       "commits": [],
       "status": "drifted",
-      "last_modified": ""
+      "last_modified": "",
+      "req_ids": [
+        "REQ-006"
+      ]
     },
     {
       "id": "FUNC-053",
@@ -799,7 +861,10 @@
       "line": 249,
       "commits": [],
       "status": "drifted",
-      "last_modified": ""
+      "last_modified": "",
+      "req_ids": [
+        "REQ-006"
+      ]
     },
     {
       "id": "SCRIPT-008",
@@ -1232,7 +1297,10 @@
         "cbe4d75"
       ],
       "status": "synced",
-      "last_modified": "2026-07-08 21:30:57 -0500"
+      "last_modified": "2026-07-08 21:30:57 -0500",
+      "req_ids": [
+        "REQ-005"
+      ]
     },
     {
       "id": "FUNC-083",
@@ -1245,7 +1313,10 @@
         "cbe4d75"
       ],
       "status": "synced",
-      "last_modified": "2026-07-08 21:30:57 -0500"
+      "last_modified": "2026-07-08 21:30:57 -0500",
+      "req_ids": [
+        "REQ-005"
+      ]
     },
     {
       "id": "FUNC-084",
@@ -1258,7 +1329,10 @@
         "cbe4d75"
       ],
       "status": "synced",
-      "last_modified": "2026-07-08 21:30:57 -0500"
+      "last_modified": "2026-07-08 21:30:57 -0500",
+      "req_ids": [
+        "REQ-005"
+      ]
     },
     {
       "id": "FUNC-085",
@@ -1271,7 +1345,10 @@
         "cbe4d75"
       ],
       "status": "synced",
-      "last_modified": "2026-07-08 21:30:57 -0500"
+      "last_modified": "2026-07-08 21:30:57 -0500",
+      "req_ids": [
+        "REQ-005"
+      ]
     },
     {
       "id": "FUNC-086",
@@ -1284,7 +1361,10 @@
         "cbe4d75"
       ],
       "status": "synced",
-      "last_modified": "2026-07-08 21:30:57 -0500"
+      "last_modified": "2026-07-08 21:30:57 -0500",
+      "req_ids": [
+        "REQ-005"
+      ]
     },
     {
       "id": "FUNC-087",
@@ -1297,7 +1377,10 @@
         "cbe4d75"
       ],
       "status": "synced",
-      "last_modified": "2026-07-08 21:30:57 -0500"
+      "last_modified": "2026-07-08 21:30:57 -0500",
+      "req_ids": [
+        "REQ-005"
+      ]
     },
     {
       "id": "FUNC-088",
@@ -1310,7 +1393,10 @@
         "cbe4d75"
       ],
       "status": "synced",
-      "last_modified": "2026-07-08 21:30:57 -0500"
+      "last_modified": "2026-07-08 21:30:57 -0500",
+      "req_ids": [
+        "REQ-005"
+      ]
     },
     {
       "id": "FUNC-089",
@@ -1323,7 +1409,10 @@
         "cbe4d75"
       ],
       "status": "synced",
-      "last_modified": "2026-07-08 21:30:57 -0500"
+      "last_modified": "2026-07-08 21:30:57 -0500",
+      "req_ids": [
+        "REQ-005"
+      ]
     },
     {
       "id": "FUNC-090",
@@ -1336,7 +1425,10 @@
         "cbe4d75"
       ],
       "status": "synced",
-      "last_modified": "2026-07-08 21:30:57 -0500"
+      "last_modified": "2026-07-08 21:30:57 -0500",
+      "req_ids": [
+        "REQ-005"
+      ]
     },
     {
       "id": "FUNC-091",
@@ -1349,7 +1441,10 @@
         "cbe4d75"
       ],
       "status": "synced",
-      "last_modified": "2026-07-08 21:30:57 -0500"
+      "last_modified": "2026-07-08 21:30:57 -0500",
+      "req_ids": [
+        "REQ-005"
+      ]
     },
     {
       "id": "FUNC-092",
@@ -1362,7 +1457,10 @@
         "cbe4d75"
       ],
       "status": "synced",
-      "last_modified": "2026-07-08 21:30:57 -0500"
+      "last_modified": "2026-07-08 21:30:57 -0500",
+      "req_ids": [
+        "REQ-005"
+      ]
     },
     {
       "id": "FUNC-093",
@@ -1375,7 +1473,10 @@
         "cbe4d75"
       ],
       "status": "synced",
-      "last_modified": "2026-07-08 21:30:57 -0500"
+      "last_modified": "2026-07-08 21:30:57 -0500",
+      "req_ids": [
+        "REQ-005"
+      ]
     },
     {
       "id": "FUNC-094",
@@ -1388,7 +1489,10 @@
         "cbe4d75"
       ],
       "status": "synced",
-      "last_modified": "2026-07-08 21:30:57 -0500"
+      "last_modified": "2026-07-08 21:30:57 -0500",
+      "req_ids": [
+        "REQ-005"
+      ]
     },
     {
       "id": "FUNC-095",
@@ -1401,7 +1505,10 @@
         "cbe4d75"
       ],
       "status": "synced",
-      "last_modified": "2026-07-08 21:30:57 -0500"
+      "last_modified": "2026-07-08 21:30:57 -0500",
+      "req_ids": [
+        "REQ-005"
+      ]
     },
     {
       "id": "FUNC-096",
@@ -1519,7 +1626,11 @@
         "df2f44d"
       ],
       "status": "synced",
-      "last_modified": "2026-06-16 16:57:31 -0500"
+      "last_modified": "2026-06-16 16:57:31 -0500",
+      "req_ids": [
+        "REQ-003",
+        "REQ-004"
+      ]
     },
     {
       "id": "SCRIPT-011",
@@ -1531,7 +1642,11 @@
         "a71327c"
       ],
       "status": "synced",
-      "last_modified": "2026-03-13 18:27:44 -0500"
+      "last_modified": "2026-03-13 18:27:44 -0500",
+      "req_ids": [
+        "REQ-003",
+        "REQ-004"
+      ]
     },
     {
       "id": "SCRIPT-012",
@@ -1545,7 +1660,11 @@
         "b743a8d"
       ],
       "status": "synced",
-      "last_modified": "2026-05-26 12:21:09 -0500"
+      "last_modified": "2026-05-26 12:21:09 -0500",
+      "req_ids": [
+        "REQ-003",
+        "REQ-004"
+      ]
     },
     {
       "id": "SCRIPT-013",
@@ -1559,7 +1678,11 @@
         "c0c538b"
       ],
       "status": "synced",
-      "last_modified": "2026-05-26 12:21:09 -0500"
+      "last_modified": "2026-05-26 12:21:09 -0500",
+      "req_ids": [
+        "REQ-003",
+        "REQ-004"
+      ]
     },
     {
       "id": "SCRIPT-014",
@@ -1573,7 +1696,11 @@
         "a110181"
       ],
       "status": "synced",
-      "last_modified": "2026-05-26 12:21:09 -0500"
+      "last_modified": "2026-05-26 12:21:09 -0500",
+      "req_ids": [
+        "REQ-003",
+        "REQ-004"
+      ]
     },
     {
       "id": "SCRIPT-015",
@@ -1587,7 +1714,11 @@
         "6af446f"
       ],
       "status": "synced",
-      "last_modified": "2026-07-08 21:30:57 -0500"
+      "last_modified": "2026-07-08 21:30:57 -0500",
+      "req_ids": [
+        "REQ-003",
+        "REQ-004"
+      ]
     },
     {
       "id": "SCRIPT-016",
@@ -1601,7 +1732,11 @@
         "9995a53"
       ],
       "status": "synced",
-      "last_modified": "2026-05-26 12:21:09 -0500"
+      "last_modified": "2026-05-26 12:21:09 -0500",
+      "req_ids": [
+        "REQ-003",
+        "REQ-004"
+      ]
     },
     {
       "id": "SCRIPT-017",
@@ -1613,7 +1748,11 @@
         "d511e19"
       ],
       "status": "synced",
-      "last_modified": "2026-07-09 00:15:15 -0500"
+      "last_modified": "2026-07-09 00:15:15 -0500",
+      "req_ids": [
+        "REQ-003",
+        "REQ-004"
+      ]
     },
     {
       "id": "SCRIPT-018",
@@ -1627,7 +1766,11 @@
         "a110181"
       ],
       "status": "synced",
-      "last_modified": "2026-05-26 12:21:09 -0500"
+      "last_modified": "2026-05-26 12:21:09 -0500",
+      "req_ids": [
+        "REQ-003",
+        "REQ-004"
+      ]
     },
     {
       "id": "SCRIPT-019",
@@ -1641,7 +1784,11 @@
         "a110181"
       ],
       "status": "synced",
-      "last_modified": "2026-05-26 12:21:09 -0500"
+      "last_modified": "2026-05-26 12:21:09 -0500",
+      "req_ids": [
+        "REQ-003",
+        "REQ-004"
+      ]
     },
     {
       "id": "SCRIPT-020",
@@ -1655,7 +1802,11 @@
         "a71327c"
       ],
       "status": "synced",
-      "last_modified": "2026-05-26 12:21:09 -0500"
+      "last_modified": "2026-05-26 12:21:09 -0500",
+      "req_ids": [
+        "REQ-003",
+        "REQ-004"
+      ]
     },
     {
       "id": "SCRIPT-021",
@@ -1669,7 +1820,11 @@
         "df2f44d"
       ],
       "status": "synced",
-      "last_modified": "2026-05-26 12:21:09 -0500"
+      "last_modified": "2026-05-26 12:21:09 -0500",
+      "req_ids": [
+        "REQ-003",
+        "REQ-004"
+      ]
     },
     {
       "id": "SCRIPT-022",
@@ -1683,7 +1838,11 @@
         "7bccc9b"
       ],
       "status": "synced",
-      "last_modified": "2026-05-26 10:54:35 -0500"
+      "last_modified": "2026-05-26 10:54:35 -0500",
+      "req_ids": [
+        "REQ-003",
+        "REQ-004"
+      ]
     },
     {
       "id": "SCRIPT-023",
@@ -1696,7 +1855,11 @@
         "5764520"
       ],
       "status": "synced",
-      "last_modified": "2026-05-26 12:17:19 -0500"
+      "last_modified": "2026-05-26 12:17:19 -0500",
+      "req_ids": [
+        "REQ-003",
+        "REQ-004"
+      ]
     },
     {
       "id": "SCRIPT-024",
@@ -1710,7 +1873,11 @@
         "31dbe56"
       ],
       "status": "synced",
-      "last_modified": "2026-05-26 12:21:09 -0500"
+      "last_modified": "2026-05-26 12:21:09 -0500",
+      "req_ids": [
+        "REQ-003",
+        "REQ-004"
+      ]
     },
     {
       "id": "SCRIPT-025",
@@ -1724,7 +1891,11 @@
         "469f1d8"
       ],
       "status": "synced",
-      "last_modified": "2026-05-26 12:21:09 -0500"
+      "last_modified": "2026-05-26 12:21:09 -0500",
+      "req_ids": [
+        "REQ-003",
+        "REQ-004"
+      ]
     },
     {
       "id": "SCRIPT-026",
@@ -1737,7 +1908,11 @@
         "c0c538b"
       ],
       "status": "synced",
-      "last_modified": "2026-05-26 12:21:09 -0500"
+      "last_modified": "2026-05-26 12:21:09 -0500",
+      "req_ids": [
+        "REQ-003",
+        "REQ-004"
+      ]
     },
     {
       "id": "SCRIPT-027",
@@ -1751,7 +1926,11 @@
         "a110181"
       ],
       "status": "synced",
-      "last_modified": "2026-05-26 12:21:09 -0500"
+      "last_modified": "2026-05-26 12:21:09 -0500",
+      "req_ids": [
+        "REQ-003",
+        "REQ-004"
+      ]
     },
     {
       "id": "SCRIPT-028",
@@ -1765,7 +1944,11 @@
         "f3c65a5"
       ],
       "status": "synced",
-      "last_modified": "2026-05-26 12:21:09 -0500"
+      "last_modified": "2026-05-26 12:21:09 -0500",
+      "req_ids": [
+        "REQ-003",
+        "REQ-004"
+      ]
     },
     {
       "id": "SCRIPT-029",
@@ -1779,7 +1962,11 @@
         "c1534ec"
       ],
       "status": "synced",
-      "last_modified": "2026-05-26 12:21:09 -0500"
+      "last_modified": "2026-05-26 12:21:09 -0500",
+      "req_ids": [
+        "REQ-003",
+        "REQ-004"
+      ]
     }
   ]
 }

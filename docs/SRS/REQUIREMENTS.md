@@ -1,4 +1,6 @@
 # Software Requirements Specification — GitCore Protocol v3.7.1
+> **Estado SRS:** 3/7 synced (42.9%) | HEAD: a56182b
+
 
 > IEEE 830 reduced template. Fixed skeleton — agents fill dynamic fields only.
 
@@ -47,6 +49,10 @@ El planning debe residir en `.gitcore/planning/` como archivos locales, y las de
 - [ver PLANNING.md](.gitcore/planning/PLANNING.md)
 - [ver TASK.md](.gitcore/planning/TASK.md)
 
+### Traceabilidad: REQ-002
+- **Estado:** GHOST
+- **Entries asociados:** 0
+
 ---
 
 ## REQ-003: Interfaz Operativa git + gh
@@ -67,6 +73,18 @@ La unica interfaz operativa debe ser git CLI + gh CLI. Sin CLI propietario.
 - Sin scripts que emulen CLI propietario
 
 ### Trazabilidad
+
+  - `SCRIPT-019` [`.github/workflows/protocol-propagation.yml`](.github/workflows/protocol-propagation.yml#L1) (OK) [synced]
+  - `SCRIPT-020` [`.github/workflows/release.yml`](.github/workflows/release.yml#L1) (OK) [synced]
+  - `SCRIPT-021` [`.github/workflows/security.yml`](.github/workflows/security.yml#L1) (OK) [synced]
+  - `SCRIPT-022` [`.github/workflows/setup-labels.yml`](.github/workflows/setup-labels.yml#L1) (OK) [synced]
+  - `SCRIPT-023` [`.github/workflows/src.yml`](.github/workflows/src.yml#L1) (OK) [synced]
+  - `SCRIPT-024` [`.github/workflows/structure-validator.yml`](.github/workflows/structure-validator.yml#L1) (OK) [synced]
+  - `SCRIPT-025` [`.github/workflows/sync-issues.yml`](.github/workflows/sync-issues.yml#L1) (OK) [synced]
+  - `SCRIPT-026` [`.github/workflows/triage-agent.yml`](.github/workflows/triage-agent.yml#L1) (OK) [synced]
+  - `SCRIPT-027` [`.github/workflows/update-protocol.yml`](.github/workflows/update-protocol.yml#L1) (OK) [synced]
+  - `SCRIPT-028` [`.github/workflows/workflow-validator.yml`](.github/workflows/workflow-validator.yml#L1) (OK) [synced]
+  - `SCRIPT-029` [`.github/workflows/_repo-config.yml`](.github/workflows/_repo-config.yml#L1) (OK) [synced]
 - [ver ARCHITECTURE.md](.gitcore/ARCHITECTURE.md#L22)
 
 ---
@@ -93,6 +111,33 @@ Los workflows CI/CD deben ser minimos y funcionales, reducidos a 5-6 esenciales.
 
 ---
 
+  - `SCRIPT-012` [`.github/workflows/build-tools.yml`](.github/workflows/build-tools.yml#L1) (OK) [synced]
+  - `SCRIPT-013` [`.github/workflows/ci-health.yml`](.github/workflows/ci-health.yml#L1) (OK) [synced]
+  - `SCRIPT-014` [`.github/workflows/commit-atomicity.yml`](.github/workflows/commit-atomicity.yml#L1) (OK) [synced]
+  - `SCRIPT-015` [`.github/workflows/e2e-testing.yml`](.github/workflows/e2e-testing.yml#L1) (OK) [synced]
+  - `SCRIPT-016` [`.github/workflows/guardian-agent.yml`](.github/workflows/guardian-agent.yml#L1) (OK) [synced]
+  - `SCRIPT-017` [`.github/workflows/harness-scan.yml`](.github/workflows/harness-scan.yml#L1) (OK) [synced]
+  - `SCRIPT-018` [`.github/workflows/living-context.yml`](.github/workflows/living-context.yml#L1) (OK) [synced]
+  - `SCRIPT-019` [`.github/workflows/protocol-propagation.yml`](.github/workflows/protocol-propagation.yml#L1) (OK) [synced]
+  - `SCRIPT-020` [`.github/workflows/release.yml`](.github/workflows/release.yml#L1) (OK) [synced]
+  - `SCRIPT-021` [`.github/workflows/security.yml`](.github/workflows/security.yml#L1) (OK) [synced]
+  - `SCRIPT-022` [`.github/workflows/setup-labels.yml`](.github/workflows/setup-labels.yml#L1) (OK) [synced]
+  - `SCRIPT-023` [`.github/workflows/src.yml`](.github/workflows/src.yml#L1) (OK) [synced]
+  - `SCRIPT-024` [`.github/workflows/structure-validator.yml`](.github/workflows/structure-validator.yml#L1) (OK) [synced]
+  - `SCRIPT-025` [`.github/workflows/sync-issues.yml`](.github/workflows/sync-issues.yml#L1) (OK) [synced]
+  - `SCRIPT-026` [`.github/workflows/triage-agent.yml`](.github/workflows/triage-agent.yml#L1) (OK) [synced]
+  - `SCRIPT-027` [`.github/workflows/update-protocol.yml`](.github/workflows/update-protocol.yml#L1) (OK) [synced]
+  - `SCRIPT-028` [`.github/workflows/workflow-validator.yml`](.github/workflows/workflow-validator.yml#L1) (OK) [synced]
+  - `SCRIPT-029` [`.github/workflows/_repo-config.yml`](.github/workflows/_repo-config.yml#L1) (OK) [synced]
+
+  - `FUNC-089` [`scripts/sync-to-xavier.py`](scripts/sync-to-xavier.py#L124) (OK) [synced]
+  - `FUNC-090` [`scripts/sync-to-xavier.py`](scripts/sync-to-xavier.py#L143) (OK) [synced]
+  - `FUNC-091` [`scripts/sync-to-xavier.py`](scripts/sync-to-xavier.py#L153) (OK) [synced]
+  - `FUNC-092` [`scripts/sync-to-xavier.py`](scripts/sync-to-xavier.py#L160) (OK) [synced]
+  - `FUNC-093` [`scripts/sync-to-xavier.py`](scripts/sync-to-xavier.py#L194) (OK) [synced]
+  - `FUNC-094` [`scripts/sync-to-xavier.py`](scripts/sync-to-xavier.py#L212) (OK) [synced]
+  - `FUNC-095` [`scripts/sync-to-xavier.py`](scripts/sync-to-xavier.py#L250) (OK) [synced]
+
 ## REQ-005: Xavier como Unico Sistema de Memoria
 - **Category:** Functional
 - **Priority:** High
@@ -114,6 +159,24 @@ Xavier (localhost:8006) debe ser el unico sistema de memoria. Cortex eliminado.
 - [ver sync-to-xavier.py](scripts/sync-to-xavier.py)
 
 ---
+
+- **Estado:** DRIFTED
+- **Entries asociados:** 11
+  - `FUNC-001` [`.gitcore/harness/orionhealth-scan.py`](.gitcore/harness/orionhealth-scan.py#L48) (OK) [synced]
+  - `FUNC-044` [`scripts/mapa-tecnico.py`](scripts/mapa-tecnico.py#L55) (OK) [drifted]
+  - `FUNC-045` [`scripts/mapa-tecnico.py`](scripts/mapa-tecnico.py#L61) (OK) [drifted]
+  - `FUNC-046` [`scripts/mapa-tecnico.py`](scripts/mapa-tecnico.py#L94) (OK) [drifted]
+  - `FUNC-047` [`scripts/mapa-tecnico.py`](scripts/mapa-tecnico.py#L108) (OK) [drifted]
+  - `FUNC-048` [`scripts/mapa-tecnico.py`](scripts/mapa-tecnico.py#L118) (OK) [drifted]
+  - `FUNC-049` [`scripts/mapa-tecnico.py`](scripts/mapa-tecnico.py#L133) (OK) [drifted]
+  - `FUNC-050` [`scripts/mapa-tecnico.py`](scripts/mapa-tecnico.py#L171) (OK) [drifted]
+  - `FUNC-051` [`scripts/mapa-tecnico.py`](scripts/mapa-tecnico.py#L199) (OK) [drifted]
+  - `FUNC-052` [`scripts/mapa-tecnico.py`](scripts/mapa-tecnico.py#L227) (OK) [drifted]
+  - `FUNC-053` [`scripts/mapa-tecnico.py`](scripts/mapa-tecnico.py#L249) (OK) [drifted]
+
+### Traceabilidad: REQ-007
+- **Estado:** GHOST
+- **Entries asociados:** 0
 
 ## REQ-006: OrionHealth Harness — Evaluacion Automatica
 - **Category:** Functional
