@@ -85,7 +85,7 @@ function Get-FileGroup {
     switch ($ext) {
         "sql" { return "feat:db" }
         "md" { return "docs:markdown" }
-        { `$$_-in "yml", "yaml" } {
+        { `$_-in "yml", "yaml" } {
             if ($dir -like ".github*") {
                 return "ci:github"
             }
@@ -100,7 +100,7 @@ function Get-FileGroup {
                 default { return "chore:data" }
             }
         }
-        { `$$_-in "css", "scss", "sass", "less" } { return "style:styles" }
+        { `$_-in "css", "scss", "sass", "less" } { return "style:styles" }
     }
 
     # By file name patterns
