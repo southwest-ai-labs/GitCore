@@ -23,6 +23,7 @@ pwsh .\scripts\test-integration.ps1
 cat .gitcore/features.json
 cat .gitcore/planning/TASK.md
 ```
+*Review Sandbox Execution Rules in `.cursorrules` before running PowerShell.*
 
 ### Step 2: Read Context
 ```
