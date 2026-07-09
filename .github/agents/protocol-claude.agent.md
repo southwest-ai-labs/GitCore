@@ -87,9 +87,9 @@ git commit -m "feat(scope): description (closes #N)"
 # 1. Update TASK.md
 # Edit .gitcore/planning/TASK.md state column
 
-# 2. Log decision to Cortex
-curl -X POST http://localhost:8003/memory/add \
-  -H "Authorization: Bearer dev-token" \
+# 2. Log decision to Xavier
+curl -X POST http://localhost:8006/memory/add \
+  -H "Authorization: Bearer 8ae8b432a2f42cffcdf26838d9646ab429ca6582f593af66bd42e61dab6991f7" \
   -H "Content-Type: application/json" \
   -d '{"type":"decision","path":"projects/<name>/decisions/$(date +%Y-%m-%d)/implement","content":{"phase":"IMPLEMENT","agent":"Claude Code"}}'
 

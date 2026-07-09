@@ -1,11 +1,11 @@
-name: Cortex Sync
+name: Xavier Sync
 
 on:
   push:
     branches: [main, develop]
     paths:
       - 'DOCS/SRC/**'
-      - '.gitcore/cortex-config.json'
+      - '.gitcore/xavier-config.json'
   workflow_dispatch:
     inputs:
       project:
@@ -18,7 +18,7 @@ on:
         default: 'false'
 
 jobs:
-  sync-to-cortex:
+  sync-to-xavier:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -37,43 +37,43 @@ jobs:
         id: discover
         run: |
           echo "Discovering SRC documents..."
-          python scripts/gc-cortex-sync.py status
+          python scripts/sync-to-xavier.py status
 
-      - name: Check Cortex Connection
-        id: cortex
+      - name: Check Xavier Connection
+        id: xavier
         run: |
-          echo "Checking Cortex connection..."
-          # Try to reach Cortex
-          curl -s http://localhost:3000/health || echo "Cortex not reachable, will cache"
+          echo "Checking Xavier connection..."
+          # Try to reach Xavier
+          curl -s http://localhost:8006/health || echo "Xavier not reachable, will cache"
 
-      - name: Sync to Cortex
+      - name: Sync to Xavier
         id: sync
         run: |
-          echo "Syncing to Cortex..."
-          python scripts/gc-cortex-sync.py sync --project ${{ github.event.inputs.project || github.event.repository.name }}
+          echo "Syncing to Xavier..."
+          python scripts/sync-to-xavier.py sync --project ${{ github.event.inputs.project || github.event.repository.name }}
         continue-on-error: true
 
       - name: Cache on Failure
         if: failure()
         run: |
-          echo "Cortex not available, cached for later sync"
-          mkdir -p .gitcore/cortex-sync-cache
+          echo "Xavier not available, cached for later sync"
+          mkdir -p .gitcore/xavier-sync-cache
           echo "Cache saved at $(date)"
 
       - name: Report Status
         run: |
-          echo "## Cortex Sync Report" >> $GITHUB_STEP_SUMMARY
+          echo "## Xavier Sync Report" >> $GITHUB_STEP_SUMMARY
           echo "- Project: ${{ github.event.repository.name }}" >> $GITHUB_STEP_SUMMARY
           echo "- Branch: ${{ github.ref }}" >> $GITHUB_STEP_SUMMARY
           echo "- Status: ${{ job.status }}" >> $GITHUB_STEP_SUMMARY
 
   query-test:
     runs-on: ubuntu-latest
-    needs: sync-to-cortex
+    needs: sync-to-xavier
     if: always()
     steps:
       - name: Test Query
         run: |
-          echo "Testing Cortex query..."
+          echo "Testing Xavier query..."
           # This would test that documents are retrievable
           echo "Query test completed"

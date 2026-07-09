@@ -3,7 +3,7 @@ title: "Agent Index"
 type: INDEX
 id: "index-agents"
 created: 2025-12-01
-updated: 2026-03-13
+updated: 2026-04-29
 project: Git-Core-Protocol
 protocol_version: 3.6.1
 ---
@@ -89,43 +89,43 @@ Implementation (@protocol-codex) â†’ Commit with SRC refs
 PR â†’ @protocol-validator validates â†’ Merge
 ```
 
-## Cortex Integration
+## Xavier Integration
 
-GitCore integrates with Cortex Memory System for centralized SRC documentation.
+GitCore integrates with Xavier Memory System for centralized SRC documentation.
 
 ### Configuration
 
-Edit `.gitcore/cortex-config.json` to configure connection.
+Edit `.gitcore/xavier-config.json` to configure connection.
 
 ### Sync Commands
 
 ```bash
-# Sync SRC to Cortex
-python scripts/gc-cortex-sync.py sync
+# Sync SRC to Xavier
+python scripts/sync-to-xavier.py sync
 
-# Query Cortex
-python scripts/gc-cortex-sync.py query --query "authentication"
+# Query Xavier
+python scripts/sync-to-xavier.py query --query "authentication"
 
 # Check status
-python scripts/gc-cortex-sync.py status
+python scripts/sync-to-xavier.py status
 ```
 
 ### MCP Tools for Agents
 
 | Tool | Description |
 |------|-------------|
-| `get_src_context` | Get context for a query from Cortex |
+| `get_src_context` | Get context for a query from Xavier |
 | `search_src_documents` | Search SRC documents by keywords |
 | `get_module_spec` | Get module specification |
 | `list_project_src` | List all SRC documents |
 
-### Context Load Order (with Cortex)
+### Context Load Order (with Xavier)
 
 ```bash
-# Check if Cortex is available
-# If yes, load from Cortex:
-cat cortex:src:project:requirements
-cat cortex:src:project:architecture
+# Check if Xavier is available
+# If yes, load from Xavier:
+cat xavier:src:project:requirements
+cat xavier:src:project:architecture
 
 # If not, fall back to local
 cat DOCS/SRC/REQUIREMENTS.md
@@ -135,9 +135,9 @@ cat DOCS/SRC/ARCHITECTURE.md
 ### Workflow
 
 ```
-GitHub Push â†’ Workflow Triggered â†’ Sync to Cortex â†’ Agents Query Cortex
+GitHub Push â†’ Workflow Triggered â†’ Sync to Xavier â†’ Agents Query Xavier
 ```
 
 ---
 
-*Updated: 2026-03-13 - Added SRC system + Cortex integration*
+*Updated: 2026-04-29 - Migrated from Cortex to Xavier*
