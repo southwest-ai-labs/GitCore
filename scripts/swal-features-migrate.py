@@ -241,7 +241,8 @@ def process_repo(filepath, apply_changes=False):
             return {
                 "path": str(filepath),
                 "status": "MIGRATED",
-                "overall_progress_pct": normalized["metadata"]["overall_progress_pct"]
+                "overall_progress_pct": normalized["metadata"]["overall_progress_pct"],
+                "total_features": normalized["metadata"]["total_features"]
             }
         except Exception as err:
             return {
