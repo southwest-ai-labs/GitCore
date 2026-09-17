@@ -60,3 +60,8 @@ Thumbs.db
 # Pipfile.lock
 tools/email-handler/credentials.json
 tools/email-handler/token.json
+
+# Runtime caches (absolute paths, machine-specific — never commit)
+.atl/
+.gitcore/skill-registry.json
+.gitcore/implementation-score.json
