@@ -1,5 +1,49 @@
 # Changelog
 
+## [3.8.0] - 2026-07-17
+
+### Consumer package + update-all
+
+- **`package/consumer/`** — files copied into every project `.gitcore/`:
+  - `scripts/gitcore-update.ps1` — pull latest managed protocol files from `GITCORE_HOME`
+  - `scripts/implementation-score.ps1` — % protocol + SRC/SRS + features + SWAL era
+  - `scripts/feature-verify.ps1` — **per-feature verification** v2: excerpts, **SRS REQ links**, **DiffClaimed** suggested %
+  - `scripts/feature-diff-claimed.ps1` — shortcut queue claimed vs suggested %
+  - `scripts/protocol-health.ps1` — fast checklist
+  - `scripts/check-protocol-update.ps1` — version check + update
+  - `scripts/ensure-srs-src.ps1` — local SRS/SRC ensure
+  - `scripts/lib/GitCore.Common.ps1` — shared helpers (excerpts, evidence resolve, feature %)
+  - `MANIFEST.json` — managed vs preserved paths
+- **`scripts/swal-gitcore-update-all.ps1`** — update `.gitcore` on all monorepo projects + CSV summary
+- Source of truth: local monorepo GitCore (`GITCORE_HOME` / walk parents), not required remote
+
+### SWAL private era
+
+- **Private-by-default** repository policy
+- **GitHub Actions disabled by default** (`.github/workflows.disabled/`)
+- **SRC.md + docs/SRS/** mandatory complete structure (100%)
+- Agent read order expanded to **8 steps** (includes SRS)
+- Xavier documented as **HTTP + MCP** with fallback rules
+- Product rules: Pro = SWAL node (not Stripe); instance isolation
+- New docs: `docs/SWAL_PRIVATE_ERA.md`, `PROTOCOL_REFERENCE.md` refresh
+- New templates: `templates/SRS/*`, `templates/SRC.md.template`
+- New scripts:
+  - `scripts/swal-disable-workflows.ps1`
+  - `scripts/swal-ensure-srs-src.ps1`
+  - `scripts/swal-sync-gitcore.ps1`
+  - `scripts/swal-set-repos-private.ps1`
+
+### Notes for upgrade
+
+```powershell
+pwsh .\GitCore\scripts\swal-disable-workflows.ps1 -Root E:\proyectosSWAL
+pwsh .\GitCore\scripts\swal-sync-gitcore.ps1 -Root E:\proyectosSWAL -PriorityOnly
+pwsh .\GitCore\scripts\swal-ensure-srs-src.ps1 -Root E:\proyectosSWAL -PriorityOnly
+pwsh .\GitCore\scripts\swal-set-repos-private.ps1
+```
+
+---
+
 All notable changes to the **Git-Core Protocol** will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
@@ -9,11 +53,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- **🚀 CI-Driven Auto-Release** (`auto-release.yml`): Versions are now created exclusively by CI after all gates pass.
-  - **Gate 1 – Lint**: YAML syntax check on all workflows, `shellcheck` on `*.sh`, and PowerShell AST parse check on `*.ps1`.
-  - **Gate 2 – Integration Tests**: Calls `scripts/test-integration.ps1 -CI` (68 tests).
-  - **Gate 3 – Adaptive Tests**: Calls `scripts/test-adaptive-system.ps1 -CI`.
-  - **Conventional Commits**: Bump type determined from commit messages (`feat!` → major, `feat:` → minor, everything else → patch).
+- **­ƒÜÇ CI-Driven Auto-Release** (`auto-release.yml`): Versions are now created exclusively by CI after all gates pass.
+  - **Gate 1 ÔÇô Lint**: YAML syntax check on all workflows, `shellcheck` on `*.sh`, and PowerShell AST parse check on `*.ps1`.
+  - **Gate 2 ÔÇô Integration Tests**: Calls `scripts/test-integration.ps1 -CI` (68 tests).
+  - **Gate 3 ÔÇô Adaptive Tests**: Calls `scripts/test-adaptive-system.ps1 -CI`.
+  - **Conventional Commits**: Bump type determined from commit messages (`feat!` ÔåÆ major, `feat:` ÔåÆ minor, everything else ÔåÆ patch).
   - Release commits are tagged with `[skip ci]` to prevent infinite loop triggering.
 
 ### Changed
@@ -25,16 +69,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [3.5.2] - 2026-03-13
 
-## [3.5.2] - 2026-03-13 🛡️ "Workflow Constraints & Installer Refining"
+## [3.5.2] - 2026-03-13 ­ƒøí´©Å "Workflow Constraints & Installer Refining"
 
 ### Fixed
 
-- **🛡️ Guardian Agent**: Explicitly disabled DryRun inside the fallback PowerShell script `-DryRun:$false` so the evaluation outputs actually process in fallback scenarios without Rust.
-- **📬 User Notification System**: Re-architected PR pipeline loops to avoid `while read` subshell environments so report text isn't lost during the weekly email build steps.
-- **📦 Dependency Manager & Planner Agent**: Cleaned up obsolete workflow dispatches internally referencing discontinued processes like `post-quarantine-analysis` or GitCore-exclusive loops like `living-context`.
-- **🚀 Installation Scripts**: Added 6 missing GitCore internal workflows to the array of items to remove upon project copy in `install.ps1` and `install.sh`. Consumer projects will no longer inherit workflows like `aggregate-telemetry` or `living-context` that require GitCore-specific secrets.
+- **­ƒøí´©Å Guardian Agent**: Explicitly disabled DryRun inside the fallback PowerShell script `-DryRun:$false` so the evaluation outputs actually process in fallback scenarios without Rust.
+- **­ƒô¼ User Notification System**: Re-architected PR pipeline loops to avoid `while read` subshell environments so report text isn't lost during the weekly email build steps.
+- **­ƒôª Dependency Manager & Planner Agent**: Cleaned up obsolete workflow dispatches internally referencing discontinued processes like `post-quarantine-analysis` or GitCore-exclusive loops like `living-context`.
+- **­ƒÜÇ Installation Scripts**: Added 6 missing GitCore internal workflows to the array of items to remove upon project copy in `install.ps1` and `install.sh`. Consumer projects will no longer inherit workflows like `aggregate-telemetry` or `living-context` that require GitCore-specific secrets.
 
-- **🧪 Test Suite Completeness**:
+- **­ƒº¬ Test Suite Completeness**:
     - Created `docs/ADAPTIVE_WORKFLOWS.md` (missing file referenced in tests)
     - Implemented `scripts/test-integration.ps1` with 68 comprehensive tests
     - Added header documentation to `scripts/agent-state.ps1`
@@ -42,56 +86,56 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Documentation
 
-- **📖 Adaptive Workflows Guide**: Complete documentation for the adaptive workflow system
+- **­ƒôû Adaptive Workflows Guide**: Complete documentation for the adaptive workflow system
     - Schedule modes (AGGRESSIVE, MODERATE, CONSERVATIVE)
     - Configuration variables and usage examples
     - Troubleshooting guide
 
 
-## [3.5.1] - 2026-01-20 🔧 "Workflow Optimization & Triage"
+## [3.5.1] - 2026-01-20 ­ƒöº "Workflow Optimization & Triage"
 
 ### Fixed
 
-- **🚑 CI/CD Restoration**:
+- **­ƒÜæ CI/CD Restoration**:
     - Fixed `ci-health.yml` execution path (was running from root instead of `tools/git-core`)
     - Corrected `actions/checkout` version from invalid `v6` to `v4` across 20+ workflows
     - Removed reference to missing `workflow-orchestrator` in `build-tools.yml`
 
 ### Optimized
 
-- **⚡ Rust Workflow Performance**:
+- **ÔÜí Rust Workflow Performance**:
     - `guardian-agent` and `commit-atomicity` now prioritize pre-built binaries
     - 99% reduction in runtime for these checks when binary is present
 
 ### Added
 
-- **🤖 Automated Triage**:
+- **­ƒñû Automated Triage**:
     - New `triage-agent.yml` workflow for auto-labeling and commenting on issues
     - `ci-health.yml` now auto-creates issues with log snippets for failures
 
-## [3.5.0] - 2025-12-31 🎯 "Version Consolidation"
+## [3.5.0] - 2025-12-31 ­ƒÄ» "Version Consolidation"
 
 ### Changed
 
-- **🔄 Version Consolidation**:
+- **­ƒöä Version Consolidation**:
     - Unified all version files to single source of truth (`.git-core-protocol-version`)
     - Synchronized VERSION, Cargo.toml, README.md, and CHANGELOG.md to 3.5.0
     - Documented professional versioning strategy in audit report
 
-- **🏗️ Architecture Documentation**:
+- **­ƒÅù´©Å Architecture Documentation**:
     - Completed `ARCHITECTURE.md` with actual stack details
     - Filled in Language, Framework, Database, and Infrastructure sections
 
 ### Improved
 
-- **📊 Project Management**:
+- **­ƒôè Project Management**:
     - Conducted full system audit identifying version fragmentation
     - Established clear release process recommendations
 
 
 ### Added
 
-- **🧠 Architecture Analysis Engine**:
+- **­ƒºá Architecture Analysis Engine**:
     - New `gc analyze` CLI command for instant project context auditing.
     - Generates AI-optimized prompts in `docs/prompts/ARCHITECTURE_REVIEW_*.md` containing:
         - Project file structure
@@ -99,7 +143,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
         - Key script contents
     - PowerShell fallback `scripts/analyze-architecture.ps1` for environments without CLI.
 
-- **🚀 Installer Improvements**:
+- **­ƒÜÇ Installer Improvements**:
     - `install.ps1` now displays dynamic version from protocol file.
     - Added "Analyze Architecture" option to interactive installer menu.
 
@@ -109,11 +153,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Protocol**: Version bumped to 3.4.0.
 
 
-## [3.3.0] - 2025-12-13 🧹 "Workflow Cleanup & Documentation"
+## [3.3.0] - 2025-12-13 ­ƒº╣ "Workflow Cleanup & Documentation"
 
 ### Changed
 
-- **📖 README Reorganized**:
+- **­ƒôû README Reorganized**:
   - Removed version-scattered feature sections (v1.4, v1.5, v2.1, v3.1)
   - Consolidated into clean "Features" section
   - Added "VS Code Only" warnings for Copilot-specific agents
@@ -121,46 +165,46 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
-- **🗑️ Broken Workflows Eliminated**:
+- **­ƒùæ´©Å Broken Workflows Eliminated**:
   - `codex-review.yml` - used non-existent `openai/codex-action`
   - `agent-dispatcher.yml` - used deprecated `actions-rs/toolchain@v1`
   - `check-protocol-update.yml` - duplicated `update-protocol.yml`
 
-- **🔄 Redundant Workflows Merged**:
-  - `self-healing.yml` → merged into `ci-health.yml`
-  - `dependency-quarantine.yml` → merged into `dependency-manager.yml`
-  - `post-quarantine-analysis.yml` → merged into `dependency-manager.yml`
+- **­ƒöä Redundant Workflows Merged**:
+  - `self-healing.yml` ÔåÆ merged into `ci-health.yml`
+  - `dependency-quarantine.yml` ÔåÆ merged into `dependency-manager.yml`
+  - `post-quarantine-analysis.yml` ÔåÆ merged into `dependency-manager.yml`
 
 ### Added
 
-- **🏥 CI Health Improvements** (`ci-health.yml`):
+- **­ƒÅÑ CI Health Improvements** (`ci-health.yml`):
   - Error classification: transient, dependency, lint, test, code
   - Auto-retry for transient errors (timeouts, rate limits)
   - Unified monitoring reducing workflow count
 
 ### Metrics
 
-- **Workflow count**: 27 → 21 (22% reduction)
-- **README size**: 654 → 431 lines (34% reduction)
+- **Workflow count**: 27 ÔåÆ 21 (22% reduction)
+- **README size**: 654 ÔåÆ 431 lines (34% reduction)
 - **Eliminated broken actions**: 2
 
-## [3.2.1] - 2025-12-08 ⚡ "Performance & Simplification"
+## [3.2.1] - 2025-12-08 ÔÜí "Performance & Simplification"
 
 ### Changed
 
-- **⚡ Updated Protocol Tagline**: "Inteligente, rápida y minimalista - Rust-powered, sub-second execution"
+- **ÔÜí Updated Protocol Tagline**: "Inteligente, r├ípida y minimalista - Rust-powered, sub-second execution"
   - Reflects the 10-30x performance improvements from Rust migrations
   - Emphasizes speed and minimalism over complexity
   - Updated in README.md, AGENTS.md, and copilot-instructions.md
 
-- **🧹 Repository Cleanup**:
+- **­ƒº╣ Repository Cleanup**:
   - Removed 43 merged/obsolete branches (93.6% reduction)
   - Enabled auto-delete on PR merge
   - Only 3 branches remain: `main`, `living-context/main`
 
 ### Removed
 
-- **📧 Email Handler Fallback** (463 lines):
+- **­ƒôº Email Handler Fallback** (463 lines):
   - Removed `.github/workflows/email-cleanup.yml`
   - Removed `tools/email-handler/` directory
   - Redundant with native `workflow_run` events in `self-healing.yml`
@@ -168,7 +212,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- **✅ CI Failures Resolved** (#67, #70, #71):
+- **Ô£à CI Failures Resolved** (#67, #70, #71):
   - Root cause: `gh` CLI warnings causing exit code 1
   - Fix: `$ErrorActionPreference = 'SilentlyContinue'` in `detect-repo-config.ps1`
   - All affected workflows now passing
@@ -185,11 +229,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Version bumped to 3.2.1 across all files
 - Updated performance metrics in documentation
 
-## [3.2.0] - 2025-12-07 📚 "Diátaxis Documentation System"
+## [3.2.0] - 2025-12-07 ­ƒôÜ "Di├ítaxis Documentation System"
 
 ### Added
 
-- **📚 Diátaxis Framework Adoption**: Complete documentation reorganization
+- **­ƒôÜ Di├ítaxis Framework Adoption**: Complete documentation reorganization
   - `docs/tutorials/` - Learning-oriented guides (learn by doing)
   - `docs/how-to/` - Task-oriented guides (solve problems)
   - `docs/reference/` - Information-oriented docs (look up facts)
@@ -201,17 +245,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - **Documentation Structure Overhaul**:
-  - Migrated `ATOMIC_COMMITS.md` → `tutorials/` (learning-oriented)
-  - Migrated `SESSION_EXPORT.md` → `how-to/` (task-oriented)
-  - Migrated `COMMIT_STANDARD.md` → `reference/` (information-oriented)
-  - Migrated `CLI_TRUST.md` → `explanation/` (understanding-oriented)
-  - Updated `docs/README.md` with Diátaxis visual map and navigation
+  - Migrated `ATOMIC_COMMITS.md` ÔåÆ `tutorials/` (learning-oriented)
+  - Migrated `SESSION_EXPORT.md` ÔåÆ `how-to/` (task-oriented)
+  - Migrated `COMMIT_STANDARD.md` ÔåÆ `reference/` (information-oriented)
+  - Migrated `CLI_TRUST.md` ÔåÆ `explanation/` (understanding-oriented)
+  - Updated `docs/README.md` with Di├ítaxis visual map and navigation
   - Kept `agent-docs/` separate for AI agent technical specifications
 
 ### Documentation
 
 - **Separation of Concerns**:
-  - Humans: Organized by learning needs (4 Diátaxis quadrants)
+  - Humans: Organized by learning needs (4 Di├ítaxis quadrants)
   - AI Agents: Technical specs in `agent-docs/` unchanged
   - Clear distinction between tutorials, how-tos, reference, and explanations
 
@@ -222,21 +266,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Benefits
 
-- ✅ Clear navigation - Users know exactly where to look
-- ✅ No content confusion - Tutorials don't mix with reference
-- ✅ Scalable structure - Easy to add new docs without ambiguity
-- ✅ Industry standard - Diátaxis used by Google, Cloudflare, Gatsby
-- ✅ Wiki-ready - GitHub Wiki integration prepared
+- Ô£à Clear navigation - Users know exactly where to look
+- Ô£à No content confusion - Tutorials don't mix with reference
+- Ô£à Scalable structure - Easy to add new docs without ambiguity
+- Ô£à Industry standard - Di├ítaxis used by Google, Cloudflare, Gatsby
+- Ô£à Wiki-ready - GitHub Wiki integration prepared
 
 ### Migration Guide
 
 See `docs/explanation/DOCUMENTATION_MIGRATION.md` for how to handle existing project docs.
 
-## [3.1.0] - 2025-12-07 🎯 "Adaptive Workflows"
+## [3.1.0] - 2025-12-07 ­ƒÄ» "Adaptive Workflows"
 
 ### Added
 
-- **🎯 Adaptive Workflow System**: Intelligent resource optimization for GitHub Actions
+- **­ƒÄ» Adaptive Workflow System**: Intelligent resource optimization for GitHub Actions
   - `scripts/detect-repo-config.ps1` - PowerShell detector for Windows
   - `scripts/detect-repo-config.sh` - Bash detector for Linux/macOS
   - `.github/workflows/_repo-config.yml` - Reusable configuration workflow
@@ -273,9 +317,9 @@ See `docs/explanation/DOCUMENTATION_MIGRATION.md` for how to handle existing pro
 
 ### Performance
 
-- **Public repositories**: No change (unlimited Actions minutes) ✅
-- **Private main repository**: 83% reduction (18,000 → 3,000 min/month)
-- **Other private repositories**: 97% reduction (18,000 → 600 min/month) ✅
+- **Public repositories**: No change (unlimited Actions minutes) Ô£à
+- **Private main repository**: 83% reduction (18,000 ÔåÆ 3,000 min/month)
+- **Other private repositories**: 97% reduction (18,000 ÔåÆ 600 min/month) Ô£à
 - Maintains 100% functionality via intelligent event-based triggers
 
 ### Documentation
@@ -291,7 +335,7 @@ See `docs/explanation/DOCUMENTATION_MIGRATION.md` for how to handle existing pro
 
 ### Added
 
-- **🚀 Protocol Propagation System**: Automatic distribution of protocol updates to all managed repos
+- **­ƒÜÇ Protocol Propagation System**: Automatic distribution of protocol updates to all managed repos
   - `protocol-propagation.yml` workflow triggers on version tags
   - `release-protocol.ps1` script for creating new versions
   - `.propagation.json` configuration for customizing target repos
@@ -299,7 +343,7 @@ See `docs/explanation/DOCUMENTATION_MIGRATION.md` for how to handle existing pro
   - Supports selective updates (workflows, agents, scripts, or full)
   - Priority-based rollout for staged deployments
 
-- **🛡️ Self-Healing CI/CD Automation**: Automatic workflow failure detection and repair
+- **­ƒøí´©Å Self-Healing CI/CD Automation**: Automatic workflow failure detection and repair
   - `self-healing.yml` workflow monitors all workflow runs
   - Auto-classifies errors (transient/dependency/lint/test/code)
   - Auto-retry for transient errors (timeouts, rate limits)
@@ -308,7 +352,7 @@ See `docs/explanation/DOCUMENTATION_MIGRATION.md` for how to handle existing pro
   - Creates issues for code/test failures requiring manual intervention
   - `deploy-self-healing.ps1` script for multi-repo deployment
 
-- **📧 Email Handler**: Gmail integration for workflow failure notifications
+- **­ƒôº Email Handler**: Gmail integration for workflow failure notifications
   - OAuth2 authentication with Gmail API
   - Detects workflow failures from email notifications
   - Archives emails automatically when workflows are fixed
@@ -319,11 +363,11 @@ See `docs/explanation/DOCUMENTATION_MIGRATION.md` for how to handle existing pro
 - Updated `.github/issues/` syncing to handle protocol update PRs
 - Improved error handling in workflow file syntax validation
 
-## [3.2.0-alpha] - 2025-12-06 📊 "Session Analytics"
+## [3.2.0-alpha] - 2025-12-06 ­ƒôè "Session Analytics"
 
 ### Added
 
-- **📚 Agent Docs Structure**: New organized folder structure in `docs/agent-docs/`:
+- **­ƒôÜ Agent Docs Structure**: New organized folder structure in `docs/agent-docs/`:
   - `specs/` - Technical specifications
   - `prompts/` - Reusable prompts for agents
   - `research/` - Technical investigations
@@ -332,12 +376,12 @@ See `docs/explanation/DOCUMENTATION_MIGRATION.md` for how to handle existing pro
   - `analysis/` - Optimization analyses
   - `archive/` - Obsolete documents
 
-- **📊 Session Analytics**:
+- **­ƒôè Session Analytics**:
   - Enhanced `export-session.ps1` v2.0 with full metrics
   - New `archive-sessions.ps1` for organizing old sessions
   - New `generate-session-metrics.ps1` for monthly retrospectives
 
-- **📈 Metrics Tracking**:
+- **­ƒôê Metrics Tracking**:
   - Session ID for traceability
   - Duration, model, files modified, commits made
   - Issues touched and accomplishments
@@ -350,24 +394,24 @@ See `docs/explanation/DOCUMENTATION_MIGRATION.md` for how to handle existing pro
 
 ---
 
-## [3.1.0-alpha] - 2025-12-06 🧪 "Context Intelligence"
+## [3.1.0-alpha] - 2025-12-06 ­ƒº¬ "Context Intelligence"
 
 ### Experimental
 
-- **🧠 Context-Driven Decision Engine**: Introduction of Semantic Risk Analysis for Guardian Agent.
-- **🗺️ Risk Map**: New `.gitcore/risk-map.json` configuration to define risk scores per file path.
+- **­ƒºá Context-Driven Decision Engine**: Introduction of Semantic Risk Analysis for Guardian Agent.
+- **­ƒù║´©Å Risk Map**: New `.gitcore/risk-map.json` configuration to define risk scores per file path.
 - **Shadow Mode**: Guardian Agent now calculates `semantic_risk_score` in logs without blocking merges (data collection phase).
-- **🏗️ Hybrid Dispatcher**: `agent-dispatcher.yml` is now a thin wrapper around `scripts/dispatcher-core.ps1`.
-- **🚦 Risk-Based Routing**: Dispatcher now routes high-risk issues (from `risk-map.json`) to Human/Senior Review automatically.
+- **­ƒÅù´©Å Hybrid Dispatcher**: `agent-dispatcher.yml` is now a thin wrapper around `scripts/dispatcher-core.ps1`.
+- **­ƒÜª Risk-Based Routing**: Dispatcher now routes high-risk issues (from `risk-map.json`) to Human/Senior Review automatically.
 
 ---
 
-## [3.0.0] - 2025-12-06 🚀 "Full Autonomy"
+## [3.0.0] - 2025-12-06 ­ƒÜÇ "Full Autonomy"
 
 ### Added
 
-- **🧠 Planner Agent**: New `planner-agent.yml` workflow that reads `ARCHITECTURE.md` and generates atomic issues automatically.
-- **🛡️ Guardian Agent**: New `guardian-agent.yml` workflow with confidence scoring for auto-merge decisions.
+- **­ƒºá Planner Agent**: New `planner-agent.yml` workflow that reads `ARCHITECTURE.md` and generates atomic issues automatically.
+- **­ƒøí´©Å Guardian Agent**: New `guardian-agent.yml` workflow with confidence scoring for auto-merge decisions.
 - **Autonomous Cycle**: Complete development cycle without human intervention (except high-stakes operations).
 - **Features Tracking**: New `.gitcore/features.json` template for tracking feature status.
 - **New Labels**: `high-stakes`, `needs-human`, `auto-merged`, `ai-plan`, `planner-generated`.
