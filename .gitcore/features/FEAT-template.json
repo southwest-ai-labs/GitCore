@@ -1,0 +1,21 @@
+{
+  "feature_id": "FEAT-00",
+  "name": "Template Feature",
+  "status": "pending",
+  "description": "Descripción de la feature y sus reglas de negocio de alto nivel.",
+  "metadata": {
+    "layer": "core",
+    "priority": "HIGH"
+  },
+  "links": {
+    "srs_reqs": [
+      "REQ-001"
+    ],
+    "src_paths": [
+      "lib/core/"
+    ],
+    "tasks": [
+      "T-01"
+    ]
+  }
+}
