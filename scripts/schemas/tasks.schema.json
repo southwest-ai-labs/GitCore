@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://swal.dev/schemas/tasks.schema.json",
+  "title": "GitCore tasks.json",
+  "description": "Canonical session state for GitCore protocol 3.9.0. Lives at .gitcore/planning/tasks.json. INTERNAL: must never be published from a public repository.",
+  "type": "object",
+  "required": ["project", "last_updated", "executive_summary", "current_phase"],
+  "additionalProperties": false,
+  "properties": {
+    "project": { "type": "string", "minLength": 1, "description": "Repository or project name. Must match the repo name." },
+    "protocol_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$", "description": "GitCore protocol version this ledger complies with." },
+    "visibility": { "type": "string", "enum": ["private", "public"], "description": "Repo visibility at write time. Public + planning content is a policy violation." },
+    "last_updated": { "type": "string", "format": "date-time" },
+    "executive_summary": {
+      "type": "object",
+      "required": ["status_percentage", "focus"],
+      "additionalProperties": false,
+      "properties": {
+        "status_percentage": { "type": "number", "minimum": 0, "maximum": 100, "description": "Honest global completion. Never hand-promoted without evidence." },
+        "focus": { "type": "string", "minLength": 1 }
+      }
+    },
+    "progress_by_component": {
+      "type": "object",
+      "description": "Free-form component -> percentage map.",
+      "additionalProperties": { "type": "number", "minimum": 0, "maximum": 100 }
+    },
+    "current_phase": {
+      "type": "object",
+      "required": ["name", "objective", "tasks"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "objective": { "type": "string", "minLength": 1 },
+        "gate": { "type": "string", "description": "Observable exit criteria for the phase." },
+        "tasks": { "type": "array", "items": { "$ref": "#/$defs/task" } }
+      }
+    },
+    "milestones_completed": {
+      "type": "array",
+      "description": "Completed milestones. Every entry SHOULD carry evidence; a claim without evidence is not a milestone.",
+      "items": {
+        "type": "object",
+        "required": ["id", "title"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "title": { "type": "string", "minLength": 1 },
+          "evidence": { "type": "string", "description": "Commit, PR, issue, test count or file:line proving it." }
+        }
+      }
+    },
+    "technical_debt": { "type": "array", "items": { "$ref": "#/$defs/task" } },
+    "discovered_tasks": { "type": "array", "items": { "$ref": "#/$defs/discoveredTask" } }
+  },
+  "$defs": {
+    "task": {
+      "type": "object",
+      "required": ["id", "title", "priority", "status", "assignee"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[A-Z][A-Z0-9]*(-[0-9]+)$", "description": "e.g. P1-03, TD-01, F1-02" },
+        "title": { "type": "string", "minLength": 3 },
+        "priority": { "type": "string", "enum": ["ALTA", "MEDIA", "BAJA"] },
+        "status": { "type": "string", "enum": ["pending", "in_progress", "completed", "blocked", "cancelled"] },
+        "assignee": { "type": "string", "minLength": 1, "description": "Agent, model or human responsible." },
+        "issue": { "type": "string", "description": "GitHub issue reference, e.g. #24. Long-term state lives in issues." },
+        "commit": { "type": "string", "description": "Commit SHA when completed." }
+      }
+    },
+    "discoveredTask": {
+      "allOf": [
+        { "$ref": "#/$defs/task" },
+        {
+          "type": "object",
+          "required": ["origin"],
+          "properties": { "origin": { "type": "string", "description": "Where the task was discovered (audit, sweep, incident)." } }
+        }
+      ]
+    }
+  }
+}
