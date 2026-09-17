@@ -54,6 +54,41 @@ bash ./scripts/test-adaptive-system.sh
 
 ---
 
-*Document version: 3.6.0*
-*Last updated: 2026-05-26*
+## Cross-References
+
+This document is part of the GitCore documentation ecosystem. All files share cross-references for traceability.
+
+| Documento | Ruta | Propósito |
+|-----------|------|-----------|
+| PLANNING.md | `.gitcore/planning/PLANNING.md` | Visión, tech stack, constraints, prioridades Q3 |
+| TASK.md | `.gitcore/planning/TASK.md` | Sesión activa, progreso, deuda técnica |
+| features.json | `.gitcore/features.json` | Feature tracking (5 features) |
+| features.details/ | `.gitcore/features.details/` | Desglose por feature con scores |
+| AGENTS.md | `AGENTS.md` | Reglas de agente, orden de lectura |
+| .cursorrules | `.cursorrules` | Sandbox Execution Rules (Cursor) |
+| .windsurfrules | `.windsurfrules` | Sandbox Execution Rules (Windsurf) |
+| docs/SRS/index.md | `docs/SRS/index.md` | Índice SRS |
+| docs/SRS/REQUIREMENTS.md | `docs/SRS/REQUIREMENTS.md` | 7 REQ-IDs con trazabilidad |
+| docs/SRS/ARCHITECTURE.md | `docs/SRS/ARCHITECTURE.md` | Mapeo arquitectónico |
+| Xavier | `http://localhost:8006` | Memoria persistente, decisiones |
+
+---
+
+## SWAL private era (3.8)
+
+| Concern | Location |
+|---------|----------|
+| Policy | `docs/SWAL_PRIVATE_ERA.md` |
+| Templates SRS/SRC | `templates/SRS/*`, `templates/SRC.md.template` |
+| Disable workflows | `scripts/swal-disable-workflows.ps1` |
+| Sync into projects | `scripts/swal-sync-gitcore.ps1` |
+| Ensure SRS/SRC | `scripts/swal-ensure-srs-src.ps1` |
+| Set GH private | `scripts/swal-set-repos-private.ps1` |
+
+Workflows for this protocol repo live under `.github/workflows.disabled/` (not executed).
+
+---
+
+*Document version: 3.8.0*
+*Last updated: 2026-07-17*
 *Part of GitCore Protocol*

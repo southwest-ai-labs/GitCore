@@ -1,5 +1,13 @@
 ﻿# GitCore Windsurf Rules v3.7.0
 
+## Cross-References (Documentación Viva)
+- AGENTS.md: ORDEN DE LECTURA (7 pasos) + NO CONFUNDIR SRC vs SRS
+- PLANNING.md: Visión, tech stack, constraints, prioridades Q3, cross-ref map
+- TASK.md: Progreso por componente, deuda técnica, tareas vinculadas a features.json
+- SRC.md: Estructura del repo + tabla de cross-references
+- features.json: Feature tracking con test_validation y details_path
+- docs/SRS/: 7 REQ-IDs con trazabilidad formal
+
 ## Protocol Sources
 1. .gitcore/ARCHITECTURE.md
 2. .gitcore/features.json

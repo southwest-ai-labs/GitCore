@@ -1,6 +1,8 @@
 # Git-Core Protocol v3.7.0
 
-> Protocolo de workflow para desarrollo asistido por IA.
+> Protocolo de workflow para desarrollo asistido por IA.  
+> **Versión actual: 3.8.0** — SWAL private era (repos private, GH Actions off, SRS+SRC mandatory).  
+> Política: [`docs/SWAL_PRIVATE_ERA.md`](docs/SWAL_PRIVATE_ERA.md) · Rollout monorepo: `docs/SWAL/GITCORE_ROLLOUT.md`
 > Sin CLI propietario. Solo git + gh. Memoria via xavier (localhost:8006).
 
 ## Quick Start
@@ -21,3 +23,8 @@ git commit -m "chore: adopt GitCore v3.7.0"
 
 ## Version
 **3.7.0** (2026-07-08)
+
+## SWAL goal
+
+Protocol consumers must keep `.gitcore/docs/SWAL_GOAL.md` and monorepo `docs/SWAL/GOAL.md` aligned. See `docs/SWAL_PRIVATE_ERA.md` and monorepo `docs/SWAL/PROJECT_MAP.md`.
+
