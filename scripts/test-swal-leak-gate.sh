@@ -36,7 +36,14 @@ check "staged: modified rename shown as binary scans whole file" "src/gov3.rs:4:
 git reset -q --hard; rm -f src/gov3.rs; git update-ref refs/heads/main "$B"; git reset -q --hard main
 sed -i -e 's/fn a() {}/fn a() { 4 }/' -e 's/fn b() {}/fn b() { 4 }/' src/gov.rs; git add -A
 check "staged: unchanged line between edits passes (interHunkContext)" "" "$(git config diff.interHunkContext 10; viol --staged; git config --unset diff.interHunkContext)"
-git reset -q --hard; sed -i '/fn a() {}/d' src/gov.rs; git add -A
+git reset -q --hard; chmod +x src/gov.rs; git add -A
+check "staged: mode-only change passes" "" "$(viol --staged)"
+git reset -q --hard; chmod -x src/gov.rs
+cp src/gov.rs "src/my gov.rs"; git add -A; B3=$(mc "$B"); git update-ref refs/heads/main "$B3"; git reset -q --hard main
+sed -i 's/fn b() {}/fn b() { 5 }/' "src/my gov.rs"; git add -A
+check "staged: path with space, unrelated edit passes" "" "$(viol --staged)"
+git reset -q --hard; git update-ref refs/heads/main "$B"; git reset -q --hard main
+sed -i '/fn a() {}/d' src/gov.rs; git add -A
 check "staged: deletion-only change passes" "" "$(viol --staged)"
 git reset -q --hard
 

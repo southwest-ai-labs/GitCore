@@ -398,27 +398,37 @@ function buildAddedMap() {
   const diff = gitRaw(args);
   if (diff === null) return null;
   const map = new Map();
-  let file = null;   // current destination path
-  let lines = null;  // Set for current file (null until a hunk or rename)
-  let renamed = false; // pure rename (similarity 100%): nothing added
+  let file = null;     // current destination path
+  let lines = null;    // Set for current file (null until a hunk)
+  let binary = false;  // content changed but not shown as text hunks
   let next = 0;
   let inHunk = false;
+  // Git appends a tab to header paths that contain spaces.
+  const clean = (p) => p.replace(/\t$/, "");
   const flush = () => {
-    // Hunks parsed -> those lines. Exact rename -> nothing added. Anything else
-    // (binary/-diff content change, mode-only) stays out of the map -> whole file.
-    if (file !== null && (lines || renamed)) map.set(file, lines || new Set());
+    if (file === null) return;
+    // Hunks -> exactly those "+" lines. No hunks and not binary (exact
+    // rename, mode-only, empty file) -> nothing added. Binary / -diff content
+    // change stays out of the map -> whole-file scan.
+    if (lines) map.set(file, lines);
+    else if (!binary) map.set(file, new Set());
   };
   for (const line of diff.split("\n")) {
     if (line.startsWith("diff --git ")) {
       flush();
-      file = null; lines = null; renamed = false; inHunk = false;
+      lines = null; binary = false; inHunk = false;
+      // Same-path header "a/P b/P" (mode-only or content change).
+      const rest = line.slice(11);
+      const n = (rest.length - 5) / 2;
+      const p = Number.isInteger(n) && n > 0 ? rest.slice(2, 2 + n) : null;
+      file = p !== null && rest === `a/${p} b/${p}` ? p : null;
       continue;
     }
     if (!inHunk) {
-      if (line === "similarity index 100%") { renamed = true; continue; }
-      if (line.startsWith("rename to ")) { file = line.slice(10); continue; }
+      if (line.startsWith("rename to ")) { file = clean(line.slice(10)); continue; }
+      if (line.startsWith("Binary files ") || line === "GIT binary patch") { binary = true; continue; }
       if (line.startsWith("+++ ")) {
-        file = line === "+++ /dev/null" ? null : line.slice(4).replace(/^b\//, "");
+        file = line === "+++ /dev/null" ? null : clean(line.slice(4)).replace(/^b\//, "");
         continue;
       }
     }
@@ -432,7 +442,7 @@ function buildAddedMap() {
     if (!inHunk) continue;
     if (line.startsWith("+")) lines.add(next++);
     else if (line.startsWith(" ")) next++;
-    // "-" lines and "\ No newline" do not advance the new side
+    // "-" lines and "\\ No newline" do not advance the new side
   }
   flush();
   return map;
