@@ -385,27 +385,62 @@ function pushRange() {
 
 // Line numbers (1-based, new side) added by this change, or null = scan every
 // line (audit mode, or the diff could not be computed: fail safe).
-function addedLines(file) {
-  if (isAll) return null;
-  const args = ["diff", "-U0", "--no-color", "--no-ext-diff", "--no-renames"];
+// One diff for the whole change, with rename detection, so a moved file only
+// counts the lines it actually adds. Only real "+" lines are taken (never
+// context), whatever diff.* settings the user has.
+let addedMap;
+function buildAddedMap() {
+  const args = ["-c", "core.quotePath=false", "-c", "diff.interHunkContext=0",
+    "diff", "-U0", "-M", "--no-color", "--no-ext-diff", "--no-textconv",
+    "--src-prefix=a/", "--dst-prefix=b/"];
   if (isPush) args.push(pushRange());
   else args.push("--cached");
-  args.push("--", file);
   const diff = gitRaw(args);
   if (diff === null) return null;
-  const added = new Set();
-  let sawHunk = false;
+  const map = new Map();
+  let file = null;   // current destination path
+  let lines = null;  // Set for current file (null until a hunk or rename)
+  let renamed = false;
+  let next = 0;
+  let inHunk = false;
+  const flush = () => {
+    if (file !== null && (lines || renamed)) map.set(file, lines || new Set());
+  };
   for (const line of diff.split("\n")) {
-    const m = line.match(/^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@/);
-    if (!m) continue;
-    sawHunk = true;
-    const start = Number(m[1]);
-    const count = m[2] === undefined ? 1 : Number(m[2]);
-    for (let n = start; n < start + count; n++) added.add(n);
+    if (line.startsWith("diff --git ")) {
+      flush();
+      file = null; lines = null; renamed = false; inHunk = false;
+      continue;
+    }
+    if (!inHunk) {
+      if (line.startsWith("rename to ")) { file = line.slice(10); renamed = true; continue; }
+      if (line.startsWith("+++ ")) {
+        file = line === "+++ /dev/null" ? null : line.slice(4).replace(/^b\//, "");
+        continue;
+      }
+    }
+    const m = line.match(/^@@ -\d+(?:,\d+)? \+(\d+)(?:,\d+)? @@/);
+    if (m) {
+      inHunk = true;
+      next = Number(m[1]);
+      if (!lines) lines = new Set();
+      continue;
+    }
+    if (!inHunk) continue;
+    if (line.startsWith("+")) lines.add(next++);
+    else if (line.startsWith(" ")) next++;
+    // "-" lines and "\ No newline" do not advance the new side
   }
-  // A listed file with no parsable hunk (mode-only change, binary, odd diff
-  // driver): scan everything rather than nothing.
-  return sawHunk ? added : null;
+  flush();
+  return map;
+}
+
+function addedLines(file) {
+  if (isAll) return null;
+  if (addedMap === undefined) addedMap = buildAddedMap();
+  if (!addedMap) return null;
+  // Not in the diff with hunks (mode-only, binary, odd path): scan everything.
+  return addedMap.has(file) ? addedMap.get(file) : null;
 }
 
 function fileContent(file) {

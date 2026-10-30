@@ -27,6 +27,14 @@ check "staged: added public term blocks" "src/gov.rs:6:STRICT_PUBLIC" "$(viol --
 git reset -q --hard; echo 'fn d() {}' >> src/old_secret.rs; git add -A
 check "staged: pre-existing secret in touched file still blocks" "src/old_secret.rs:1:CRITICAL" "$(viol --staged)"
 git reset -q --hard
+git mv src/gov.rs src/gov2.rs; sed -i 's/fn b() {}/fn b() { 3 }/' src/gov2.rs; git add -A
+check "staged: renamed file with pre-existing term passes" "" "$(viol --staged)"
+git reset -q --hard; rm -f src/gov2.rs
+sed -i -e 's/fn a() {}/fn a() { 4 }/' -e 's/fn b() {}/fn b() { 4 }/' src/gov.rs; git add -A
+check "staged: unchanged line between edits passes (interHunkContext)" "" "$(git config diff.interHunkContext 10; viol --staged; git config --unset diff.interHunkContext)"
+git reset -q --hard; sed -i '/fn a() {}/d' src/gov.rs; git add -A
+check "staged: deletion-only change passes" "" "$(viol --staged)"
+git reset -q --hard
 
 git checkout -q -b feat
 sed -i 's/fn a() {}/fn a() { 2 }/' src/gov.rs; C1=$(mc "$B"); git update-ref refs/heads/feat "$C1"; git reset -q --hard feat
