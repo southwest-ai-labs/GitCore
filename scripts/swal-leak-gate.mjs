@@ -13,6 +13,12 @@
  *   --staged   Files entering the commit (pre-commit hook)      [default]
  *   --push     Commits about to be pushed (pre-push hook)
  *   --all      Every tracked + untracked-not-ignored file (audit)
+ *
+ * Content scope (staged/push): public content rules (strategy, economics,
+ * private names) only inspect lines ADDED by the change, so text that already
+ * exists upstream in a touched file does not block it. Secret rules still scan
+ * the whole file and always fail hard. Path rules are unchanged. --all scans
+ * every line.
  *   --json     Machine-readable output
  *
  * Exit codes: 0 = clean, 1 = violations, 2 = gate misconfigured (fail-closed).
@@ -49,6 +55,14 @@ function git(args) {
     return execFileSync("git", args, { cwd: root, encoding: "utf8", stdio: "pipe" }).trim();
   } catch {
     return "";
+  }
+}
+
+function gitRaw(args) {
+  try {
+    return execFileSync("git", args, { cwd: root, encoding: "utf8", stdio: "pipe", maxBuffer: 64 * 1024 * 1024 });
+  } catch {
+    return null;
   }
 }
 
@@ -352,19 +366,94 @@ function collectFiles() {
   }
 
   if (isPush) {
-    const upstream = git(["rev-parse", "--abbrev-ref", "@{u}"]);
-    const base = upstream || "origin/HEAD";
-    let out = "";
-    try {
-      out = git(["diff", "--name-only", "--diff-filter=ACMR", `${base}...HEAD`]);
-    } catch {
-      out = "";
-    }
-    if (!out) out = git(["diff", "--name-only", "--diff-filter=ACMR", "HEAD~1...HEAD"]);
+    const out = git(["diff", "--name-only", "--diff-filter=ACMR", pushRange()]);
     return out.split("\n").filter(Boolean);
   }
 
   return git(["diff", "--cached", "--name-only", "--diff-filter=ACMR"]).split("\n").filter(Boolean);
+}
+
+let cachedPushRange = null;
+function pushRange() {
+  if (cachedPushRange) return cachedPushRange;
+  const upstream = git(["rev-parse", "--abbrev-ref", "@{u}"]);
+  const base = upstream || "origin/HEAD";
+  const out = git(["diff", "--name-only", "--diff-filter=ACMR", `${base}...HEAD`]);
+  cachedPushRange = out ? `${base}...HEAD` : "HEAD~1...HEAD";
+  return cachedPushRange;
+}
+
+// Line numbers (1-based, new side) added by this change, or null = scan every
+// line (audit mode, or the diff could not be computed: fail safe).
+// One diff for the whole change, with rename detection, so a moved file only
+// counts the lines it actually adds. Only real "+" lines are taken (never
+// context), whatever diff.* settings the user has.
+let addedMap;
+function buildAddedMap() {
+  const args = ["-c", "core.quotePath=false", "-c", "diff.interHunkContext=0",
+    "diff", "-U0", "-M", "--no-color", "--no-ext-diff", "--no-textconv",
+    "--src-prefix=a/", "--dst-prefix=b/"];
+  if (isPush) args.push(pushRange());
+  else args.push("--cached");
+  const diff = gitRaw(args);
+  if (diff === null) return null;
+  const map = new Map();
+  let file = null;     // current destination path
+  let lines = null;    // Set for current file (null until a hunk)
+  let binary = false;  // content changed but not shown as text hunks
+  let next = 0;
+  let inHunk = false;
+  // Git appends a tab to header paths that contain spaces.
+  const clean = (p) => p.replace(/\t$/, "");
+  const flush = () => {
+    if (file === null) return;
+    // Hunks -> exactly those "+" lines. No hunks and not binary (exact
+    // rename, mode-only, empty file) -> nothing added. Binary / -diff content
+    // change stays out of the map -> whole-file scan.
+    if (lines) map.set(file, lines);
+    else if (!binary) map.set(file, new Set());
+  };
+  for (const line of diff.split("\n")) {
+    if (line.startsWith("diff --git ")) {
+      flush();
+      lines = null; binary = false; inHunk = false;
+      // Same-path header "a/P b/P" (mode-only or content change).
+      const rest = line.slice(11);
+      const n = (rest.length - 5) / 2;
+      const p = Number.isInteger(n) && n > 0 ? rest.slice(2, 2 + n) : null;
+      file = p !== null && rest === `a/${p} b/${p}` ? p : null;
+      continue;
+    }
+    if (!inHunk) {
+      if (line.startsWith("rename to ")) { file = clean(line.slice(10)); continue; }
+      if (line.startsWith("Binary files ") || line === "GIT binary patch") { binary = true; continue; }
+      if (line.startsWith("+++ ")) {
+        file = line === "+++ /dev/null" ? null : clean(line.slice(4)).replace(/^b\//, "");
+        continue;
+      }
+    }
+    const m = line.match(/^@@ -\d+(?:,\d+)? \+(\d+)(?:,\d+)? @@/);
+    if (m) {
+      inHunk = true;
+      next = Number(m[1]);
+      if (!lines) lines = new Set();
+      continue;
+    }
+    if (!inHunk) continue;
+    if (line.startsWith("+")) lines.add(next++);
+    else if (line.startsWith(" ")) next++;
+    // "-" lines and "\\ No newline" do not advance the new side
+  }
+  flush();
+  return map;
+}
+
+function addedLines(file) {
+  if (isAll) return null;
+  if (addedMap === undefined) addedMap = buildAddedMap();
+  if (!addedMap) return null;
+  // Not in the diff with hunks (mode-only, binary, odd path): scan everything.
+  return addedMap.has(file) ? addedMap.get(file) : null;
 }
 
 function fileContent(file) {
@@ -378,7 +467,9 @@ function fileContent(file) {
       return "";
     }
   }
-  return git(["show", `:${file}`]);
+  // Untrimmed so line numbers match the diff. Push mode reads the pushed
+  // commit, not the index.
+  return gitRaw(["show", isPush ? `HEAD:${file}` : `:${file}`]) || "";
 }
 
 // ---------------------------------------------------------------------------
@@ -426,9 +517,11 @@ function run() {
     const content = fileContent(file);
     if (!content) continue;
     const lines = content.split(/\r?\n/);
+    const added = addedLines(file);
 
     for (let i = 0; i < lines.length; i++) {
       const text = lines[i];
+      const isAdded = added === null || added.has(i + 1);
 
       for (const rule of SECRET_RULES) {
         const m = text.match(rule.re);
@@ -446,7 +539,9 @@ function run() {
         }
       }
 
-      if (!isPublic) continue;
+      // Secrets above always scan the whole file; public content rules only
+      // judge lines this change adds (pre-existing upstream text is not new).
+      if (!isPublic || !isAdded) continue;
 
       // Intentional public ledgers: downgrade content findings to warnings.
       const contentDowngraded = isPublicAllowed(file) || isWarnOnly(file);
