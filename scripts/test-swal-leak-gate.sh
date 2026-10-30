@@ -30,6 +30,10 @@ git reset -q --hard
 git mv src/gov.rs src/gov2.rs; sed -i 's/fn b() {}/fn b() { 3 }/' src/gov2.rs; git add -A
 check "staged: renamed file with pre-existing term passes" "" "$(viol --staged)"
 git reset -q --hard; rm -f src/gov2.rs
+printf 'src/gov3.rs -diff\n' > .gitattributes; git add -A; B2=$(mc "$B"); git update-ref refs/heads/main "$B2"; git reset -q --hard main
+git mv src/gov.rs src/gov3.rs; echo 'let burn rate y;' >> src/gov3.rs; git add -A
+check "staged: modified rename shown as binary scans whole file" "src/gov3.rs:4:STRICT_PUBLIC src/gov3.rs:6:STRICT_PUBLIC" "$(viol --staged)"
+git reset -q --hard; rm -f src/gov3.rs; git update-ref refs/heads/main "$B"; git reset -q --hard main
 sed -i -e 's/fn a() {}/fn a() { 4 }/' -e 's/fn b() {}/fn b() { 4 }/' src/gov.rs; git add -A
 check "staged: unchanged line between edits passes (interHunkContext)" "" "$(git config diff.interHunkContext 10; viol --staged; git config --unset diff.interHunkContext)"
 git reset -q --hard; sed -i '/fn a() {}/d' src/gov.rs; git add -A

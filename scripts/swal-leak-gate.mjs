@@ -400,10 +400,12 @@ function buildAddedMap() {
   const map = new Map();
   let file = null;   // current destination path
   let lines = null;  // Set for current file (null until a hunk or rename)
-  let renamed = false;
+  let renamed = false; // pure rename (similarity 100%): nothing added
   let next = 0;
   let inHunk = false;
   const flush = () => {
+    // Hunks parsed -> those lines. Exact rename -> nothing added. Anything else
+    // (binary/-diff content change, mode-only) stays out of the map -> whole file.
     if (file !== null && (lines || renamed)) map.set(file, lines || new Set());
   };
   for (const line of diff.split("\n")) {
@@ -413,7 +415,8 @@ function buildAddedMap() {
       continue;
     }
     if (!inHunk) {
-      if (line.startsWith("rename to ")) { file = line.slice(10); renamed = true; continue; }
+      if (line === "similarity index 100%") { renamed = true; continue; }
+      if (line.startsWith("rename to ")) { file = line.slice(10); continue; }
       if (line.startsWith("+++ ")) {
         file = line === "+++ /dev/null" ? null : line.slice(4).replace(/^b\//, "");
         continue;
