@@ -12,6 +12,7 @@
 
 # Planificación y estado de sesión (interno)
 .gitcore/planning/
+.gitcore/tasks.jsonl
 .gitcore/chronicles/
 .gitcore/waves/
 .gitcore/sdd/
